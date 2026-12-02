@@ -16,6 +16,21 @@ ABLATION = 'gptoss_l1_ablation_v2_20261010'
 RETRY = 'gptoss_l1_feedback_20261125'
 
 PATTERNS = {
+    'official_case_release': [
+        'gptoss_sensitivity_current_official_20261008/plan.json',
+        'gptoss_sensitivity_current_official_20261008/*/retained_official.json',
+        'gptoss_sensitivity_current_official_20261008/*/lane*/official_eval/*/status.json',
+        'gptoss_lite_sensitivity_138_20260928/*/evaluation/models/*/status/*.json',
+        'gptoss_lite_sensitivity_138_20260928/*/evaluation/summary.json',
+    ],
+    'official_case_sources': [
+        'gptoss_sensitivity_fixed_remaining_20261008/official/*/lane*/official_eval/*/status.json',
+        'gptoss_sensitivity_harmony_repair_20261008/official/*/lane*/official_eval/*/status.json',
+        'gptoss_lite_sensitivity_138_20260928/official_repair_20261007/*/*summary.json',
+        'gptoss_lite_sensitivity_138_20260928/official_repair_20261007/*/official_eval/*/status.json',
+        'gptoss_l1_full_retry_then_test150_steps_20261011/test150_steps/STATUS_ALIAS_INTEGRITY_AUDIT_20261012_v1.json',
+        'gptoss_l1_full_retry_then_test150_steps_20261011/test150_steps/PUBLIC_STATUS_COALESCE_CHECK_v1.json',
+    ],
     'reconciliation_final_nine': [
         'gptoss_l1_ablation_20261009/EXPERIMENT_TERMINAL.json',
         'gptoss_l1_ablation_20261009/plan.json',
@@ -320,5 +335,33 @@ def archive(group):
             print(f'{len(seen)} files after extracting primary official verdicts from historical inventory',file=sys.stderr,flush=True)
 
 
+def archive_ying():
+    root = Path('/root')
+    experiment = 'data/mica_experiments'
+    patterns = [
+        f'{experiment}/yingboyun_lite_official_eval/evaluation/models/*/status/*.json',
+        f'{experiment}/yingboyun_lite_comparison_methods/*/frozen/manifest.json',
+        f'{experiment}/yingboyun_lite_comparison_methods/*/official_eval/evaluation/models/*/status/*.json',
+        f'{experiment}/yingboyun_qwen35_4b_new_mica_20260916/new_l1_official_eval/evaluation/models/*/status/*.json',
+        f'{experiment}/yingboyun_qwen35_9b_l1_pure_locator_v3_20260923/official_eval/evaluation/models/*/status/*.json',
+        f'{experiment}/yingboyun_qwen35_9b_l1_*/**/summary.json',
+        f'{experiment}/yingboyun_qwen35_9b_l1_*/**/oracle_best_case_ledger.jsonl',
+        f'{experiment}/yingboyun_adamast_lite_20260923/*/official_eval/models/*/status/*.json',
+        'data1/experiments/qwen35_9b_l1_v5_pure_success_gate_20260924/gate_decision.json',
+        'data1/experiments/qwen35_9b_l1_v5_retention_official_eval_20260924/*/evaluation/models/*/status/*.json',
+        'data1/experiments/qwen36_35b_a3b_new_l1_20260921/completion_20260930/official_eval/models/*/status/*.json',
+        'data1/experiments/qwen36_35b_a3b_new_l1_20260921/completion_20260930/official_eval/summary.json',
+    ]
+    with tarfile.open(fileobj=sys.stdout.buffer, mode='w|gz') as output:
+        for pattern in patterns:
+            paths = sorted(p for p in root.glob(pattern) if p.is_file() and not p.is_symlink())
+            for path in paths:
+                output.add(path, arcname=f'yingboyun/root/{path.relative_to(root)}', recursive=False)
+            print(f'{len(paths):5d} {pattern}', file=sys.stderr, flush=True)
+
+
 if __name__ == '__main__':
-    archive(sys.argv[1])
+    if sys.argv[1] == 'ying_direct':
+        archive_ying()
+    else:
+        archive(sys.argv[1])

@@ -16,6 +16,9 @@ def read(name):
 
 def verify():
     known_logs = set()
+    official_manifest = REPO/'data/official_experiments/sources.csv'
+    with official_manifest.open(newline='') as stream:
+        official_sources = {row['path']: row for row in csv.DictReader(stream)}
     with (LOGS/'SHA256SUMS.csv').open(newline='') as stream:
         for item in csv.DictReader(stream):
             path = LOGS/item['path']
@@ -23,6 +26,9 @@ def verify():
                 assert hashlib.file_digest(w,'sha256').hexdigest()==item['sha256'], path
             assert path.stat().st_size==int(item['bytes']),path
             known_logs.add(item['path'])
+            if item['path'] in official_sources:
+                assert item == official_sources[item['path']], item['path']
+    assert official_sources.keys() <= known_logs
 
     raw = load(ROOT/ABLATION/'FINAL_RESULTS_20261011.json')['cells']
     for r in read('ablation_summary'):

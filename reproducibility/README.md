@@ -1,6 +1,7 @@
 # Result artifacts and reconstruction
 
-Read the [final evidence audit](FINAL_NINE_AUDIT.md) for nine discrepancies between
+Read the [formal tables and case dataset](../data/official_experiments/README.md) for
+results generated directly from the case records. The [final evidence audit](FINAL_NINE_AUDIT.md) describes nine discrepancies between
 the supplied [paper reference](paper/mica_experiment_tables_corrected.md) and the
 archived runs. [Reconciliation](TABLE_RECONCILIATION.md) documents the complete
 mapping between the reference and the run ledger. See the [retrospective report](REPORT.md),

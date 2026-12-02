@@ -2,7 +2,9 @@
 
 MICA is a dual-agent framework for mechanism-guided diagnosis, online
 correction, and preventive experience injection. The release candidate includes
-the [evidence audit and reconciled results](reproducibility/FINAL_NINE_AUDIT.md),
+the [formal tables generated from case records](data/official_experiments/TABLES.md),
+the [complete experiment case dataset and verification instructions](data/official_experiments/README.md),
+the [evidence audit](reproducibility/FINAL_NINE_AUDIT.md),
 the [supplied paper tables](reproducibility/paper/mica_experiment_tables_corrected.md),
 [error-type gains](reproducibility/ERROR_TYPE_GAINS.md),
 [runtime overhead](reproducibility/RUNTIME_OVERHEAD.md),

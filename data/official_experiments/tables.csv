@@ -1,0 +1,109 @@
+run_id,table,row,method,model,dataset,run,carry_baseline,paper_reference_resolved,audit_status,test_total,test_resolved,test_unresolved,test_without_binary_result,test_rate_pct,recovery_target,recovered,run_evaluation_records
+t1-01-base,1,1,Base,gpt-oss-20B,lite,Baseline test,False,44,matching_case_count,150,44,106,0,29.33,0,0,150
+t1-01-at,1,1,AT,gpt-oss-20B,lite,agentracer_locator_only,True,61,same_budget_ablation_control,150,61,80,9,40.67,106,17,97
+t1-01-judge,1,1,Judge,gpt-oss-20B,lite,llmjudge_locator_only,True,63,same_budget_ablation_control,150,63,82,5,42.0,106,19,101
+t1-01-adamast,1,1,AdaMAST,gpt-oss-20B,lite,AdaMAST,True,49,matching_case_count,150,49,101,0,32.67,106,5,106
+t1-01-l1-at,1,1,L1-AT,gpt-oss-20B,lite,agentracer_mi_skills,True,75,cumulative_retry_reference,150,75,71,4,50.0,106,31,104
+t1-01-l1-j,1,1,L1-J,gpt-oss-20B,lite,llmjudge_mi_skills,True,70,cumulative_retry_reference,150,70,73,7,46.67,106,26,100
+t1-01-l3-1,1,1,L3 (1),gpt-oss-20B,lite,L3 self-experience r0016 + targeted retries,False,64,matching_case_count,150,64,86,0,42.67,0,0,150
+t1-01-l3-2,1,1,L3 (2),gpt-oss-20B,lite,L3 generalized r0016,False,50,matching_case_count,150,50,100,0,33.33,0,0,150
+t1-02-base,1,2,Base,gpt-oss-20B,verified,Baseline test,False,17,matching_case_count,50,17,33,0,34.0,0,0,50
+t1-02-at,1,2,AT,gpt-oss-20B,verified,historical rounds regrade,True,21,matching_full_regrade,50,21,29,0,42.0,33,4,33
+t1-02-judge,1,2,Judge,gpt-oss-20B,verified,LLM-as-Judge,True,21,matching_case_count,50,21,29,0,42.0,33,4,33
+t1-02-adamast,1,2,AdaMAST,gpt-oss-20B,verified,AdaMAST,True,23,matching_count_with_nonbinary,50,23,23,4,46.0,33,6,29
+t1-02-l1-at,1,2,L1-AT,gpt-oss-20B,verified,33-case validation reporting rerun,True,23,matching_terminal_selection,50,23,27,0,46.0,33,6,33
+t1-02-l1-j,1,2,L1-J,gpt-oss-20B,verified,generated rounds with embedded testspec validator,True,22,runner_terminal,50,22,28,0,44.0,33,5,33
+t1-02-l3-1,1,2,L3 (1),gpt-oss-20B,verified,L3 self-experience r0016 + targeted retries,False,21,matching_count_with_nonbinary,50,21,28,1,42.0,0,0,50
+t1-02-l3-2,1,2,L3 (2),gpt-oss-20B,verified,L3 generalized r0016,False,20,matching_case_count,50,20,30,0,40.0,0,0,50
+t1-04-base,1,4,Base,Qwen3.6-35B-A3B,lite,Baseline test,False,86,matching_case_count,150,86,64,0,57.33,0,0,150
+t1-04-at,1,4,AT,Qwen3.6-35B-A3B,lite,AgentTracer,True,101,matching_count_with_nonbinary,150,101,47,2,67.33,64,15,62
+t1-04-judge,1,4,Judge,Qwen3.6-35B-A3B,lite,LLM-as-Judge,True,97,matching_case_count,150,97,53,0,64.67,64,11,64
+t1-04-l1-at,1,4,L1-AT,Qwen3.6-35B-A3B,lite,L1-AgentTracer,True,105,matching_case_count,150,105,45,0,70.0,64,19,64
+t1-04-l1-j,1,4,L1-J,Qwen3.6-35B-A3B,lite,L1-LLMJudge,True,106,matching_case_count,150,106,44,0,70.67,64,20,64
+t1-04-l3-1,1,4,L3 (1),Qwen3.6-35B-A3B,lite,L3 self-experience r0016 + targeted retries,False,92,matching_case_count,150,92,58,0,61.33,0,0,150
+t1-04-l3-2,1,4,L3 (2),Qwen3.6-35B-A3B,lite,L3 generalized r0016,False,92,matching_case_count,150,92,58,0,61.33,0,0,150
+t1-05-base,1,5,Base,Qwen3.6-35B-A3B,verified,Baseline test,False,27,matching_case_count,50,27,23,0,54.0,0,0,50
+t1-05-at,1,5,AT,Qwen3.6-35B-A3B,verified,AgentTracer,True,30,matching_case_count,50,30,20,0,60.0,23,3,23
+t1-05-judge,1,5,Judge,Qwen3.6-35B-A3B,verified,LLM-as-Judge,True,30,matching_case_count,50,30,20,0,60.0,23,3,23
+t1-05-adamast,1,5,AdaMAST,Qwen3.6-35B-A3B,verified,AdaMAST,True,32,matching_case_count,50,32,18,0,64.0,23,5,23
+t1-05-l1-at,1,5,L1-AT,Qwen3.6-35B-A3B,verified,qwen36_35b_a3b,True,31,matching_terminal_selection,50,31,19,0,62.0,23,4,23
+t1-05-l1-j,1,5,L1-J,Qwen3.6-35B-A3B,verified,qwen36_35b_a3b,True,32,matching_terminal_selection,50,32,18,0,64.0,23,5,23
+t1-05-l3-1,1,5,L3 (1),Qwen3.6-35B-A3B,verified,L3 self-experience r0016 + targeted retries,False,30,matching_case_count,50,30,20,0,60.0,0,0,50
+t1-05-l3-2,1,5,L3 (2),Qwen3.6-35B-A3B,verified,L3 generalized r0016,False,28,matching_case_count,50,28,22,0,56.0,0,0,50
+t1-07-base,1,7,Base,Qwen3.5-4B,lite,Baseline test,False,74,matching_case_count,150,74,76,0,49.33,0,0,150
+t1-07-at,1,7,AT,Qwen3.5-4B,lite,AgentTracer,True,81,historical_denominator_mismatch,150,80,69,1,53.33,76,6,75
+t1-07-judge,1,7,Judge,Qwen3.5-4B,lite,LLM-as-Judge,True,79,historical_denominator_mismatch,150,78,71,1,52.0,76,4,75
+t1-07-adamast,1,7,AdaMAST,Qwen3.5-4B,lite,AdaMAST,True,82,historical_denominator_mismatch,150,81,68,1,54.0,76,7,75
+t1-07-l1-at,1,7,L1-AT,Qwen3.5-4B,lite,L1-AgentTracer,True,84,historical_denominator_mismatch,150,83,66,1,55.33,76,9,75
+t1-07-l1-j,1,7,L1-J,Qwen3.5-4B,lite,L1-LLMJudge,True,84,historical_denominator_mismatch,150,83,66,1,55.33,76,9,75
+t1-07-l3-1,1,7,L3 (1),Qwen3.5-4B,lite,L3 self-experience r0016 + targeted retries,False,76,matching_count_with_nonbinary,150,76,73,1,50.67,0,0,150
+t1-07-l3-2,1,7,L3 (2),Qwen3.5-4B,lite,L3 generalized r0016 + targeted retries,False,75,matching_case_count,150,75,75,0,50.0,0,0,150
+t1-08-base,1,8,Base,Qwen3.5-4B,verified,Baseline test,False,22,matching_case_count,50,22,28,0,44.0,0,0,50
+t1-08-at,1,8,AT,Qwen3.5-4B,verified,AgentTracer,True,27,matching_case_count,50,27,23,0,54.0,28,5,28
+t1-08-judge,1,8,Judge,Qwen3.5-4B,verified,LLM-as-Judge,True,27,matching_case_count,50,27,23,0,54.0,28,5,28
+t1-08-adamast,1,8,AdaMAST,Qwen3.5-4B,verified,AdaMAST,True,29,matching_case_count,50,29,21,0,58.0,28,7,28
+t1-08-l1-at,1,8,L1-AT,Qwen3.5-4B,verified,L1-AgentTracer (protected final selection),True,28,matching_case_count,50,28,22,0,56.0,28,6,28
+t1-08-l1-j,1,8,L1-J,Qwen3.5-4B,verified,L1-LLMJudge (protected final selection),True,28,matching_case_count,50,28,22,0,56.0,28,6,28
+t1-08-l3-1,1,8,L3 (1),Qwen3.5-4B,verified,L3 self-experience r0016 + targeted retries,False,24,matching_count_with_nonbinary,50,24,25,1,48.0,0,0,50
+t1-08-l3-2,1,8,L3 (2),Qwen3.5-4B,verified,L3 generalized r0016,False,24,matching_case_count,50,24,26,0,48.0,0,0,50
+t1-10-base,1,10,Base,Qwen3.5-9B,lite,Baseline test,False,60,matching_case_count,150,60,90,0,40.0,0,0,150
+t1-10-at,1,10,AT,Qwen3.5-9B,lite,AgentTracer,True,83,matching_case_count,150,83,67,0,55.33,90,23,90
+t1-10-judge,1,10,Judge,Qwen3.5-9B,lite,LLM-as-Judge,True,76,matching_case_count,150,76,74,0,50.67,90,16,90
+t1-10-adamast,1,10,AdaMAST,Qwen3.5-9B,lite,AdaMAST (Oct 9 + Oct 14 retry),True,67,matching_count_with_nonbinary,150,67,68,15,44.67,90,7,75
+t1-10-l1-at,1,10,L1-AT,Qwen3.5-9B,lite,L1-AgentTracer,True,85,distinct_archived_run,150,72,78,0,48.0,90,12,90
+t1-10-l1-j,1,10,L1-J,Qwen3.5-9B,lite,L1-LLMJudge,True,80,matching_case_count,150,80,70,0,53.33,90,20,90
+t1-10-l3-1,1,10,L3 (1),Qwen3.5-9B,lite,L3 self-experience r0016 + targeted retries,False,66,matching_case_count,150,66,84,0,44.0,0,0,150
+t1-10-l3-2,1,10,L3 (2),Qwen3.5-9B,lite,L3 generalized r0016,False,66,matching_case_count,150,66,84,0,44.0,0,0,150
+t1-11-base,1,11,Base,Qwen3.5-9B,verified,Baseline test,False,16,matching_case_count,50,16,34,0,32.0,0,0,50
+t1-11-at,1,11,AT,Qwen3.5-9B,verified,AgentTracer (closed),True,20,matching_case_count,50,20,30,0,40.0,34,4,34
+t1-11-judge,1,11,Judge,Qwen3.5-9B,verified,LLM-as-Judge (closed),True,20,matching_case_count,50,20,30,0,40.0,34,4,34
+t1-11-adamast,1,11,AdaMAST,Qwen3.5-9B,verified,AdaMAST,True,21,matching_count_with_nonbinary,50,21,28,1,42.0,34,5,34
+t1-11-l1-at,1,11,L1-AT,Qwen3.5-9B,verified,matrix terminal,True,22,runner_terminal,50,22,28,0,44.0,34,6,34
+t1-11-l1-j,1,11,L1-J,Qwen3.5-9B,verified,L1-LLMJudge (same-patch audit),True,21,distinct_count_same_patch_audited,50,20,30,0,40.0,34,4,34
+t1-11-l3-1,1,11,L3 (1),Qwen3.5-9B,verified,L3 self-experience r0016 + targeted retries,False,22,matching_count_with_nonbinary,50,22,27,1,44.0,0,0,50
+t1-11-l3-2,1,11,L3 (2),Qwen3.5-9B,verified,L3 generalized r0016,False,20,matching_case_count,50,20,30,0,40.0,0,0,50
+t2-01-agentracer,2,1,agentracer,gpt-oss-20B,lite,agentracer_steps300,True,26,matching_archive_count,150,70,72,8,46.67,106,26,98
+t2-02-llmjudge,2,2,llmjudge,gpt-oss-20B,lite,llmjudge_steps300,True,23,matching_archive_count,150,67,73,10,44.67,106,23,97
+t2-03-agentracer,2,3,agentracer,gpt-oss-20B,lite,agentracer_steps400,True,20,matching_archive_count,150,64,75,11,42.67,106,20,95
+t2-04-llmjudge,2,4,llmjudge,gpt-oss-20B,lite,llmjudge_steps400,True,18,matching_archive_count,150,62,78,10,41.33,106,18,96
+t2-05-agentracer,2,5,agentracer,gpt-oss-20B,lite,agentracer_mi_skills,True,31,matching_archive_count,150,75,71,4,50.0,106,31,104
+t2-06-llmjudge,2,6,llmjudge,gpt-oss-20B,lite,llmjudge_mi_skills,True,26,matching_archive_count,150,70,73,7,46.67,106,26,100
+t3-01-agentracer,3,1,agentracer,gpt-oss-20B,lite,agentracer_k1,True,24,matching_archive_count,150,68,82,0,45.33,106,24,106
+t3-02-llmjudge,3,2,llmjudge,gpt-oss-20B,lite,llmjudge_k1,True,16,matching_archive_count,150,60,90,0,40.0,106,16,106
+t3-03-agentracer,3,3,agentracer,gpt-oss-20B,lite,agentracer_mi_skills,True,31,matching_archive_count,150,75,71,4,50.0,106,31,104
+t3-04-llmjudge,3,4,llmjudge,gpt-oss-20B,lite,llmjudge_mi_skills,True,26,matching_archive_count,150,70,73,7,46.67,106,26,100
+t3-05-agentracer,3,5,agentracer,gpt-oss-20B,lite,agentracer_k5,True,17,matching_archive_count,150,61,89,0,40.67,106,17,106
+t3-06-llmjudge,3,6,llmjudge,gpt-oss-20B,lite,llmjudge_k5,True,23,matching_archive_count,150,67,81,2,44.67,106,23,105
+t3-07-agentracer,3,7,agentracer,gpt-oss-20B,lite,agentracer_k7,True,25,matching_archive_count,150,69,81,0,46.0,106,25,106
+t3-08-llmjudge,3,8,llmjudge,gpt-oss-20B,lite,llmjudge_k7,True,21,matching_archive_count,150,65,84,1,43.33,106,21,105
+t4-01-baseline,4,1,baseline,gpt-oss-20B,lite,baseline_steps300,False,39,matching_archive_count,150,39,48,63,26.0,0,0,87
+t4-01-agentracer,4,1,agentracer,gpt-oss-20B,lite,agentracer_L1_steps300,False,47,matching_archive_count,150,47,54,49,31.33,0,0,101
+t4-01-llmjudge,4,1,llmjudge,gpt-oss-20B,lite,llmjudge_L1_steps300,False,50,matching_archive_count,150,50,47,53,33.33,0,0,98
+t4-02-baseline,4,2,baseline,gpt-oss-20B,lite,baseline_steps400,False,31,matching_archive_count,150,31,51,68,20.67,0,0,82
+t4-02-agentracer,4,2,agentracer,gpt-oss-20B,lite,agentracer_L1_steps400,False,44,matching_archive_count,150,44,56,50,29.33,0,0,101
+t4-02-llmjudge,4,2,llmjudge,gpt-oss-20B,lite,llmjudge_L1_steps400,False,45,matching_archive_count,150,45,49,56,30.0,0,0,95
+t4-03-baseline,4,3,baseline,gpt-oss-20B,lite,baseline_steps500,False,34,matching_archive_count,150,34,45,71,22.67,0,0,79
+t4-03-agentracer,4,3,agentracer,gpt-oss-20B,lite,agentracer_L1_steps500,False,44,matching_archive_count,150,44,47,59,29.33,0,0,92
+t4-03-llmjudge,4,3,llmjudge,gpt-oss-20B,lite,llmjudge_L1_steps500,False,39,matching_archive_count,150,39,54,57,26.0,0,0,93
+t5-01-agentracer,5,1,agentracer,gpt-oss-20B,lite,agentracer_k1,True,24,matching_archive_count,150,68,82,0,45.33,106,24,106
+t5-01-llmjudge,5,1,llmjudge,gpt-oss-20B,lite,llmjudge_k1,True,16,matching_archive_count,150,60,90,0,40.0,106,16,106
+t5-02-agentracer,5,2,agentracer,gpt-oss-20B,lite,agentracer_mi_skills,True,31,matching_archive_count,150,75,71,4,50.0,106,31,104
+t5-02-llmjudge,5,2,llmjudge,gpt-oss-20B,lite,llmjudge_mi_skills,True,26,matching_archive_count,150,70,73,7,46.67,106,26,100
+t5-03-agentracer,5,3,agentracer,gpt-oss-20B,lite,agentracer_k5,True,17,matching_archive_count,150,61,89,0,40.67,106,17,106
+t5-03-llmjudge,5,3,llmjudge,gpt-oss-20B,lite,llmjudge_k5,True,23,matching_archive_count,150,67,81,2,44.67,106,23,105
+t5-04-agentracer,5,4,agentracer,gpt-oss-20B,lite,agentracer_k7,True,25,matching_archive_count,150,69,81,0,46.0,106,25,106
+t5-04-llmjudge,5,4,llmjudge,gpt-oss-20B,lite,llmjudge_k7,True,21,matching_archive_count,150,65,84,1,43.33,106,21,105
+t6-01-agentracer,6,1,agentracer,gpt-oss-20B,lite,agentracer_locator_only,True,17,matching_archive_count,150,61,80,9,40.67,106,17,97
+t6-01-llmjudge,6,1,llmjudge,gpt-oss-20B,lite,llmjudge_locator_only,True,19,matching_archive_count,150,63,82,5,42.0,106,19,101
+t6-02-agentracer,6,2,agentracer,gpt-oss-20B,lite,agentracer_mi_only,True,25,matching_archive_count,150,69,77,4,46.0,106,25,103
+t6-02-llmjudge,6,2,llmjudge,gpt-oss-20B,lite,llmjudge_mi_only,True,25,matching_archive_count,150,69,71,10,46.0,106,25,98
+t6-03-agentracer,6,3,agentracer,gpt-oss-20B,lite,agentracer_skills_only,True,19,matching_archive_count,150,63,86,1,42.0,106,19,105
+t6-03-llmjudge,6,3,llmjudge,gpt-oss-20B,lite,llmjudge_skills_only,True,17,matching_archive_count,150,61,79,10,40.67,106,17,96
+t6-04-agentracer,6,4,agentracer,gpt-oss-20B,lite,agentracer_mi_skills,True,31,matching_archive_count,150,75,71,4,50.0,106,31,104
+t6-04-llmjudge,6,4,llmjudge,gpt-oss-20B,lite,llmjudge_mi_skills,True,26,matching_archive_count,150,70,73,7,46.67,106,26,100
+t6-05-agentracer,6,5,agentracer,gpt-oss-20B,lite,agentracer_llm_only,True,19,matching_archive_count,150,63,81,6,42.0,106,19,101
+t6-05-llmjudge,6,5,llmjudge,gpt-oss-20B,lite,llmjudge_llm_only,True,22,matching_archive_count,150,66,77,7,44.0,106,22,100
+t6-06-agentracer,6,6,agentracer,gpt-oss-20B,lite,agentracer_threshold020,True,31,distinct_threshold_and_retry_budget,150,67,78,5,44.67,106,23,101
+t6-06-llmjudge,6,6,llmjudge,gpt-oss-20B,lite,llmjudge_threshold020,True,20,matching_archive_count,150,64,78,8,42.67,106,20,98
+t6-07-agentracer,6,7,agentracer,gpt-oss-20B,lite,agentracer_threshold040,True,19,matching_archive_count,150,63,85,2,42.0,106,19,104
+t6-07-llmjudge,6,7,llmjudge,gpt-oss-20B,lite,llmjudge_threshold040,True,19,matching_archive_count,150,63,83,4,42.0,106,19,102
