@@ -1,0 +1,14 @@
+{
+  "paper_id": "bricken_2023_monosemanticity",
+  "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+  "venue": "Anthropic",
+  "year": 2023,
+  "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+  "topic_tags": [
+    "superposition",
+    "sparse_autoencoders",
+    "mechanistic_interpretability",
+    "features"
+  ],
+  "has_script": false
+}

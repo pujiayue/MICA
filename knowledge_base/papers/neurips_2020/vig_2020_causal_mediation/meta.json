@@ -1,0 +1,13 @@
+{
+  "paper_id": "vig_2020_causal_mediation",
+  "title": "Investigating Gender Bias in Language Models Using Causal Mediation Analysis",
+  "venue": "NeurIPS",
+  "year": 2020,
+  "url": "https://arxiv.org/abs/2004.12265",
+  "topic_tags": [
+    "causal_tracing",
+    "attention",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

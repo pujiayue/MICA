@@ -1,0 +1,3 @@
+# Steering Language Models With Activation Engineering
+
+This paper demonstrates that adding a fixed activation vector to residual stream hidden states during inference (Activation Addition) can reliably steer model behavior. The steering vector is computed as the difference in activations between concept-positive and concept-negative prompts. Key findings: (1) steering effects generalize beyond the training distribution; (2) steering is effective from middle layers onward; (3) the intervention is reversible by negating the vector. The method works for sentiment, topic, and persona steering without any gradient updates.

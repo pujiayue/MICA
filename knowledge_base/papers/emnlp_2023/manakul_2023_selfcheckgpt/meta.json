@@ -1,0 +1,14 @@
+{
+  "paper_id": "manakul_2023_selfcheckgpt",
+  "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+  "venue": "EMNLP",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2303.08896",
+  "topic_tags": [
+    "hallucination",
+    "uncertainty",
+    "calibration",
+    "logits"
+  ],
+  "has_script": false
+}

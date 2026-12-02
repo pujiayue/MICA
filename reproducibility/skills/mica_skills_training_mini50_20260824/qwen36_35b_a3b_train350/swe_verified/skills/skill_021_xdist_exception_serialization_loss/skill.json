@@ -1,0 +1,92 @@
+{
+  "skill_id": "skill_021_xdist_exception_serialization_loss",
+  "name": "xdist_exception_serialization_loss",
+  "version": "1.0",
+  "applicable_error_types": [
+    "attention_sink"
+  ],
+  "analysis_procedure": "1. Identify the failure context: Check if the agent is stuck in a loop or making a critical reasoning error. 2. Verify the error type: Confirm if the error type is 'attention_sink' by checking for high anomaly scores (>0.9) and low attention to the goal. 3. Localize the root cause: Search for exception chain handling code in pytest-xdist, not pytest core. 4. Identify the serialization issue: Look for serialization/deserialization code in xdist's `dsession.py` or relevant modules. 5. Confirm the loss of chain information: Check if `__cause__` and `__context__` attributes are lost during serialization. 6. Provide corrective feedback: Edit the serialization code to explicitly serialize and deserialize `__cause__` and `__context__` attributes. 7. Validate the fix: Ensure that the exception chain information is preserved after serialization/deserialization.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_hidden_state_norm",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The agent successfully identifies the root cause in pytest-xdist's serialization code and provides a fix that preserves exception chain information. The anomaly score should be >0.9, and attention to the goal should be low (<0.2).",
+  "description": "1. Identify the failure context: Check if the agent is stuck in a loop or making a critical reasoning error. 2. Verify the error type: Confirm if the error type is 'attention_sink' by checking for high anomaly scores (>0.9) and low attention to the goal. 3. Localize the root cause: Search for exception chain handling code in pytest-xdist, not pytest core. 4. Identify the serialization issue: Look for serialization/deserialization code in xdist's `dsession.py` or relevant modules. 5. Confirm the loss of chain information: Check if `__cause__` and `__context__` attributes are lost during serialization. 6. Provide corrective feedback: Edit the serialization code to explicitly serialize and deserialize `__cause__` and `__context__` attributes. 7. Validate the fix: Ensure that the exception chain information is preserved after serialization/deserialization.",
+  "example": "The agent was stuck in a loop analyzing pytest core's assertion/rewrite.py, missing the actual bug in pytest-xdist's exception serialization. By identifying the 'attention_sink' error and focusing on xdist's serialization code, the agent successfully localized the root cause and provided a fix.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-02T05:12:34.005411+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "pytest-dev__pytest-5787",
+        "trajectory_id": "6aa59cdc-1723-47ef-9cb4-4b9c145db7d5",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/6aa59cdc/round1/replay_pytest-dev__pytest-5787_2319f51f.jsonl",
+        "source_trajectory_sha256": "cc7f65322e107559b453f0feba37254719173fe82790771ab457cc4bd56fb80d",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/pytest-dev__pytest-5787_d99f99c0.jsonl",
+        "source_failure_trajectory_sha256": "0aa43af6632bfb87fcc863e6f4351754abc1c5c68f78aab080a12a28481102de",
+        "training_event": "ADD",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "552f682e5c38aca9b9482967bc4e2c6ea296af370c9ced3cdf512725a041bd75",
+        "recorded_at": "2026-09-02T05:12:16.433383+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The bug is in pytest-xdist, not pytest core. Searching pytest core code (e.g., assertion/rewrite.py) is a waste of time.",
+    "The agent might be stuck in an 'attention_sink' loop, repeatedly analyzing the same incorrect code path.",
+    "The failure is due to loss of `__cause__` and `__context__` attributes during serialization/deserialization in xdist's `dsession.py`.",
+    "The agent might not realize that xdist serializes exception reports, leading to loss of chain information.",
+    "The agent might focus on AST rewriting issues in pytest core, which are unrelated to the actual problem."
+  ],
+  "trigger_keywords": [
+    "exception chain",
+    "pytest-xdist",
+    "serialization",
+    "deserialization",
+    "root-cause localization",
+    "corrective feedback",
+    "MI evidence",
+    "recovery outcome",
+    "key insight",
+    "research paper",
+    "probe tool",
+    "formalize",
+    "skills library",
+    "gotchas",
+    "analysis_procedure",
+    "tool_calls",
+    "success_criteria",
+    "example",
+    "paper_references"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "pytest-dev__pytest-5787",
+      "trajectory_id": "6aa59cdc-1723-47ef-9cb4-4b9c145db7d5",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/6aa59cdc/round1/replay_pytest-dev__pytest-5787_2319f51f.jsonl",
+      "source_trajectory_sha256": "cc7f65322e107559b453f0feba37254719173fe82790771ab457cc4bd56fb80d",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/pytest-dev__pytest-5787_d99f99c0.jsonl",
+      "source_failure_trajectory_sha256": "0aa43af6632bfb87fcc863e6f4351754abc1c5c68f78aab080a12a28481102de",
+      "training_event": "ADD",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "552f682e5c38aca9b9482967bc4e2c6ea296af370c9ced3cdf512725a041bd75",
+      "recorded_at": "2026-09-02T05:12:16.433383+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

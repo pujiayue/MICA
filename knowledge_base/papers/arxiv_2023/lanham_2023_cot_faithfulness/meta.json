@@ -1,0 +1,14 @@
+{
+  "paper_id": "lanham_2023_cot_faithfulness",
+  "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+  "venue": "arXiv",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2307.13702",
+  "topic_tags": [
+    "reasoning",
+    "chain_of_thought",
+    "faithfulness",
+    "hallucination"
+  ],
+  "has_script": false
+}

@@ -1,0 +1,14 @@
+{
+  "paper_id": "geva_2021_ffn_key_value",
+  "title": "Transformer Feed-Forward Layers Are Key-Value Memories",
+  "venue": "EMNLP",
+  "year": 2021,
+  "url": "https://arxiv.org/abs/2012.14913",
+  "topic_tags": [
+    "factual_knowledge",
+    "hidden_states",
+    "mechanistic_interpretability",
+    "mlp"
+  ],
+  "has_script": false
+}

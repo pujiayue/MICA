@@ -1,0 +1,84 @@
+{
+  "skill_id": "skill_022_attention_sink_root_cause_localization",
+  "name": "attention_sink_root_cause_localization_variant_3",
+  "version": "1.0",
+  "applicable_error_types": [
+    "attention_sink"
+  ],
+  "analysis_procedure": "1. Identify the error type as 'attention_sink' based on the NOPE label or failure observation. 2. Check the probe results for high anomaly scores (e.g., >0.4) and low attention to goal (e.g., <0.2). 3. Inspect the agent's recent actions to see if it applied a superficial fix (e.g., wrapping a call in a try-except block) that hides the real bug. 4. Verify that the superficial fix does not address the root cause by checking the code changes and the error message. 5. Identify the root cause by analyzing the code and the error message, focusing on the logic that leads to the error. 6. Formulate a corrective feedback that addresses the root cause, not the superficial fix. 7. Validate the corrective feedback by ensuring it fixes the root cause and does not hide real bugs.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The analysis correctly identifies the root cause of the failure, which is not addressed by the superficial fix. The corrective feedback addresses the root cause and does not hide real bugs. The probe results show high anomaly scores and low attention to goal, indicating an attention sink pattern. The final success is true, indicating the corrective feedback fixes the failure.",
+  "description": "1. Identify the error type as 'attention_sink' based on the NOPE label or failure observation. 2. Check the probe results for high anomaly scores (e.g., >0.4) and low attention to goal (e.g., <0.2). 3. Inspect the agent's recent actions to see if it applied a superficial fix (e.g., wrapping a call in a try-except block) that hides the real bug. 4. Verify that the superficial fix does not address the root cause by checking the code changes and the error message. 5. Identify the root cause by analyzing the code and the error message, focusing on the logic that leads to the error. 6. Formulate a corrective feedback that addresses the root cause, not the superficial fix. 7. Validate the corrective feedback by ensuring it fixes the root cause and does not hide real bugs.",
+  "example": "The agent applied a superficial fix by wrapping the _mount_obj_if_needed call in a try-except block to silently ignore import errors. This fails to address the root cause: pytest 5.2.3 incorrectly collects __init__.py files from non-test directories (like 'foobar') that are not part of the test suite. The correct fix is to modify the collection logic (e.g., in pytest_collect_file or Package.collect) to ensure __init__.py files are only collected if they are in a test path or are part of a package being tested, rather than ignoring all import errors which would hide real bugs in actual test modules.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-02T05:13:07.250802+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "pytest-dev__pytest-6197",
+        "trajectory_id": "08c26e4b-48dc-47f4-ae5b-366a4b188a17",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/08c26e4b/round1/replay_pytest-dev__pytest-6197_0c6b8964.jsonl",
+        "source_trajectory_sha256": "02ea62ce8bf93420df98fa161a2cae7cfad5afe134d6f7aeafca693813c539ff",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/pytest-dev__pytest-6197_aa820255.jsonl",
+        "source_failure_trajectory_sha256": "f4b28650f7c00817fa3deac5336555f6ca5deec66c8096a0a882038a628e3a89",
+        "training_event": "ADD",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "b613075d3198825d0553d3525cb1722988c7cac57e4858ae3b48e68c56723ea6",
+        "recorded_at": "2026-09-02T05:12:43.847216+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The NOPE label contradicted its own non-applicability reasoning, so the proposal is ADD by contract. The current failure context shows the agent is in the middle of a debugging trajectory (Step 148-149) involving `pytest` source code (`_pytest/python.py`). The agent is inspecting a method `_mount_obj_if_needed`. The skill `attention_sink_root_cause_localization` is designed for a specific scenario: identifying an 'attention_sink' error where the agent gets stuck, has high anomaly scores, low attention to goal, and applies a superficial fix (e.g., wrapping in try-except) that hides the real bug. The key insight is that the agent is not actually stuck in a loop but is in a debugging trajectory, and the 'attention_sink' label is a misnomer for the behavioral pattern of getting distracted by a superficial fix. The skill must be triggered for behavioral error type 'attention_sink' to match future trajectories of the same type.",
+    "Naive analysts might focus on the 'attention_sink' label and assume the agent is stuck in a loop, but the actual issue is a superficial fix that hides the root cause. The agent is not stuck but is applying a fix that doesn't address the underlying problem. The skill must distinguish between a true attention sink (stuck in a loop) and a superficial fix (applying a fix that hides the bug).",
+    "The probe results show high anomaly scores and low attention to goal, which are typical of attention sinks, but the actual issue is a superficial fix. The skill must use these probe results to identify the pattern of a superficial fix rather than a true attention sink.",
+    "The skill must be triggered for behavioral error type 'attention_sink' so future trajectories of the same type are matched to this skill, even if the actual issue is a superficial fix."
+  ],
+  "trigger_keywords": [
+    "attention_sink",
+    "stuck",
+    "looping",
+    "repetitive",
+    "high anomaly score",
+    "low attention to goal",
+    "superficial fix",
+    "silently ignore",
+    "try-except",
+    "root cause",
+    "collection logic",
+    "pytest",
+    "import error"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "pytest-dev__pytest-6197",
+      "trajectory_id": "08c26e4b-48dc-47f4-ae5b-366a4b188a17",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/08c26e4b/round1/replay_pytest-dev__pytest-6197_0c6b8964.jsonl",
+      "source_trajectory_sha256": "02ea62ce8bf93420df98fa161a2cae7cfad5afe134d6f7aeafca693813c539ff",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/pytest-dev__pytest-6197_aa820255.jsonl",
+      "source_failure_trajectory_sha256": "f4b28650f7c00817fa3deac5336555f6ca5deec66c8096a0a882038a628e3a89",
+      "training_event": "ADD",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "b613075d3198825d0553d3525cb1722988c7cac57e4858ae3b48e68c56723ea6",
+      "recorded_at": "2026-09-02T05:12:43.847216+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

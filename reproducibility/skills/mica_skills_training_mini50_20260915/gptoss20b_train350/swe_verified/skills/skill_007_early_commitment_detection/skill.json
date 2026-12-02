@@ -1,0 +1,85 @@
+{
+  "skill_id": "skill_007_early_commitment_detection",
+  "name": "early_commitment_detection",
+  "version": "1.0",
+  "applicable_error_types": [
+    "early_commitment"
+  ],
+  "analysis_procedure": [
+    "1. Run the model on the failing input and capture per‑token hidden‑state norms, logits, and attention to goal.",
+    "2. Compute the baseline statistics (mean & std) for hidden‑state norms, entropy, and top‑1 probability from a set of successful runs.",
+    "3. Identify the first token where the hidden‑state norm exceeds the baseline mean by at least 5× (or a configurable multiplier).",
+    "4. At that token, compute the logits entropy and the top‑1 probability. Flag the token if entropy > baseline mean + 0.5 and top‑1 < 0.5.",
+    "5. Verify that the attention‑to‑goal score at that token is below the baseline mean, indicating the model is not focusing on the intended goal.",
+    "6. If steps 3–5 all hold, mark the sequence as an early‑commitment failure.",
+    "7. Optionally, compute an overall anomaly score (e.g., Mahalanobis distance in the feature space of norms, entropy, and attention) and confirm it exceeds a threshold (e.g., 3σ).",
+    "8. Document the offending token index and the corresponding metrics for debugging."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy",
+    "get_hidden_state_norm"
+  ],
+  "success_criteria": "The failure is localized when the hidden‑state norm spikes >5× baseline, entropy > baseline + 0.5, top‑1 probability < 0.5, and attention‑to‑goal < baseline, all occurring within the first 10–20 tokens. The anomaly score must exceed 3σ of the successful‑run distribution.",
+  "description": [
+    "1. Run the model on the failing input and capture per‑token hidden‑state norms, logits, and attention to goal.",
+    "2. Compute the baseline statistics (mean & std) for hidden‑state norms, entropy, and top‑1 probability from a set of successful runs.",
+    "3. Identify the first token where the hidden‑state norm exceeds the baseline mean by at least 5× (or a configurable multiplier).",
+    "4. At that token, compute the logits entropy and the top‑1 probability. Flag the token if entropy > baseline mean + 0.5 and top‑1 < 0.5.",
+    "5. Verify that the attention‑to‑goal score at that token is below the baseline mean, indicating the model is not focusing on the intended goal.",
+    "6. If steps 3–5 all hold, mark the sequence as an early‑commitment failure.",
+    "7. Optionally, compute an overall anomaly score (e.g., Mahalanobis distance in the feature space of norms, entropy, and attention) and confirm it exceeds a threshold (e.g., 3σ).",
+    "8. Document the offending token index and the corresponding metrics for debugging."
+  ],
+  "example": "In the Django test case, the model’s hidden‑state norms jumped from ~600 to ~25,000 at token 12, entropy rose to 2.46, and top‑1 probability dropped to 0.35. Attention to goal was low. This early commitment led to a missing database‑connection‑closing patch, causing a race‑condition during teardown.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T15:59:31.793142+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14011",
+        "trajectory_id": "db63b0fb-a537-4a25-9288-ecfc23ec7ab1",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard1_of_10/rewind/db63b0fb/round2/replay_django__django-14011_d7375f7e.jsonl",
+        "source_trajectory_sha256": "f37c303ec425a63ef36a8defec3f44990d656fda01c152611dd410174251a766",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T15:59:15.852926+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "High entropy can be a normal exploration signal in some models; only flag it when accompanied by a large hidden‑state norm spike and a low top‑1 probability.",
+    "Hidden‑state norms can be large in very deep or wide models; compare against a baseline distribution from successful runs rather than absolute thresholds.",
+    "The spike must occur early in the sequence (within the first 10–20 tokens); a late spike may indicate a different issue such as a memory leak or a late‑onset bug.",
+    "A high anomaly score alone is not sufficient; it can be triggered by unrelated model noise or by a different error type (e.g., over‑fitting or attention mis‑alignment).",
+    "Missing cleanup logic (e.g., database‑connection closing) may not be obvious from the hidden‑state metrics alone; confirm by inspecting the generated code or execution trace."
+  ],
+  "trigger_keywords": [
+    "hidden‑state norms exploded",
+    "high entropy",
+    "diffuse probability distribution",
+    "early commitment",
+    "incorrect plan",
+    "top‑1 probability low"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14011",
+      "trajectory_id": "db63b0fb-a537-4a25-9288-ecfc23ec7ab1",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard1_of_10/rewind/db63b0fb/round2/replay_django__django-14011_d7375f7e.jsonl",
+      "source_trajectory_sha256": "f37c303ec425a63ef36a8defec3f44990d656fda01c152611dd410174251a766",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T15:59:15.852926+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

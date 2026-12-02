@@ -1,0 +1,13 @@
+{
+  "paper_id": "arxiv_2023_2303.08112",
+  "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens",
+  "venue": "arXiv",
+  "year": 2023,
+  "url": "http://arxiv.org/abs/2303.08112v6",
+  "arxiv_id": "2303.08112",
+  "topic_tags": [
+    "hidden_states",
+    "logits"
+  ],
+  "has_script": false
+}

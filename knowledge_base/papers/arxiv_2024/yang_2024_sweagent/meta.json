@@ -1,0 +1,14 @@
+{
+  "paper_id": "yang_2024_sweagent",
+  "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+  "venue": "arXiv",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2405.15793",
+  "topic_tags": [
+    "agent",
+    "software_engineering",
+    "swe_bench",
+    "tool_use"
+  ],
+  "has_script": false
+}

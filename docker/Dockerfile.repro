@@ -1,0 +1,25 @@
+ARG PYTHON_IMAGE=python:3.12.3-slim-bookworm
+FROM ${PYTHON_IMAGE}
+
+ARG UV_VERSION=0.8.15
+ENV DEBIAN_FRONTEND=noninteractive \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "120";\nAcquire::https::Timeout "120";\n' \
+      > /etc/apt/apt.conf.d/80-retries \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl ffmpeg git tini \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -LsSf "https://astral.sh/uv/${UV_VERSION}/install.sh" | sh
+
+ENV PATH=/root/.local/bin:${PATH}
+WORKDIR /workspace
+COPY . /workspace
+RUN uv sync --frozen --link-mode copy
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+HEALTHCHECK --interval=30s --timeout=20s --start-period=20s --retries=3 \
+  CMD ["python3", "scripts/repro/preflight.py", "--profile", "code"]
+CMD ["python3", "scripts/repro/preflight.py", "--profile", "code"]

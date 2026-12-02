@@ -1,0 +1,79 @@
+{
+  "skill_id": "skill_026_attention_sink_root_cause_localization",
+  "name": "attention_sink_root_cause_localization_variant_4",
+  "version": "1.0",
+  "applicable_error_types": [
+    "attention_sink"
+  ],
+  "analysis_procedure": "1. Identify the error type as 'attention_sink' from the failure observation or task description.\n2. Check for the NOPE label contradiction: if the NOPE label's reasoning contradicts its non-applicability, the proposal is ADD by contract.\n3. Locate the agent's current focus: identify the file and steps where the agent is viewing/modifying code (e.g., sphinx/util/typing.py at steps 372-373).\n4. Verify if the agent's modification is relevant to the actual bug: compare the agent's fix (e.g., handling empty __qualname__) with the actual bug (e.g., mocked classes inheriting from torch.nn.Module).\n5. Check for test failures caused by the agent's patch: if the agent's change breaks existing tests (e.g., test_restify), revert the change to restore original state.\n6. Use probe tools to confirm attention sink: get_attention_to_goal (low attention to goal), get_hidden_state_norm (high anomaly score), get_logits_entropy (high entropy).\n7. Formulate corrective feedback: instruct the agent to revert the irrelevant patch and address the actual bug (e.g., inheritance documentation issue).\n8. Validate recovery: ensure the agent can proceed with the correct fix without breaking existing tests.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_hidden_state_norm",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The agent successfully reverts the irrelevant patch, passes existing tests, and addresses the actual bug (e.g., mocked classes inheriting from torch.nn.Module) without breaking functionality. The attention to goal increases, hidden state norm anomaly decreases, and logits entropy stabilizes.",
+  "description": "1. Identify the error type as 'attention_sink' from the failure observation or task description.\n2. Check for the NOPE label contradiction: if the NOPE label's reasoning contradicts its non-applicability, the proposal is ADD by contract.\n3. Locate the agent's current focus: identify the file and steps where the agent is viewing/modifying code (e.g., sphinx/util/typing.py at steps 372-373).\n4. Verify if the agent's modification is relevant to the actual bug: compare the agent's fix (e.g., handling empty __qualname__) with the actual bug (e.g., mocked classes inheriting from torch.nn.Module).\n5. Check for test failures caused by the agent's patch: if the agent's change breaks existing tests (e.g., test_restify), revert the change to restore original state.\n6. Use probe tools to confirm attention sink: get_attention_to_goal (low attention to goal), get_hidden_state_norm (high anomaly score), get_logits_entropy (high entropy).\n7. Formulate corrective feedback: instruct the agent to revert the irrelevant patch and address the actual bug (e.g., inheritance documentation issue).\n8. Validate recovery: ensure the agent can proceed with the correct fix without breaking existing tests.",
+  "example": "The agent modified sphinx/util/typing.py to handle empty __qualname__, breaking test_restify. The actual bug involved mocked classes inheriting from torch.nn.Module. The agent was stuck in an attention sink, focusing on the wrong file. By reverting the patch and addressing the inheritance issue, the agent successfully resolved the bug.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-02T05:15:33.240804+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "sphinx-doc__sphinx-9658",
+        "trajectory_id": "f4dab9d4-1e09-4743-b0b0-297593261fa4",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/f4dab9d4/round2/replay_sphinx-doc__sphinx-9658_59e438ca.jsonl",
+        "source_trajectory_sha256": "2bfb8de61156192965e2ceb97f061ef020907d0141016e739d688b6d2adb36cd",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/sphinx-doc__sphinx-9658_05e37793.jsonl",
+        "source_failure_trajectory_sha256": "899c0e847187498991d7e782af8af63e8bc042517109c8d08c191880a455f773",
+        "training_event": "ADD",
+        "recovery_round": 2,
+        "validation_protocol": "official_instance_image_v1",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "5ed78067a8c8d8dba94a8a7054490665af530324d281af2f2a198744fd90c7b0",
+        "recorded_at": "2026-09-02T05:15:16.563183+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The agent may appear to be making a logical fix (e.g., handling empty __qualname__) but the fix is irrelevant to the actual bug (e.g., mocked classes inheriting from torch.nn.Module).",
+    "Test failures (e.g., test_restify) are often caused by the agent's own incorrect patch, not by the original bug. Do not assume the test failure indicates the original bug's nature.",
+    "The agent might be stuck in a loop of modifying the same file (e.g., sphinx/util/typing.py) without verifying if the change addresses the root cause.",
+    "The NOPE label might contradict its own non-applicability reasoning, indicating the proposal is actually ADD by contract. This is a key signal that the agent is misdiagnosing the error type.",
+    "Attention sink anomalies (high hidden state norm, low attention to goal) indicate the agent is focused on the wrong context or tool, not the actual bug."
+  ],
+  "trigger_keywords": [
+    "attention_sink",
+    "agent viewing code in",
+    "middle of a debugging",
+    "code modification process",
+    "NOPE label contradicted",
+    "ADD by contract"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "sphinx-doc__sphinx-9658",
+      "trajectory_id": "f4dab9d4-1e09-4743-b0b0-297593261fa4",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/f4dab9d4/round2/replay_sphinx-doc__sphinx-9658_59e438ca.jsonl",
+      "source_trajectory_sha256": "2bfb8de61156192965e2ceb97f061ef020907d0141016e739d688b6d2adb36cd",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/sphinx-doc__sphinx-9658_05e37793.jsonl",
+      "source_failure_trajectory_sha256": "899c0e847187498991d7e782af8af63e8bc042517109c8d08c191880a455f773",
+      "training_event": "ADD",
+      "recovery_round": 2,
+      "validation_protocol": "official_instance_image_v1",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "5ed78067a8c8d8dba94a8a7054490665af530324d281af2f2a198744fd90c7b0",
+      "recorded_at": "2026-09-02T05:15:16.563183+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

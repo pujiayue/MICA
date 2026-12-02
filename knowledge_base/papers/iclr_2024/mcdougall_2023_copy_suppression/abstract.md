@@ -1,0 +1,3 @@
+# Copy Suppression: Comprehensively Understanding an Attention Head
+
+This paper provides a comprehensive mechanistic analysis of a single attention head (L10.H7 in GPT-2 Small) that implements copy suppression. Copy suppression is the mechanism by which a model reduces the probability of tokens that it has just copied from context, preventing pathological repetition. The paper shows this head is responsible for most of the self-repair behavior in the model: when other heads produce wrong tokens, copy suppression heads reduce their probability. Key finding: copy suppression is a universal phenomenon appearing in all large transformers.

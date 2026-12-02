@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "protocol_id": "skills_train_mini50_protocol_20260824",
+  "frozen": true,
+  "created_at": "2026-08-24T03:42:51.672164+00:00",
+  "priority": "finish_train_only_skill_induction_before_formal_mica_evaluation",
+  "models": [
+    "qwen35_9b",
+    "qwen36_35b_a3b"
+  ],
+  "datasets": {
+    "swe_verified": {
+      "all_count": 500,
+      "train": {
+        "path": "data/splits/skills_train_mini50_protocol_20260824/swe_verified_train350.txt",
+        "count": 350,
+        "sha256": "693827f6d6ef72f1924d3629d6e5aca2746605d65917af2e018c7c2536ca19a6"
+      },
+      "test": {
+        "path": "data/splits/skills_train_mini50_protocol_20260824/swe_verified_test50.txt",
+        "count": 50,
+        "sha256": "4fe0948cceaedfedc06075975e42540641cae4854a3d043507afd4b93d2f1970"
+      },
+      "train_test_overlap": 0,
+      "unused_count": 100,
+      "unused_ids_sha256": "26645adde47824fbf5625955cb5d7957838d59d3ed54e99e9ab7f39e587ffc29",
+      "coverage_complete": false
+    },
+    "swe_lite": {
+      "all_count": 300,
+      "train": {
+        "path": "data/splits/skills_train_mini50_protocol_20260824/swe_lite_train150.txt",
+        "count": 150,
+        "sha256": "8fafd69b0ee540d442d912580870e895c79e3496bb5a68aeafc15e9b1c56b5cc"
+      },
+      "test": {
+        "path": "data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt",
+        "count": 150,
+        "sha256": "3b24c2d079c9b6b9dec90637ec73d8499d7fa239a6c313a65342a62a81c61faa"
+      },
+      "train_test_overlap": 0,
+      "unused_count": 0,
+      "unused_ids_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "coverage_complete": true
+    }
+  },
+  "verified_train350_repair": {
+    "source_protocol": "frozen_four_dataset_protocol_20260816",
+    "selection_rule": "retain old train350 IDs not in mini50, then append the first 35 old test150 IDs that are not in mini50",
+    "retained_count": 315,
+    "removed_mini50_count": 35,
+    "removed_mini50_ids": [
+      "django__django-11815",
+      "django__django-11848",
+      "django__django-11880",
+      "django__django-11951",
+      "django__django-11964",
+      "django__django-11999",
+      "django__django-12050",
+      "django__django-12143",
+      "django__django-12155",
+      "django__django-12193",
+      "django__django-12262",
+      "django__django-12273",
+      "django__django-12276",
+      "django__django-12304",
+      "django__django-12308",
+      "django__django-12406",
+      "django__django-12708",
+      "django__django-12713",
+      "django__django-9296",
+      "sphinx-doc__sphinx-10323",
+      "sphinx-doc__sphinx-10435",
+      "sphinx-doc__sphinx-10673",
+      "sphinx-doc__sphinx-11510",
+      "sphinx-doc__sphinx-7590",
+      "sphinx-doc__sphinx-7748",
+      "sphinx-doc__sphinx-7985",
+      "sphinx-doc__sphinx-8056",
+      "sphinx-doc__sphinx-8265",
+      "sphinx-doc__sphinx-8269",
+      "sphinx-doc__sphinx-8548",
+      "sphinx-doc__sphinx-9229",
+      "sphinx-doc__sphinx-9320",
+      "sphinx-doc__sphinx-9367",
+      "sphinx-doc__sphinx-9461",
+      "sphinx-doc__sphinx-9698"
+    ],
+    "added_nonmini_count": 35,
+    "added_nonmini_ids": [
+      "astropy__astropy-13398",
+      "astropy__astropy-13453",
+      "astropy__astropy-13579",
+      "astropy__astropy-14096",
+      "astropy__astropy-14365",
+      "astropy__astropy-14598",
+      "astropy__astropy-14995",
+      "django__django-10554",
+      "django__django-10973",
+      "django__django-10999",
+      "django__django-11087",
+      "django__django-11095",
+      "django__django-11138",
+      "django__django-11163",
+      "django__django-11276",
+      "django__django-11400",
+      "django__django-11433",
+      "django__django-11451",
+      "django__django-11477",
+      "django__django-11490",
+      "django__django-11532",
+      "django__django-11734",
+      "django__django-12125",
+      "django__django-12741",
+      "django__django-12858",
+      "django__django-12965",
+      "django__django-13033",
+      "django__django-13112",
+      "django__django-13158",
+      "django__django-13195",
+      "django__django-13212",
+      "django__django-13590",
+      "django__django-13794",
+      "django__django-13837",
+      "django__django-13933"
+    ],
+    "final_count": 350,
+    "final_mini50_overlap": 0
+  },
+  "verified_test_policy": "Only the frozen 50-case Verified-Mini set may be used for current formal evaluation; all 50 IDs are forbidden to skills training.",
+  "ground_truth_policy": "Reference solution patches are visible only in the supervised retry pass for prior valid-but-unrecovered training cases."
+}

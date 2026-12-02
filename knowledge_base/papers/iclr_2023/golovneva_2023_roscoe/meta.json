@@ -1,0 +1,14 @@
+{
+  "paper_id": "golovneva_2023_roscoe",
+  "title": "ROSCOE: A Suite of Metrics for Scoring Step-by-Step Reasoning",
+  "venue": "ICLR",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2212.07919",
+  "topic_tags": [
+    "reasoning",
+    "planning",
+    "evaluation",
+    "chain_of_thought"
+  ],
+  "has_script": false
+}

@@ -1,0 +1,5 @@
+ARG INSTANCE_IMAGE
+FROM ${INSTANCE_IMAGE} AS source
+
+FROM scratch AS export
+COPY --from=source /testbed/ /

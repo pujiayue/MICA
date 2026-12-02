@@ -1,0 +1,14 @@
+{
+  "paper_id": "arxiv_2025_2504.19483",
+  "title": "Improving Reasoning Performance in Large Language Models via Representation Engineering",
+  "venue": "arXiv",
+  "year": 2025,
+  "url": "http://arxiv.org/abs/2504.19483v1",
+  "arxiv_id": "2504.19483",
+  "topic_tags": [
+    "activation_steering",
+    "hidden_states",
+    "logits"
+  ],
+  "has_script": false
+}

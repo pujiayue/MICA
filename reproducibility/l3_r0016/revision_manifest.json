@@ -1,0 +1,31 @@
+{
+  "revision": "r0016",
+  "source_sha256": {
+    "build_l3v3_library.py": "a5aedcf68cdff917f3682c0e8d84ca98dcc0c00453dad2a31f6fd4a141eca94a",
+    "l3_v3_injector.py": "581fde0b0c6db1f9b0e2b171bc82bc9996e63db43e3bb77ffd937a776a0c4c8b"
+  },
+  "runtime_source_sha256": {
+    "run_l3_v3_case.py": "9ab38a6a13fa7c549da82c50257803079d7a77eec83ad0eb0fc02342ab73b8dc",
+    "build_l3v3_library.py": "ce987264997311e0bafebaba2387d7fdfecf4ca9d3839a6ada9975ead542a49b",
+    "run_verified_four_models_l3v3_20260926.py": "c073b3ff8ad1a671a53a5de2adc5712bcb9f4d99f23d9cec0b879fbd609ce1be",
+    "l3_campaign_injector.py": "369d5a80c76fa8725aea46caee5127e668d3e2ec8dddd7f0094fa13e2167a26b",
+    "coordinate_verified_four_models_l3v3_20260926.py": "a4a57e6c8a5befc1af8ca91bcbd16736bcdf5ae80f1dda17905abbe4ba57a8b3",
+    "run_l3_v3_campaign_20260926.py": "e5257a86dbb9ad2b71f6ab2007d99f5924ebf998a25cc2d1bc10fe2700b9602d",
+    "l3_offline_test.py": "1653815a8d5da0bb293467b3be075de53ce783685b4d1d3b0fa73c2370fb658c",
+    "l3_v3_injector.py": "8acf30e05c5fa4cd4b3cc472bb95a768cabdbf8be4a0f348655d12f49bf0d2c2",
+    "l3_case_core_v3.py": "ced099adc83a66777b1e78a39528ddc6accd784d7081b70a0b72c1a875b75391"
+  },
+  "runtime_adapter_sha256": {
+    "runtime_isolation_20260927.py": "ff51d48d976e81ad46554159c01c438143953c87dacade788932cc89acde72d3",
+    "model_cache_route_20260927.py": "afb36f624a0006d81af6cbf3bd000b28ad7793891180a20377b3a21f4fb4c280",
+    "offline_check_transport_20260927.py": "39cdedf22a08c7cc04c0164c5e10cf6640966122962a3131cdbd664f466b5673",
+    "parallel_tail_scheduler_20260927.py": "e271f1c0b8406529d7aa7986391b587c37545c8c160cd5477fc350fc4fd6e4d3",
+    "sitecustomize.py": "74cd6b7a25e83b1cc6e20a3c91ed30c110354e10f41b49e3603e8625cb6c052a",
+    "revision_loader_20260927.py": "025f3bd0579b57cd6370caf5a91576a5ed687d620ee5b9637f29384913ae32bb",
+    "l3_system_prompt_delivery_20260929.py": "4bfbe48c7708be035dbe04fb0d922871bda9f16109765dce3167cdb82889be4b"
+  },
+  "validated_at": 1790865754.840916,
+  "development_status": "adaptive Verified-mini optimization",
+  "no_test_case_specific_injected_solutions": true,
+  "zero_online_interventions": true
+}

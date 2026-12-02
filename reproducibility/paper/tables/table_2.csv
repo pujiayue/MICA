@@ -1,0 +1,7 @@
+Max Act steps,Localizer,Evaluation records,Recovered baseline failures,Combined resolutions,vs. Base (pp),
+300,AgentTracer,98/106,26/106 (24.53%),70/150 (46.67%),+17.33,
+300,LLM-as-Judge,97/106,23/106 (21.70%),67/150 (44.67%),+15.33,
+400,AgentTracer,95/106,20/106 (18.87%),64/150 (42.67%),+13.33,
+400,LLM-as-Judge,96/106,18/106 (16.98%),62/150 (41.33%),+12.00,
+500,AgentTracer,106/106,31/106 (29.25%),75/150 (50.00%),+20.67,
+500,LLM-as-Judge,106/106,26/106 (24.53%),70/150 (46.67%),+17.33,

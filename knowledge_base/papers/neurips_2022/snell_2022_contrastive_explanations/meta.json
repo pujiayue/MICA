@@ -1,0 +1,13 @@
+{
+  "paper_id": "snell_2022_contrastive_explanations",
+  "title": "Learning to Generate Explanations from Neural Networks with Reinforcement Learning",
+  "venue": "NeurIPS",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2209.10759",
+  "topic_tags": [
+    "contrastive_analysis",
+    "mechanistic_interpretability",
+    "explanation"
+  ],
+  "has_script": false
+}

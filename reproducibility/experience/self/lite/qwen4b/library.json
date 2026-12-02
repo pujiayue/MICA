@@ -1,0 +1,105 @@
+{
+  "algorithm": "contract_divergence_replay_v20",
+  "application_protocol": {
+    "instruction": "Activate a WHEN clause only when the issue, loaded code, or an existing test supplies evidence. Before editing, ledger exact requested/preserved observations, the real path to each final effect, and actual boundary values/types/API/terminal states. Use the nearest existing test or its code to locate the first contract divergence; only then select the edit boundary\u2014proximity and fewest lines are not ownership. After editing, replay the same ledger in the supplied runtime.",
+    "stage_order": [
+      "DELTA"
+    ]
+  },
+  "causal_abstraction": "complete training diagnosis plus verified successful-redo patch shape -> clause-local applicability, exact changed/preserved observations, executable path replay, first contract divergence, actual interface and terminal representations, complete product delta, and same-test runtime proof; regexes route but never replace source evidence",
+  "completion_rule": "Stop only when the same ledger replays: requested outputs are exact, preserved observations are unchanged, every evidenced final effect is reached, and terminal paths terminate. Inspect the whole diff. Only relevant existing assertions with zero exit in the supplied runtime close work.",
+  "composition": "ordered_contract_divergence_replay",
+  "conflict_policy": [
+    "Exact issue and existing-test evidence beats symmetry, normalization, and general cleanup.",
+    "Select an edit boundary by the first demonstrated contract divergence; locality and line count do not establish behavioral ownership.",
+    "A loaded existing test outranks a self-authored snippet; neither new tests nor scaffolding can close an unresolved existing failure."
+  ],
+  "correction_policy": "retain safe supplied correction clauses at source scope; attach only operation clauses that match a routed claim, mark unmatched claims diagnosis-only instead of projecting unrelated correction text, and exclude environment workarounds, validation substitutes, scope evasion, and unsupported product-edit bans; render only merged general safeguards",
+  "decision_precedence": [
+    "issue_exact_observables_and_explicit_preservation",
+    "loaded_existing_test_and_runtime_contract",
+    "first_contract_divergence_on_each_evidenced_path",
+    "smallest_complete_behavior_delta",
+    "same_ledger_replay_and_final_diff",
+    "new_tests_or_speculation"
+  ],
+  "schema_version": 3,
+  "skills": [
+    {
+      "content": "WHEN the first divergence is located; DO make the smallest complete behavior delta in loaded production source; CHECK the whole diff plus parse/import; remove scaffolding, speculative rewrites, debug/scratch/duplicate/unrelated hunks.",
+      "document": "Conditional obligation gate grounded in clause-local diagnosis, matched correction when present, and actual successful-redo product-patch evidence.",
+      "metadata": {
+        "activation": "precase_all_merged_once; issue, loaded code, existing tests, and runtime determine applicability; locate first divergence and replay the same evidence before completion",
+        "causal_dependencies": [
+          {
+            "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+            "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+            "condition": "a mechanical edit can miss its target or checkout",
+            "name": "patch_application",
+            "prompt": "first divergence established -> complete loaded product delta -> inspect diff",
+            "source_tasks": [
+              "scikit-learn__scikit-learn-13439"
+            ]
+          }
+        ],
+        "repair_record": {
+          "action": "make the smallest complete behavior delta in loaded production source",
+          "check": "the whole diff plus parse/import; remove scaffolding, speculative rewrites, debug/scratch/duplicate/unrelated hunks.",
+          "condition": "the first divergence is located"
+        },
+        "source_claim_evidence": {
+          "patch_application": {
+            "scikit-learn__scikit-learn-13439": {
+              "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+              "applicability_evidence": [
+                "This is the first irreversible wrong decision - the agent edited the wrong file path, causing all subsequent work to be wasted on a symlinked directory that wasn't being used by the installed package."
+              ],
+              "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+              "condition": "a mechanical edit can miss its target or checkout",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "sklearn/pipeline.py"
+                ],
+                "final_patch_sha256": "f90d202e273ca013328793e0bb763656dac8d173b29d104902b44482157f1892",
+                "final_success": true,
+                "production_files": [
+                  "sklearn/pipeline.py"
+                ],
+                "rewind_success": true,
+                "round_num": 1,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen4b/trajectories/scikit-learn__scikit-learn-13439_replay_scikit-learn__scikit-learn-13439_e8124409.jsonl",
+                "trajectory_sha256": "4dd210284c5cc6e7174b93be988da594f1cf526b27bd405819843bc0346f2ae5",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            }
+          }
+        },
+        "source_cues": {
+          "scikit-learn__scikit-learn-13439": [
+            "This is the first irreversible wrong decision - the agent edited the wrong file path, causing all subsequent work to be wasted on a symlinked directory that wasn't being used by the installed package."
+          ]
+        },
+        "source_dependency_evidence": {
+          "patch_application": {
+            "scikit-learn__scikit-learn-13439": [
+              "This is the first irreversible wrong decision - the agent edited the wrong file path, causing all subsequent work to be wasted on a symlinked directory that wasn't being used by the installed package."
+            ]
+          }
+        },
+        "source_routing_evidence": {
+          "scikit-learn__scikit-learn-13439": [
+            "This is the first irreversible wrong decision - the agent edited the wrong file path, causing all subsequent work to be wasted on a symlinked directory that wasn't being used by the installed package."
+          ]
+        },
+        "source_tasks": [
+          "scikit-learn__scikit-learn-13439"
+        ],
+        "stage": "DELTA"
+      },
+      "name": "l3v3_edit_integrity"
+    }
+  ]
+}

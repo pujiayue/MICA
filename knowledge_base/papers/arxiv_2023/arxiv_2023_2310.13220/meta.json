@@ -1,0 +1,14 @@
+{
+  "paper_id": "arxiv_2023_2310.13220",
+  "title": "Towards Understanding How Transformers Learn In-context Through a Representation Learning Lens",
+  "venue": "arXiv",
+  "year": 2023,
+  "url": "http://arxiv.org/abs/2310.13220v2",
+  "arxiv_id": "2310.13220",
+  "topic_tags": [
+    "hidden_states",
+    "induction_heads",
+    "logits"
+  ],
+  "has_script": false
+}

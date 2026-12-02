@@ -1,0 +1,14 @@
+{
+  "paper_id": "meng_2022_rome",
+  "title": "Locating and Editing Factual Associations in GPT",
+  "venue": "NeurIPS",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2202.05262",
+  "topic_tags": [
+    "causal_tracing",
+    "factual_knowledge",
+    "hidden_states",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

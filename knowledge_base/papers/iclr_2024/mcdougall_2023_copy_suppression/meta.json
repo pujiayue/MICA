@@ -1,0 +1,14 @@
+{
+  "paper_id": "mcdougall_2023_copy_suppression",
+  "title": "Copy Suppression: Comprehensively Understanding an Attention Head",
+  "venue": "ICLR",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2310.04625",
+  "topic_tags": [
+    "circuits",
+    "attention",
+    "copy_suppression",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

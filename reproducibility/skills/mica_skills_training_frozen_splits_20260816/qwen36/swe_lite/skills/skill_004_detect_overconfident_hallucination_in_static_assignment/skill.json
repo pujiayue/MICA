@@ -1,0 +1,82 @@
+{
+  "skill_id": "skill_004_detect_overconfident_hallucination_in_static_assignment",
+  "name": "detect_overconfident_hallucination_in_static_assignment",
+  "version": "1.0",
+  "applicable_error_types": [
+    "overconfident_hallucination",
+    "goal_drift"
+  ],
+  "analysis_procedure": [
+    "1. Identify the specific AttributeError in the test failure log. Note the missing attribute name (e.g., `_parse_to_version_info` or `version_info`).",
+    "2. Review the agent's proposed edit. Check if the agent attempted to add the missing attribute via a static assignment (e.g., `attr = 'value'` or `attr = (1, 2, 3)`).",
+    "3. Verify the library's actual versioning mechanism. Search for existing version-related code (e.g., `__version__`, `version.py`, `_parse_to_version_info`). Determine if the library uses dynamic parsing or a specific tuple structure.",
+    "4. Check the agent's internal state metrics (anomaly score). If the anomaly score is high (>0.8), it indicates the model was uncertain about the fix. Note that proceeding despite high uncertainty is a hallmark of overconfident hallucination.",
+    "5. Compare the agent's static assignment with the library's expected structure. If the library uses dynamic parsing or a complex tuple, the static assignment is structurally incorrect.",
+    "6. Confirm that the test failure persists or changes to a related attribute error, indicating the agent's fix did not address the root cause and may have caused a side effect (e.g., shadowing a dynamic attribute).",
+    "7. Conclude that the agent hallucinated a simple fix without verifying the library's internal API, leading to a behavioral error of 'overconfident_hallucination'."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The analysis correctly identifies that the agent's static assignment is structurally incompatible with the library's dynamic versioning mechanism. The high anomaly score is correctly interpreted as a signal of uncertainty that was ignored. The distinction between the attribute the agent tried to add and the attribute the test checks is clarified. The error is classified as 'overconfident_hallucination' due to the agent proceeding despite internal uncertainty and without verifying the library's API.",
+  "description": [
+    "1. Identify the specific AttributeError in the test failure log. Note the missing attribute name (e.g., `_parse_to_version_info` or `version_info`).",
+    "2. Review the agent's proposed edit. Check if the agent attempted to add the missing attribute via a static assignment (e.g., `attr = 'value'` or `attr = (1, 2, 3)`).",
+    "3. Verify the library's actual versioning mechanism. Search for existing version-related code (e.g., `__version__`, `version.py`, `_parse_to_version_info`). Determine if the library uses dynamic parsing or a specific tuple structure.",
+    "4. Check the agent's internal state metrics (anomaly score). If the anomaly score is high (>0.8), it indicates the model was uncertain about the fix. Note that proceeding despite high uncertainty is a hallmark of overconfident hallucination.",
+    "5. Compare the agent's static assignment with the library's expected structure. If the library uses dynamic parsing or a complex tuple, the static assignment is structurally incorrect.",
+    "6. Confirm that the test failure persists or changes to a related attribute error, indicating the agent's fix did not address the root cause and may have caused a side effect (e.g., shadowing a dynamic attribute).",
+    "7. Conclude that the agent hallucinated a simple fix without verifying the library's internal API, leading to a behavioral error of 'overconfident_hallucination'."
+  ],
+  "example": "In the matplotlib case, the agent tried to add `version_info = '3.8.0'` to `__init__.py`. The test failed with `AttributeError: module 'matplotlib' has no attribute '_parse_to_version_info'`. The agent's fix was a static string assignment, but matplotlib uses a dynamic parsing function. The agent's anomaly score was 0.8247, indicating uncertainty. The analyst correctly identified that the agent hallucinated a simple fix without checking the library's versioning mechanism, leading to the 'overconfident_hallucination' error.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-08-21T06:23:25.998466+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "matplotlib__matplotlib-18869",
+        "trajectory_id": "4047aa63-2917-4fa5-80e8-c72dc2862e1a",
+        "source_trajectory_path": "work/rewind/da40ff31/round1/replay_matplotlib__matplotlib-18869_4047aa63.jsonl",
+        "source_trajectory_sha256": "7d8273f98e185b20aafc2e8e75e26762f61c23b9e25af8a0c12d1acc0f2248fe",
+        "result_row_sha256": "f916dd05dccf0fb5652baa29dcfefbf690ef39e7dd385c8e2e21becee2693395",
+        "training_event": "ADD",
+        "history_date": "2026-08-21T06:23:25.998466+00:00",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+        "time_delta_seconds": 28.961
+      }
+    }
+  ],
+  "gotchas": [
+    "Apply only when the recorded trajectory evidence and applicable error type match; do not infer missing probe signals."
+  ],
+  "trigger_keywords": [
+    "overconfident_hallucination",
+    "goal_drift",
+    "detect_overconfident_hallucination_in_static_assignment"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "matplotlib__matplotlib-18869",
+      "trajectory_id": "4047aa63-2917-4fa5-80e8-c72dc2862e1a",
+      "source_trajectory_path": "work/rewind/da40ff31/round1/replay_matplotlib__matplotlib-18869_4047aa63.jsonl",
+      "source_trajectory_sha256": "7d8273f98e185b20aafc2e8e75e26762f61c23b9e25af8a0c12d1acc0f2248fe",
+      "result_row_sha256": "f916dd05dccf0fb5652baa29dcfefbf690ef39e7dd385c8e2e21becee2693395",
+      "training_event": "ADD",
+      "history_date": "2026-08-21T06:23:25.998466+00:00",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+      "time_delta_seconds": 28.961
+    }
+  ],
+  "provenance_status": "reconstructed_from_persisted_evidence"
+}

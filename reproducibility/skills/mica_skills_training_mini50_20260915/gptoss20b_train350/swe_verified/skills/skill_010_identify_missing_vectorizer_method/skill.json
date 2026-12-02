@@ -1,0 +1,90 @@
+{
+  "skill_id": "skill_010_identify_missing_vectorizer_method",
+  "name": "identify_missing_vectorizer_method",
+  "version": "1.0",
+  "applicable_error_types": [
+    "context_ignorance"
+  ],
+  "analysis_procedure": [
+    "1. Verify the object is an instance of `sklearn.feature_extraction.text.CountVectorizer` (or a subclass).",
+    "2. Inspect the `vocabulary_` attribute: if it is `None`, the vectorizer has not been fitted; raise `NotFittedError` or prompt the user to fit it.",
+    "3. Check for the presence of the `get_feature_names_out` method (preferred API). If it exists, use it to retrieve feature names.",
+    "4. If `get_feature_names_out` is absent, look for `get_feature_names`. If found, confirm it is callable (not a property).",
+    "5. If neither method is present, examine the scikit‑learn version (`sklearn.__version__`). For versions < 0.22, `get_feature_names` should exist; for >= 1.0, it is deprecated.",
+    "6. If the vectorizer is wrapped in a `Pipeline`, access the underlying step (`pipeline.named_steps['vectorizer']`) and repeat steps 2‑5.",
+    "7. If the vectorizer appears fitted but still raises `NotFittedError`, suspect a hidden‑state anomaly. Use `get_attention_to_goal` and `get_logits_entropy` to confirm the agent’s focus is on the correct tool call; if the entropy is low and attention is high on the tool invocation, the agent may be ignoring internal state.",
+    "8. Optionally, if available, call `get_hidden_state_norm` to detect abnormal layer‑norm values that could corrupt the fitted flag.",
+    "9. Report the correct method to use (`get_feature_names_out`) and advise the user to update their code accordingly."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The skill successfully identifies whether the vectorizer is fitted, locates the correct method for retrieving feature names (`get_feature_names_out` or `get_feature_names`), and explains any discrepancy caused by API changes or hidden‑state corruption. A quantitative indicator is a 100% match between the detected method and the one required by the current scikit‑learn version, and a clear explanation of any anomaly detected.",
+  "description": [
+    "1. Verify the object is an instance of `sklearn.feature_extraction.text.CountVectorizer` (or a subclass).",
+    "2. Inspect the `vocabulary_` attribute: if it is `None`, the vectorizer has not been fitted; raise `NotFittedError` or prompt the user to fit it.",
+    "3. Check for the presence of the `get_feature_names_out` method (preferred API). If it exists, use it to retrieve feature names.",
+    "4. If `get_feature_names_out` is absent, look for `get_feature_names`. If found, confirm it is callable (not a property).",
+    "5. If neither method is present, examine the scikit‑learn version (`sklearn.__version__`). For versions < 0.22, `get_feature_names` should exist; for >= 1.0, it is deprecated.",
+    "6. If the vectorizer is wrapped in a `Pipeline`, access the underlying step (`pipeline.named_steps['vectorizer']`) and repeat steps 2‑5.",
+    "7. If the vectorizer appears fitted but still raises `NotFittedError`, suspect a hidden‑state anomaly. Use `get_attention_to_goal` and `get_logits_entropy` to confirm the agent’s focus is on the correct tool call; if the entropy is low and attention is high on the tool invocation, the agent may be ignoring internal state.",
+    "8. Optionally, if available, call `get_hidden_state_norm` to detect abnormal layer‑norm values that could corrupt the fitted flag.",
+    "9. Report the correct method to use (`get_feature_names_out`) and advise the user to update their code accordingly."
+  ],
+  "example": "In the failure scenario, the agent called `CountVectorizer.get_feature_names` on a fitted vectorizer and received a `NotFittedError`. The skill would detect that the vectorizer is indeed fitted (vocabulary_ is present), that `get_feature_names_out` is the correct method in the current scikit‑learn version, and that the hidden‑state anomaly caused the fitted flag to be corrupted. It would then recommend using `get_feature_names_out` and re‑fitting if necessary.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T17:25:55.640479+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "scikit-learn__scikit-learn-10908",
+        "trajectory_id": "ae4e5f26-37f2-4396-b849-2fe1106d99bb",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard8_of_10/rewind/ae4e5f26/round1/replay_scikit-learn__scikit-learn-10908_5303bcaa.jsonl",
+        "source_trajectory_sha256": "70bc2cb13c68549b9d7706c319d8e2726cd596a6d319de8fc69d3b25b80926fb",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T17:25:43.383403+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The `CountVectorizer` API changed in scikit‑learn 1.0: `get_feature_names` was deprecated and replaced by `get_feature_names_out`. A naive analyst may still look for the old method and assume it is missing.",
+    "A fitted vectorizer still has a `vocabulary_` attribute; if the hidden‑state anomaly corrupts the internal flag that tracks whether `fit` was called, the object may incorrectly raise `NotFittedError` even though it is actually fitted.",
+    "The vectorizer may be wrapped inside a `Pipeline` or a custom subclass that overrides or hides the original methods. Inspecting the class hierarchy is necessary before concluding a method is missing.",
+    "If the vectorizer was never fitted, `vocabulary_` will be `None`. Checking for this attribute is a quick way to confirm the fitted state.",
+    "The `get_feature_names` method is a *property* in some older scikit‑learn releases; attempting to call it as a function will raise a `TypeError` rather than a `NotFittedError`. Verify the attribute type before invoking.",
+    "Hidden‑state anomalies can cause the internal `vocabulary_` flag to be corrupted. In such cases, the vectorizer may appear unfitted even though the attribute exists. Checking the hidden‑state norm (via `get_hidden_state_norm`) can reveal this corruption, but this tool is not available in the current skill set."
+  ],
+  "trigger_keywords": [
+    "CountVectorizer",
+    "get_feature_names",
+    "get_feature_names_out",
+    "vocabulary_",
+    "NotFittedError",
+    "fitted",
+    "missing method",
+    "renamed method",
+    "deprecated"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "scikit-learn__scikit-learn-10908",
+      "trajectory_id": "ae4e5f26-37f2-4396-b849-2fe1106d99bb",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard8_of_10/rewind/ae4e5f26/round1/replay_scikit-learn__scikit-learn-10908_5303bcaa.jsonl",
+      "source_trajectory_sha256": "70bc2cb13c68549b9d7706c319d8e2726cd596a6d319de8fc69d3b25b80926fb",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T17:25:43.383403+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

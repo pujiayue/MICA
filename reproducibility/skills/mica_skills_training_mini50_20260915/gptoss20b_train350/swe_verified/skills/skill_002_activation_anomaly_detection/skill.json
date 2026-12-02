@@ -1,0 +1,84 @@
+{
+  "skill_id": "skill_002_activation_anomaly_detection",
+  "name": "activation_anomaly_detection",
+  "version": "1.0",
+  "applicable_error_types": [
+    "other"
+  ],
+  "analysis_procedure": [
+    "1. Run `get_hidden_state_norm` on the deepest transformer layer (usually the last hidden state before the projection to logits).",
+    "2. Compute the Euclidean norm of the returned vector. If the tool returns a scalar, use it directly.",
+    "3. Compare the norm to a model‑specific threshold (e.g., > 400 for the target model). If it exceeds the threshold, flag a potential activation anomaly.",
+    "4. Run `get_logits_entropy` to obtain the entropy of the logits distribution.",
+    "5. Compare the entropy to a threshold (e.g., > 2.5). A high entropy confirms the model is uncertain.",
+    "6. Optionally, extract the top‑1 probability from the logits and verify it is low (e.g., < 0.3).",
+    "7. If all three conditions (high norm, high entropy, low top‑1) are met, conclude that a state‑level activation anomaly caused the failure.",
+    "8. Document the anomaly score, entropy, and top‑1 probability for future reference."
+  ],
+  "tool_calls": [
+    "get_hidden_state_norm",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "hidden_state_norm > 400 AND logits_entropy > 2.5 AND top‑1 probability < 0.3",
+  "description": [
+    "1. Run `get_hidden_state_norm` on the deepest transformer layer (usually the last hidden state before the projection to logits).",
+    "2. Compute the Euclidean norm of the returned vector. If the tool returns a scalar, use it directly.",
+    "3. Compare the norm to a model‑specific threshold (e.g., > 400 for the target model). If it exceeds the threshold, flag a potential activation anomaly.",
+    "4. Run `get_logits_entropy` to obtain the entropy of the logits distribution.",
+    "5. Compare the entropy to a threshold (e.g., > 2.5). A high entropy confirms the model is uncertain.",
+    "6. Optionally, extract the top‑1 probability from the logits and verify it is low (e.g., < 0.3).",
+    "7. If all three conditions (high norm, high entropy, low top‑1) are met, conclude that a state‑level activation anomaly caused the failure.",
+    "8. Document the anomaly score, entropy, and top‑1 probability for future reference."
+  ],
+  "example": "In the reported failure, the deepest layer’s hidden‑state norm was 485, the logits entropy was 2.656, and the top‑1 probability was 0.1825 – all exceeding the thresholds, confirming a state‑level activation anomaly.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T13:41:11.320375+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-11276",
+        "trajectory_id": "5fff0575-33db-48aa-8adc-af5efd8f842a",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/protocol_cutover_20260915T2204/old_no_gt_then_retry_artifacts/parallel10/shard3_of_10/rewind/5fff0575/round1/replay_django__django-11276_f9d8012b.jsonl",
+        "source_trajectory_sha256": "47026cd2a6b34a9b9541016ed47b961b9b96fef4db6063c0562d6483a6190e20",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T13:40:51.052145+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "Assuming a high entropy alone indicates a logical error – it may simply reflect a state‑level uncertainty caused by a spike in activations.",
+    "Ignoring the layer index – the spike must occur in the deepest transformer layer; earlier‑layer spikes can be benign.",
+    "Using a fixed numeric threshold without calibration – different models or token lengths can shift the norm distribution; always compare against a model‑specific baseline.",
+    "Treating a high hidden‑state norm as a bug in the probe – verify the probe returns a scalar norm, not a vector or per‑token list.",
+    "Overlooking the top‑1 probability – a high entropy can still coexist with a confident top‑1 if the distribution is sharply peaked; the low‑probability check is essential.",
+    "Failing to check that the anomaly is not due to an out‑of‑distribution input or a preprocessing bug – confirm the input was valid before attributing the spike to the model."
+  ],
+  "trigger_keywords": [
+    "activation anomaly",
+    "high magnitude",
+    "spike",
+    "high entropy",
+    "low top‑1 probability"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-11276",
+      "trajectory_id": "5fff0575-33db-48aa-8adc-af5efd8f842a",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/protocol_cutover_20260915T2204/old_no_gt_then_retry_artifacts/parallel10/shard3_of_10/rewind/5fff0575/round1/replay_django__django-11276_f9d8012b.jsonl",
+      "source_trajectory_sha256": "47026cd2a6b34a9b9541016ed47b961b9b96fef4db6063c0562d6483a6190e20",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T13:40:51.052145+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

@@ -1,0 +1,14 @@
+{
+  "paper_id": "wei_2022_cot",
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "venue": "NeurIPS",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2201.11903",
+  "topic_tags": [
+    "reasoning",
+    "chain_of_thought",
+    "planning",
+    "agent"
+  ],
+  "has_script": false
+}

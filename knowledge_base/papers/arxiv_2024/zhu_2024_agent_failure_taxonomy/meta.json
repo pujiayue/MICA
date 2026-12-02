@@ -1,0 +1,14 @@
+{
+  "paper_id": "zhu_2024_agent_failure_taxonomy",
+  "title": "Large Language Model-Based Agents for Software Engineering: A Survey",
+  "venue": "arXiv",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2409.02977",
+  "topic_tags": [
+    "agent",
+    "software_engineering",
+    "failure_analysis",
+    "survey"
+  ],
+  "has_script": false
+}

@@ -1,0 +1,14 @@
+{
+  "paper_id": "xiong_2023_llm_calibration_survey",
+  "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+  "venue": "ICLR",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2306.13063",
+  "topic_tags": [
+    "calibration",
+    "uncertainty",
+    "logits",
+    "hallucination"
+  ],
+  "has_script": false
+}

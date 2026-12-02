@@ -1,0 +1,80 @@
+{
+  "skill_id": "skill_018_early_commitment_exploratory_analysis",
+  "name": "early_commitment_exploratory_analysis_variant_3",
+  "version": "1.0",
+  "applicable_error_types": [
+    "early_commitment"
+  ],
+  "analysis_procedure": "1. Identify the error type as 'early_commitment' from the failure observation or task description.\n2. Review the agent's actions to determine if it performed exploratory steps (e.g., grep, view file) followed by a premature fix (e.g., modifying code, installing packages).\n3. Check if the agent's fix was based on incomplete understanding of the codebase or missing dependencies.\n4. Verify if the agent's actions led to a broken state (e.g., 407 errors, failed tests).\n5. Revert any premature changes made by the agent.\n6. Ensure all necessary dependencies are installed before proceeding with the fix.\n7. Re-analyze the codebase with a focus on understanding the root cause before making any changes.\n8. Implement the fix only after a thorough understanding of the codebase and dependencies is achieved.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The agent successfully identifies the root cause of the failure without making premature changes. The fix is implemented only after a thorough understanding of the codebase and dependencies is achieved. The final success rate is 100% for the given task.",
+  "description": "1. Identify the error type as 'early_commitment' from the failure observation or task description.\n2. Review the agent's actions to determine if it performed exploratory steps (e.g., grep, view file) followed by a premature fix (e.g., modifying code, installing packages).\n3. Check if the agent's fix was based on incomplete understanding of the codebase or missing dependencies.\n4. Verify if the agent's actions led to a broken state (e.g., 407 errors, failed tests).\n5. Revert any premature changes made by the agent.\n6. Ensure all necessary dependencies are installed before proceeding with the fix.\n7. Re-analyze the codebase with a focus on understanding the root cause before making any changes.\n8. Implement the fix only after a thorough understanding of the codebase and dependencies is achieved.",
+  "example": "In the case of the proxy authentication flow, the agent prematurely modified `get_auth_from_url` to return empty strings instead of None, breaking the authentication flow. The recovery action involved reverting this change and ensuring proper dependency installation before proceeding with the fix.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-02T05:09:54.943526+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "psf__requests-6028",
+        "trajectory_id": "e8968b51-0057-4a1a-812b-ae43f73acb61",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/e8968b51/round1/replay_psf__requests-6028_7dcd84c7.jsonl",
+        "source_trajectory_sha256": "e340040c5b2b30b14d92cff6441bde3f9bb70af1ada52860734d83e81ce81f50",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/psf__requests-6028_5fefea05.jsonl",
+        "source_failure_trajectory_sha256": "cfe48928895e20a838dcb39fe80fa229445d12fb344e141b62ab9d13a6e75bdf",
+        "training_event": "ADD",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "3c6b369c4736d2b797da1d0eef705fca3b8734e7db30ba0c40485305cd992c59",
+        "recorded_at": "2026-09-02T05:09:38.523700+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The agent may perform exploratory actions (grep, view file) that appear successful but are actually part of a premature fix attempt. Do not mistake exploratory steps for tool execution failures.",
+    "The error type 'early_commitment' is triggered when the agent commits to a fix before fully understanding the codebase or dependencies. This is different from a simple tool failure.",
+    "The agent might install packages or modify code based on incomplete information, leading to a broken state. The recovery action should focus on reverting these changes and ensuring proper dependency installation before proceeding.",
+    "The 'early_commitment' error type is often associated with behavioral errors where the agent acts too quickly without sufficient analysis. This skill helps detect and correct such behavior."
+  ],
+  "trigger_keywords": [
+    "early_commitment",
+    "premature fix",
+    "incorrect assumption",
+    "missing dependency",
+    "tool execution failure",
+    "environment setup",
+    "grep search",
+    "viewing file",
+    "code exploration"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "psf__requests-6028",
+      "trajectory_id": "e8968b51-0057-4a1a-812b-ae43f73acb61",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_frozen_splits_20260816/qwen36/swe_verified/work/rewind/e8968b51/round1/replay_psf__requests-6028_7dcd84c7.jsonl",
+      "source_trajectory_sha256": "e340040c5b2b30b14d92cff6441bde3f9bb70af1ada52860734d83e81ce81f50",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/trajectories/psf__requests-6028_5fefea05.jsonl",
+      "source_failure_trajectory_sha256": "cfe48928895e20a838dcb39fe80fa229445d12fb344e141b62ab9d13a6e75bdf",
+      "training_event": "ADD",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "3c6b369c4736d2b797da1d0eef705fca3b8734e7db30ba0c40485305cd992c59",
+      "recorded_at": "2026-09-02T05:09:38.523700+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

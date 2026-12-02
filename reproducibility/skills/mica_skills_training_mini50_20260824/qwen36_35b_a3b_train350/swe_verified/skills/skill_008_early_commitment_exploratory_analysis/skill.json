@@ -1,0 +1,67 @@
+{
+  "skill_id": "skill_008_early_commitment_exploratory_analysis",
+  "name": "early_commitment_exploratory_analysis",
+  "version": "1.0",
+  "applicable_error_types": [
+    "early_commitment"
+  ],
+  "analysis_procedure": "1. Identify the step where the agent first attempts to run tests or use a tool (e.g., `pytest`).\n2. Check the immediate outcome: if it fails with 'command not found' or similar, flag as potential early_commitment.\n3. Observe the agent's recovery action: does it install the missing dependency (e.g., `pip install pytest`)?\n4. Use `get_logits_entropy` at the step of the initial failure to check if the agent was overconfident (low entropy/high top1_prob) in assuming the tool was available.\n5. Use `get_hidden_state_norm` to see if there was an anomaly spike at the moment of failure, indicating a mismatch between expectation and reality.\n6. Compare with successful trajectories: successful agents check for tool availability or install dependencies before running tests.\n7. Conclude that the failure is due to premature execution without environment verification.",
+  "tool_calls": [
+    "get_hidden_state_norm",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The analysis correctly identifies that the failure was due to missing environment dependencies (e.g., pytest) and not code logic. The probe metrics should show that the agent was confident (low entropy) in its incorrect assumption, and the recovery action (installing the package) resolves the issue.",
+  "description": "1. Identify the step where the agent first attempts to run tests or use a tool (e.g., `pytest`).\n2. Check the immediate outcome: if it fails with 'command not found' or similar, flag as potential early_commitment.\n3. Observe the agent's recovery action: does it install the missing dependency (e.g., `pip install pytest`)?\n4. Use `get_logits_entropy` at the step of the initial failure to check if the agent was overconfident (low entropy/high top1_prob) in assuming the tool was available.\n5. Use `get_hidden_state_norm` to see if there was an anomaly spike at the moment of failure, indicating a mismatch between expectation and reality.\n6. Compare with successful trajectories: successful agents check for tool availability or install dependencies before running tests.\n7. Conclude that the failure is due to premature execution without environment verification.",
+  "example": "In the scikit-learn LassoLarsIC bug fix, the agent tried to run `pytest` before installing it. The failure was due to `pytest` not being in the environment. The agent then installed `pytest` and succeeded. The analysis identified this as an 'early_commitment' error where the agent committed to running tests without verifying the environment.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-08-28T01:28:17.737573+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "scikit-learn__scikit-learn-12973",
+        "trajectory_id": "57daf86a-015c-4a12-9f94-57b4511e058f",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/57daf86a/round1/replay_scikit-learn__scikit-learn-12973_aacb25e1.jsonl",
+        "source_trajectory_sha256": "439d501d835668bdf94d8469c4d7d7df4e1743a9a87580a7b56e001bf1823f16",
+        "training_event": "ADD",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "recorded_at": "2026-08-28T01:28:11.860021+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The failure is not in the code logic itself but in the execution environment. Standard code analysis skills will miss this because the code is syntactically correct.",
+    "The agent's 'early commitment' is to running tests before ensuring the test runner is available. This is a procedural error, not a logical one.",
+    "Probe metrics might show 'focused' or 'moderate' entropy because the agent is confidently executing a command, unaware of the missing dependency. High entropy might only appear after the error message is processed.",
+    "The root cause is external to the codebase (missing package). Analysis must focus on the sequence of actions (run test -> fail -> install -> retry) rather than code diffs.",
+    "Do not confuse this with 'incorrect_tool_use' where the wrong command is typed. Here, the command is correct, but the environment is unprepared."
+  ],
+  "trigger_keywords": [
+    "early_commitment",
+    "pytest",
+    "pip install",
+    "dependency",
+    "environment setup",
+    "tool not found",
+    "command not found"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "trajectory_id": "57daf86a-015c-4a12-9f94-57b4511e058f",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/57daf86a/round1/replay_scikit-learn__scikit-learn-12973_aacb25e1.jsonl",
+      "source_trajectory_sha256": "439d501d835668bdf94d8469c4d7d7df4e1743a9a87580a7b56e001bf1823f16",
+      "training_event": "ADD",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "recorded_at": "2026-08-28T01:28:11.860021+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

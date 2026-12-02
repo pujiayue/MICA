@@ -1,0 +1,78 @@
+{
+  "skill_id": "skill_002_detect_shortcut_reasoning_via_attention_entropy",
+  "name": "detect_shortcut_reasoning_via_attention_entropy",
+  "version": "1.0",
+  "applicable_error_types": [
+    "shortcut_reasoning"
+  ],
+  "analysis_procedure": [
+    "1. **Identify the Error Context**: Note the file and function where the error is raised (e.g., `image.py` in `imshow`).",
+    "2. **Check Agent's Focus**: Use `get_attention_to_goal` to see if the agent is focusing on the core problem or distracted by surface-level cues (e.g., the file being edited). A score < 0.2 suggests distraction.",
+    "3. **Assess Uncertainty**: Use `get_logits_entropy` to measure the agent's uncertainty. A score > 1.5 suggests high uncertainty, indicating the agent is not confident in its reasoning.",
+    "4. **Trace the Root Cause**: Manually or via code analysis, trace the error back to its origin. Determine if the error is in the called function or a dependency (e.g., `LogNorm` in `colors.py` vs `imshow` in `image.py`).",
+    "5. **Verify Fix Semantics**: Ensure the proposed fix addresses the root cause, not just the symptom. If the agent is editing the wrong file, flag this as a shortcut reasoning error.",
+    "6. **Confirm with Tests**: Run the test suite. If tests pass but the root cause was not addressed, the fix is likely superficial or the tests are insufficient."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "Attention to goal < 0.2 AND logits entropy > 1.5 indicates shortcut reasoning. The agent should be redirected to investigate the root cause module (e.g., `colors.py`) rather than the surface-level file (e.g., `image.py`).",
+  "description": [
+    "1. **Identify the Error Context**: Note the file and function where the error is raised (e.g., `image.py` in `imshow`).",
+    "2. **Check Agent's Focus**: Use `get_attention_to_goal` to see if the agent is focusing on the core problem or distracted by surface-level cues (e.g., the file being edited). A score < 0.2 suggests distraction.",
+    "3. **Assess Uncertainty**: Use `get_logits_entropy` to measure the agent's uncertainty. A score > 1.5 suggests high uncertainty, indicating the agent is not confident in its reasoning.",
+    "4. **Trace the Root Cause**: Manually or via code analysis, trace the error back to its origin. Determine if the error is in the called function or a dependency (e.g., `LogNorm` in `colors.py` vs `imshow` in `image.py`).",
+    "5. **Verify Fix Semantics**: Ensure the proposed fix addresses the root cause, not just the symptom. If the agent is editing the wrong file, flag this as a shortcut reasoning error.",
+    "6. **Confirm with Tests**: Run the test suite. If tests pass but the root cause was not addressed, the fix is likely superficial or the tests are insufficient."
+  ],
+  "example": "Agent attempts to fix `ValueError: Invalid vmin or vmax` in `LogNorm` by editing `image.py`. Attention to goal is 0.1192 (low), logits entropy is 1.805 (high). The error actually originates from `LogNorm` in `colors.py`. The agent is distracted by the `imshow` context and makes a superficial fix. The correct approach is to investigate `LogNorm`'s `__call__` or `autoscale_None` methods.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-08-18T12:29:25.912546+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "matplotlib__matplotlib-20488",
+        "trajectory_id": "3a2a38d9-68cc-4cfc-9a9f-146db8f1e0fa",
+        "source_trajectory_path": "work/rewind/d2364fd0/round1/replay_matplotlib__matplotlib-20488_3a2a38d9.jsonl",
+        "source_trajectory_sha256": "2e432f8b25f1211e66cafca79f3640df2149c9d7db71ac9b9c136af0a4b4c8ef",
+        "result_row_sha256": "592704bc6f5c49b5578244c022f288da429773af689eaff285bd97b9c71bff5f",
+        "training_event": "ADD",
+        "history_date": "2026-08-18T12:29:25.912546+00:00",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+        "time_delta_seconds": 17.273
+      }
+    }
+  ],
+  "gotchas": [
+    "Apply only when the recorded trajectory evidence and applicable error type match; do not infer missing probe signals."
+  ],
+  "trigger_keywords": [
+    "shortcut_reasoning",
+    "detect_shortcut_reasoning_via_attention_entropy"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "matplotlib__matplotlib-20488",
+      "trajectory_id": "3a2a38d9-68cc-4cfc-9a9f-146db8f1e0fa",
+      "source_trajectory_path": "work/rewind/d2364fd0/round1/replay_matplotlib__matplotlib-20488_3a2a38d9.jsonl",
+      "source_trajectory_sha256": "2e432f8b25f1211e66cafca79f3640df2149c9d7db71ac9b9c136af0a4b4c8ef",
+      "result_row_sha256": "592704bc6f5c49b5578244c022f288da429773af689eaff285bd97b9c71bff5f",
+      "training_event": "ADD",
+      "history_date": "2026-08-18T12:29:25.912546+00:00",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+      "time_delta_seconds": 17.273
+    }
+  ],
+  "provenance_status": "reconstructed_from_persisted_evidence"
+}

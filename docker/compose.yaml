@@ -1,0 +1,20 @@
+services:
+  mica:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.repro
+    image: mica-paper:20260820
+    network_mode: none
+    volumes:
+      - ../runtime:/workspace/runtime
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      MICA_RUNTIME_ROOT: runtime
+      MICA_OFFLINE_BUILD: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    healthcheck:
+      test: ["CMD", "python3", "scripts/repro/preflight.py", "--profile", "code"]
+      interval: 30s
+      timeout: 20s
+      retries: 3

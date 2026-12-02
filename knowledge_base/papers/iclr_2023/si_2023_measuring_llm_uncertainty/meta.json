@@ -1,0 +1,14 @@
+{
+  "paper_id": "si_2023_measuring_llm_uncertainty",
+  "title": "Prompting GPT-3 To Be Reliable",
+  "venue": "ICLR",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2210.09150",
+  "topic_tags": [
+    "uncertainty",
+    "calibration",
+    "prompting",
+    "logits"
+  ],
+  "has_script": false
+}

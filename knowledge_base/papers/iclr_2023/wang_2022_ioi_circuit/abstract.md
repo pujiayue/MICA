@@ -1,0 +1,3 @@
+# Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small
+
+This paper identifies the complete computational circuit responsible for the Indirect Object Identification (IOI) task in GPT-2 small, using activation patching and attention head analysis. The IOI circuit consists of ~26 attention heads organized in 4 functional groups: duplicate token heads, induction heads, S-inhibition heads, and name mover heads. The paper demonstrates end-to-end causal verification: ablating any functional group disrupts task performance proportionally to the ablated heads' contribution. This is the first complete circuit found in a large transformer model.

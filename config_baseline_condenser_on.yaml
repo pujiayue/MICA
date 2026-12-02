@@ -1,0 +1,72 @@
+# E_baseline_condenser_on — 可信本地 baseline（condenser=ON）
+#
+# 与 E_official_baseline 的关键差异：
+#   condenser_enabled: true   ← 核心修复，防止 32K context overflow 截断
+#   temperature: 0.7          ← 官方推荐区间（0.6-0.9），稳定且有探索性
+#   obs_max_chars: 4000       ← condenser ON 时适当缩小单条观测，配合摘要机制
+#
+# 与官方设置的对比（无法完全对齐的项已标注）：
+#   temperature: 0.7 vs 官方 1.0（轻微差异，我们保守取值）
+#   condenser: ON vs 官方 200K 原生上下文（硬件约束，无法规避）
+#   max_iter: 50（同官方近似）
+#   scaffold: OpenHands SDK vs 官方内部（无法复现）
+#   数据集: SWE-bench Lite vs Verified（无法复现）
+#
+# 此 config 为后续所有 MICA 实验的标准 baseline 配置。
+
+llm:
+  act_agent:
+    model: "openai/Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 32768
+    temperature: 0.7
+    top_p: 0.95
+    top_k: 20
+    act_max_iterations: 500
+    obs_max_chars: 4000          # condenser ON 时控制单条 obs 大小
+    obs_smart_truncate: true
+    condenser_enabled: true      # 核心：开启上下文压缩，防止 32K overflow
+    condenser_max_size: 30       # 超过 30 条事件时触发摘要
+    condenser_keep_first: 2      # 永远保留 system prompt + 初始任务描述
+    log_dir: "logs/baseline_condenser_on"
+
+  critical_agent:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.0
+
+  error_locator:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+
+  judge:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+benchmark:
+  name: "swebench_lite"
+  train_size: 200
+  test_size: 100
+  random_seed: 42
+  data_dir: "data/trajectories"
+  splits_file: "data/splits.json"
+
+skills_evolution:
+  enabled: false              # 纯 baseline，不注入 skills
+
+logging:
+  level: "INFO"
+  phases:
+    phase1: "logs/baseline_condenser_on"
+    phase2: "logs/phase2_ca"
+    phase3: "logs/phase3_skills"
+    phase4: "logs/phase4_eval"

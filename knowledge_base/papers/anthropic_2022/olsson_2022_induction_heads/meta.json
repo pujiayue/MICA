@@ -1,0 +1,14 @@
+{
+  "paper_id": "olsson_2022_induction_heads",
+  "title": "In-context Learning and Induction Heads",
+  "venue": "Anthropic",
+  "year": 2022,
+  "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+  "topic_tags": [
+    "circuits",
+    "attention",
+    "in_context_learning",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

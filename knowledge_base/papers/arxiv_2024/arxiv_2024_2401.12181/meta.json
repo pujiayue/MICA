@@ -1,0 +1,15 @@
+{
+  "paper_id": "arxiv_2024_2401.12181",
+  "title": "Universal Neurons in GPT2 Language Models",
+  "venue": "arXiv",
+  "year": 2024,
+  "url": "http://arxiv.org/abs/2401.12181v1",
+  "arxiv_id": "2401.12181",
+  "topic_tags": [
+    "attention",
+    "circuits",
+    "hidden_states",
+    "sparse_autoencoders"
+  ],
+  "has_script": false
+}

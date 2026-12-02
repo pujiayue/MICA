@@ -1,0 +1,3 @@
+# Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task
+
+This paper trains a GPT model on Othello game sequences and discovers that the model learns an internal world model: probing the hidden states reveals the model represents the current board state, even though it was only trained to predict next moves. Linear probes on hidden states can decode the board state with >95% accuracy. Key finding: causal intervention (surgically altering hidden states to represent a different board state) causes the model to predict legal moves for the altered state, proving the representation is causally used.

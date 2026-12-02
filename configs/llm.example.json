@@ -1,0 +1,9 @@
+{
+  "model": "openai/Qwen3.6-35B-A3B",
+  "base_url": "http://127.0.0.1:8010/v1",
+  "api_key": "token-mica",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_output_tokens": 8192,
+  "timeout": 900
+}

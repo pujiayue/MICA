@@ -1,0 +1,14 @@
+{
+  "paper_id": "kadavath_2022_know_what_you_know",
+  "title": "Language Models (Mostly) Know What They Know",
+  "venue": "arXiv",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2207.05221",
+  "topic_tags": [
+    "calibration",
+    "uncertainty",
+    "logits",
+    "self_knowledge"
+  ],
+  "has_script": false
+}

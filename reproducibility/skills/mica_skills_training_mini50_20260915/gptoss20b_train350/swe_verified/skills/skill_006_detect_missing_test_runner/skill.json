@@ -1,0 +1,86 @@
+{
+  "skill_id": "skill_006_detect_missing_test_runner",
+  "name": "detect_missing_test_runner",
+  "version": "1.0",
+  "applicable_error_types": [
+    "shortcut_reasoning"
+  ],
+  "analysis_procedure": [
+    "1. Capture the full command that failed and its exit code from the task log.",
+    "2. If the exit code is 127, flag it as a potential 'command not found' error.",
+    "3. Inspect the command string for known test runners (e.g., pytest, nosetests, unittest).",
+    "4. Attempt to locate the binary using `which <binary>` or `type <binary>` in the current environment.",
+    "5. If the binary is not found, check if the corresponding Python package is installed via `pip list` or `python -m pip show <package>`.",
+    "6. If the package is missing, attempt to install it using `pip install <package>` (respecting environment constraints).",
+    "7. If installation fails due to permissions or network, fall back to an alternative test runner that is available (e.g., `python -m unittest`).",
+    "8. Re‑run the original test command (or the fallback) and verify that the exit code is no longer 127.",
+    "9. Log the resolution path and update the task state to reflect that the environment issue has been fixed."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The test command runs successfully (exit code 0 or non‑127) after the skill has either installed the missing test runner or switched to an available alternative, and the agent’s attention and entropy metrics indicate a focused, low‑uncertainty state.",
+  "description": [
+    "1. Capture the full command that failed and its exit code from the task log.",
+    "2. If the exit code is 127, flag it as a potential 'command not found' error.",
+    "3. Inspect the command string for known test runners (e.g., pytest, nosetests, unittest).",
+    "4. Attempt to locate the binary using `which <binary>` or `type <binary>` in the current environment.",
+    "5. If the binary is not found, check if the corresponding Python package is installed via `pip list` or `python -m pip show <package>`.",
+    "6. If the package is missing, attempt to install it using `pip install <package>` (respecting environment constraints).",
+    "7. If installation fails due to permissions or network, fall back to an alternative test runner that is available (e.g., `python -m unittest`).",
+    "8. Re‑run the original test command (or the fallback) and verify that the exit code is no longer 127.",
+    "9. Log the resolution path and update the task state to reflect that the environment issue has been fixed."
+  ],
+  "example": "During a test run the agent executed `pytest -q --maxfail=1` and received exit code 127. The skill detected that `pytest` was not installed, installed it via `pip install pytest`, and re‑executed the command, which now succeeded with exit code 0.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T15:55:19.087530+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13569",
+        "trajectory_id": "f1dbe5cd-0664-4c53-b87a-aa18d0a024b0",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard4_of_10/rewind/f1dbe5cd/round3/replay_django__django-13569_4f827d4e.jsonl",
+        "source_trajectory_sha256": "2b19696a5c7ee9c4a16ea0b88fb6c9f4ddfe8cf2860b024131cac30fdc33a775",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T15:55:05.782061+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "Assuming the failure is a code bug when the real issue is an environment missing the test binary.",
+    "Misreading exit code 127 as a syntax or runtime error rather than a 'command not found' signal.",
+    "Overlooking that the test runner may be installed but not in the current PATH.",
+    "Failing to distinguish between a missing Python package (e.g., pytest) and a missing system binary.",
+    "Ignoring that the environment may restrict package installation (e.g., no network, no root privileges).",
+    "Assuming that installing the test runner will always resolve the issue when the underlying problem is a mis‑configured test command or arguments."
+  ],
+  "trigger_keywords": [
+    "pytest",
+    "exit code 127",
+    "command not found",
+    "test runner not available",
+    "missing test executables"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13569",
+      "trajectory_id": "f1dbe5cd-0664-4c53-b87a-aa18d0a024b0",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard4_of_10/rewind/f1dbe5cd/round3/replay_django__django-13569_4f827d4e.jsonl",
+      "source_trajectory_sha256": "2b19696a5c7ee9c4a16ea0b88fb6c9f4ddfe8cf2860b024131cac30fdc33a775",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T15:55:05.782061+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

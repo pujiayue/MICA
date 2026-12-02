@@ -1,0 +1,3 @@
+# Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs
+
+This paper conducts a systematic evaluation of confidence elicitation methods for LLMs, comparing verbal confidence, token probability, and consistency-based approaches. The paper introduces the concept of 'overconfidence in wrong answers' as a key failure mode and shows that token probability (logit-based) confidence is better calibrated than verbal confidence for most tasks. Key finding: the gap between confidence and accuracy (Expected Calibration Error, ECE) is larger for harder tasks and smaller models. The paper proposes temperature scaling as a post-hoc calibration fix.

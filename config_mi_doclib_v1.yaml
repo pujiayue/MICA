@@ -1,0 +1,82 @@
+# E_mi_doclib_v1 — gene_e28 + condenser=ON + MI Doc Library 自动失败类型推断注入
+#
+# 设计：
+#   - 继承 E_baseline_condenser_on 的所有 condenser/temp/iter 设置
+#   - 在此基础上叠加 gene_e28（11个纯CA衍生Gene skills）
+#   - 新增 MI Doc Library 集成：对每个任务推断预期失败类型（error_type），
+#     从 MI Doc Library 选出对应的 trigger_conditions 作为额外 system prompt 片段
+#   - 目标：28%（baseline）→ >28%
+#
+# vs E_baseline_condenser_on：
+#   skills_evolution.enabled: true（由 false 改为 true）
+#   skills_evolution.library_path: library_e28.json
+#   skills_evolution.use_mi_doclib: true  ← 新增
+#
+# vs E28（旧实验，50任务，18%）：
+#   condenser: ON（E28 时无 condenser，context overflow 严重）
+#   数据集: 100 任务（E28 是 50 任务）
+
+llm:
+  act_agent:
+    model: "openai/Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 32768
+    temperature: 0.7
+    top_p: 0.95
+    top_k: 20
+    act_max_iterations: 500
+    obs_max_chars: 4000
+    obs_smart_truncate: true
+    condenser_enabled: true
+    condenser_max_size: 30
+    condenser_keep_first: 2
+    log_dir: "logs/mi_doclib_v1"
+
+  critical_agent:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.0
+
+  error_locator:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+
+  judge:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+benchmark:
+  name: "swebench_lite"
+  train_size: 200
+  test_size: 100
+  random_seed: 42
+  data_dir: "data/trajectories"
+  splits_file: "data/splits.json"
+
+skills_evolution:
+  enabled: true
+  library_path: "data/skills/library_e28.json"   # 11个纯CA衍生Gene（E28最优库）
+  use_gep_gene_injection: true
+  max_inject_chars: 800
+  similarity_threshold: 0.30
+  top_k: 3
+  use_mi_doclib: true        # ← 新增：MI Doc Library 失败类型推断注入
+  mi_doclib_max_chars: 400   # MI Doc 内容最大注入量（与Gene合计约1200）
+  mi_doclib_max_cost: 1      # 只选 compute_cost<=1 的轻量 MI Doc
+
+logging:
+  level: "INFO"
+  phases:
+    phase1: "logs/mi_doclib_v1"
+    phase2: "logs/phase2_ca"
+    phase3: "logs/phase3_skills"
+    phase4: "logs/phase4_eval"

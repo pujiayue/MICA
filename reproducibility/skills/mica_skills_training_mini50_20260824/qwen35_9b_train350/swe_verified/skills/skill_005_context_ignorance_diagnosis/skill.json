@@ -1,0 +1,797 @@
+{
+  "skill_id": "skill_005_context_ignorance_diagnosis",
+  "name": "context_ignorance_diagnosis",
+  "version": "1.1",
+  "applicable_error_types": [
+    "context_ignorance",
+    "shortcut_reasoning"
+  ],
+  "analysis_procedure": "The agent's attention was captured by the goal tokens (which are at the start of the context), causing it to ignore the rest of the context (the issue description, file content, etc.). This led to the failure in detecting duplicates in FIXTURE_DIRS when they are Path instances.\n\nRecovery evidence: RS cannot contain a default fixtures directory ... ok\ntest_fixture_dirs_with_default_fixture_path_as_pathlib (fixtures_regress.tests.TestFixtures)\nsettings.FIXTURE_DIRS cannot contain a default fixtures directory ... ok\ntest_fixture_dirs_with_duplicates (fixtures_regress.tests.TestFixtures)\nsettings.FIXTURE_DIRS cannot contain duplicates in order to avoid ... ok\ntest_fixtures_dir_pathlib (fixtures_regress.tests.TestFixtures) ... ok\ntest_invalid_data (fixtures_regress.tests.TestFixtures)\nTest for ticket #4371 -- Loading a fixture file with invalid data ... ok\ntest_invalid_data_no_ext (fixtures_regress.tests.TestFixtures)\nTest for ticket #4371 -- Loading a fixture file with invalid data ... ok\ntest_loaddata_forward_refs_split_fixtures (fixtures_regress.tests.TestFixtures)\nRegression for #17530 - should be able to cope with forward references ... ok\ntest_loaddata_no_fixture_specified (fixtures_regress.tests.TestFixtures)\nError is quickly reported when no fixtures is provided in the command ... ok\ntest_loaddata_not_found_fields_ignore (fixtures_regress.tests.TestFixtures)\nTest for ticket #9279 -- Ignores entries in ... ok\ntest_loaddata_not_found_fields_ignore_xml (fixtures_regress.tests.TestFixtures)\nTest for ticket #19998 -- Ignore entries in the XML serialized data ... ok\ntest_loaddata_not_found_fields_not_ignore (fixtures_regress.tests.TestFixtures)\nTest for ticket #9279 -- Error is raised for entries in ... ok\ntest_loaddata_raises_error_when_fixture_has_invalid_foreign_key (fi",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The analysis correctly identifies that the agent ignored existing state and hallucinated a fix, leading to a syntax error or conflict.",
+  "description": "The agent's attention was captured by the goal tokens (which are at the start of the context), causing it to ignore the rest of the context (the issue description, file content, etc.). This led to the failure in detecting duplicates in FIXTURE_DIRS when they are Path instances.\n\nRecovery evidence: RS cannot contain a default fixtures directory ... ok\ntest_fixture_dirs_with_default_fixture_path_as_pathlib (fixtures_regress.tests.TestFixtures)\nsettings.FIXTURE_DIRS cannot contain a default fixtures directory ... ok\ntest_fixture_dirs_with_duplicates (fixtures_regress.tests.TestFixtures)\nsettings.FIXTURE_DIRS cannot contain duplicates in order to avoid ... ok\ntest_fixtures_dir_pathlib (fixtures_regress.tests.TestFixtures) ... ok\ntest_invalid_data (fixtures_regress.tests.TestFixtures)\nTest for ticket #4371 -- Loading a fixture file with invalid data ... ok\ntest_invalid_data_no_ext (fixtures_regress.tests.TestFixtures)\nTest for ticket #4371 -- Loading a fixture file with invalid data ... ok\ntest_loaddata_forward_refs_split_fixtures (fixtures_regress.tests.TestFixtures)\nRegression for #17530 - should be able to cope with forward references ... ok\ntest_loaddata_no_fixture_specified (fixtures_regress.tests.TestFixtures)\nError is quickly reported when no fixtures is provided in the command ... ok\ntest_loaddata_not_found_fields_ignore (fixtures_regress.tests.TestFixtures)\nTest for ticket #9279 -- Ignores entries in ... ok\ntest_loaddata_not_found_fields_ignore_xml (fixtures_regress.tests.TestFixtures)\nTest for ticket #19998 -- Ignore entries in the XML serialized data ... ok\ntest_loaddata_not_found_fields_not_ignore (fixtures_regress.tests.TestFixtures)\nTest for ticket #9279 -- Error is raised for entries in ... ok\ntest_loaddata_raises_error_when_fixture_has_invalid_foreign_key (fi",
+  "example": "The agent failed to recognize that the error message explicitly stated the mutually exclusive groups were already defined in the previous step's code. Instead of re-reading the code to verify the existing state, the agent hallucinated a new definition for the groups, leading to a syntax error.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-18T07:30:50.390969+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-11749",
+        "trajectory_id": "6d9d1a5c-9419-49e1-bc2c-a98379a958ec",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11749/attempt-1789714636361189209/rewind/6d9d1a5c/round1/replay_django__django-11749_d48d1c0f.jsonl",
+        "source_trajectory_sha256": "aa117cc41f78d4492a711b3a96851e06bc5b52e9a27c4086893bd245714745be",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T07:30:37.446468+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T09:30:15.644410+00:00",
+      "type": "NOPE",
+      "observation": "The model generated SQL for a CheckConstraint with OR/AND operators but hallucinated the field name syntax. The high entropy (2.58) and low top1_prob (0.21) indicate the model was uncertain about the correct syntax (unqualified vs qualified field name). Despite attending to the goal (0.77), the model defaulted to the incorrect syntax (new__app_testconstraint.field_1) instead of the correct one (field_1), resulting in a malformed SQL migration that failed.\n\nRecovery evidence: ions.test_operations.OperationTests) ... ok\ntest_rename_field_reloads_state_on_fk_target_changes (migrations.test_operations.OperationTests) ... ok\ntest_rename_m2m_model_after_rename_field (migrations.test_operations.Ope",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-11299",
+        "trajectory_id": "c34eea62-5464-425f-8afe-ceb08b5caa22",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11299/attempt-1789719761512030827/rewind/c34eea62/round2/replay_django__django-11299_df624999.jsonl",
+        "source_trajectory_sha256": "598989bcf6b8cc74434d334aa53a61ad8d2ac9e3649ac8e6a8eeafbad9a38c1f",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T09:30:15.641352+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T16:57:09.651430+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to read the necessary code context (query.py) to understand the 'filterable' attribute implementation, instead relying on surface-level reasoning or incorrect assumptions about the error. The probe results show high uncertainty (entropy 2.647, top1_prob 0.190) and high attention to the goal (0.657), indicating the model was confused by the error message but failed to ground its reasoning in the actual codebase. Successful trajectories consistently read query.py ranges 1050-1350 to understand the filter logic, whereas this step failed to do so, leading to a context_ignorance failure.\n\nRecovery evidence: ng table queries_extrainfo\n    Creating table queries_author\n    Creating",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13028",
+        "trajectory_id": "56d0782e-3598-42ce-a5d7-725dc147e7d8",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13028/attempt-1789746409057384433/rewind/56d0782e/round2/replay_django__django-13028_5aeb9ee4.jsonl",
+        "source_trajectory_sha256": "a1ec33b5f79c5a78201707800d13e3d5109f28548e1ceef1e000e62d6ab8db3c",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T16:57:09.648463+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T18:29:29.710568+00:00",
+      "type": "NOPE",
+      "observation": "The agent executed a test command (python /workspace/django/test_lookup.py) which failed. The high entropy (2.41) and low top1_prob (0.31) indicate the model was uncertain about the test result or the subsequent reasoning step. This uncertainty likely led to an incorrect conclusion or action, causing the failure. The attention_to_goal (0.61) is moderate, indicating the model was aware of the goal but the reasoning path was ambiguous (high entropy).\n\nRecovery evidence: _models.OtherModelTests) ... ok\ntest_ordering_pointing_to_related_model_pk (invalid_models_tests.test_models.OtherModelTests) ... ok\ntest_ordering_pointing_to_two_related_model_field (invalid_models_tests.test_models.OtherModel",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-12858",
+        "trajectory_id": "48804f61-16c6-48d5-bce9-0e90fdf41f93",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-12858/attempt-1789754000211597594/rewind/48804f61/round1/replay_django__django-12858_1aaf36c1.jsonl",
+        "source_trajectory_sha256": "849e0201dbef5146c1a84c3e1c37addb23797d5ed97f4a373a142e399be78925",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T18:29:29.707843+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T19:30:34.300170+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to use the context of the previous successful trajectory which showed that the fix required editing the code, not just viewing it. The agent viewed the code (sed command) instead of editing it, likely because it was unsure whether to view or edit (high entropy). This led to failure because viewing the code is a prerequisite but not the fix itself. The agent got stuck in 'viewing' mode.\n\nRecovery evidence: nds (expressions.tests.FTimeDeltaTests) ... ok\ntest_durationfield_add (expressions.tests.FTimeDeltaTests) ... ok\ntest_exclude (expressions.tests.FTimeDeltaTests) ... ok\ntest_invalid_operator (expressions.tests.FTimeDeltaTests) ... ok\ntest_mixed_comparisons1 (expressions.tes",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13590",
+        "trajectory_id": "241a653e-f4fe-4476-8409-6623e16ccb67",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13590/attempt-1789757726558932509/rewind/241a653e/round1/replay_django__django-13590_9a8e69cc.jsonl",
+        "source_trajectory_sha256": "cb8cf593c72f8685a3747c00fc39bf70d26137b59520a300fb0a868d430dc6cb",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T19:30:34.296462+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T22:49:13.304713+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to apply the necessary context regarding Django's `Meta.ordering` restrictions in `GROUP BY` clauses. The probe results show high uncertainty (logits_entropy=2.526, top1_prob=0.286), indicating the model was not 'locked' into a wrong path but rather exploring options without sufficient grounding in the specific Django ORM rules. The agent generated an edit (`elif self.query.get_meta().ordering...`) that directly contradicts the task requirement to exclude `Meta.ordering` fields from `GROUP BY`. This suggests the agent ignored the explicit constraint in the task description or failed to retrieve/apply the relevant documentation about Django's `GROUP BY` behavior, leading to a",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14122",
+        "trajectory_id": "e412c04a-7069-4f4c-84e2-0ccf20c7f914",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14122/attempt-1789769631362770624/rewind/e412c04a/round1/replay_django__django-14122_e3fa1239.jsonl",
+        "source_trajectory_sha256": "d064d82b33efe0a843d78530b354b5c1bddd3d5b17b87e3f7982a08f11fc7f54",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T22:49:13.301586+00:00"
+      }
+    },
+    {
+      "date": "2026-09-18T23:39:04.903274+00:00",
+      "type": "NOPE",
+      "observation": "The agent entered a repetitive loop of using `sed` commands to edit `test_q_deconstruct.py` without making progress. The high `logits_entropy` (2.6659) indicates the model was uncertain and exploring options, while the moderate `attention_to_goal` (0.6016) suggests it lacked the focus to switch tools or break the cycle. This behavioral pattern matches the 'representation_collapse' error type defined in the MI Doc Library as repeating the same action in a loop.\n\nRecovery evidence: set_still_usable (queryset_pickle.tests.PickleabilityTestCase) ... ok\ntest_pickle_filteredrelation (queryset_pickle.tests.PickleabilityTestCase) ... ok\ntest_pickle_filteredrelation_m2m (queryset_pickle.tests.Picklea",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14140",
+        "trajectory_id": "5d8cdd6a-8a54-4654-a598-63b7e32a6024",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14140/attempt-1789771772882475594/rewind/5d8cdd6a/round3/replay_django__django-14140_e94daf9e.jsonl",
+        "source_trajectory_sha256": "f187c74f328eb4ac3ee2d565cada0fbfc40c3a15c80cccad321537242d3b874e",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T23:39:04.900360+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T00:37:49.700192+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to use the file size information (Step 8 range error) to determine the correct file to edit. The high entropy (2.639) and low top1_prob (0.199) indicate uncertainty, but the agent did not resolve this by checking the file size. Instead, it proceeded with an incorrect assumption, leading to the TypeError. This is a failure to use available context (file size) to guide the next action.\n\nRecovery evidence: ests.FTimeDeltaTests) ... ok\ntest_durationfield_add (expressions.tests.FTimeDeltaTests) ... ok\ntest_exclude (expressions.tests.FTimeDeltaTests) ... ok\ntest_invalid_operator (expressions.tests.FTimeDeltaTests) ... ok\ntest_mixed_comparisons1 (expressions.tests.FTimeDeltaTests) ",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14017",
+        "trajectory_id": "f1f4165d-938c-428d-a407-44390b1ae59e",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14017/attempt-1789774311941061391/rewind/f1f4165d/round2/replay_django__django-14017_aaec8bc3.jsonl",
+        "source_trajectory_sha256": "70ac8083fbe1dd3345b495fafec0244ba28d79a435c0febcf1474dea2d6c1039",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T00:37:49.697543+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T03:32:19.986128+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed because its attention was captured by the immediate tool output (high attention_to_last_tool=0.42) and the long context (133 steps), causing it to lose track of the specific logic required to fix the squashed migration bug. The high entropy (2.60) indicates the model was unsure about the code logic (check_replacements vs squash) and explored multiple possibilities instead of executing the correct fix. The long trajectory (133 steps vs 15/85 in successful runs) suggests the model got lost in the context and failed to synthesize the goal.\n\nRecovery evidence: e django_session\n    Creating table migrations_modelwithcustombase\n    Creating table migrations_unmigratedmodel\n    Run",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14500",
+        "trajectory_id": "7e605fe4-916b-4ef8-9a1f-e0011e85af87",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14500/attempt-1789785089925504516/rewind/7e605fe4/round1/replay_django__django-14500_03b5c544.jsonl",
+        "source_trajectory_sha256": "1b1ea7a043f4ab7bf962fc68469a8c21b4781520e2b2fcf925dbfd9a090e97c2",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T03:32:19.983476+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T05:04:45.020957+00:00",
+      "type": "NOPE",
+      "observation": "The agent's attention was captured by irrelevant tokens (likely boilerplate or stack traces) causing it to miss the key information about the `element_id` argument. This led to a failure in correctly identifying the target for the edit operation.\n\nRecovery evidence: site-packages (from Django==4.1.dev20211122085656) (3.8.1)\nRequirement already satisfied: sqlparse>=0.2.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Django==4.1.dev20211122085656) (0.5.1)\nRequirement already satisfied: typing-extensions>=4 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from asgiref>=3.3.2->Django==4.1.dev20211122085656) (4.12.2)\nBuilding wheels for collected packages: Django\n ",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-15103",
+        "trajectory_id": "f3a87bbe-83b4-434c-9597-29b4eb59c385",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15103/attempt-1789791603598884796/rewind/f3a87bbe/round2/replay_django__django-15103_188a3429.jsonl",
+        "source_trajectory_sha256": "265334251a51e2904b3ea1aa4321568551055b111bbf245537b39efe455cf123",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T05:04:45.017090+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T05:20:10.352394+00:00",
+      "type": "NOPE",
+      "observation": "The agent's attention metrics show a significant split between the goal (0.638) and the last tool (0.604), indicating a loss of focus on the primary objective. The high logits entropy (2.19) and low top-1 probability (0.315) suggest high uncertainty and indecision at this step. This state of confusion likely led the agent to deviate from the core task of modifying `BaseForm._clean_fields()` and `changed_data`, instead getting sidetracked by sub-tasks or irrelevant code exploration, as evidenced by the subsequent steps involving `git checkout` and `sed` commands on unrelated files or incomplete edits.\n\nRecovery evidence: sTestCase) ... ok\ntest_hidden_data (forms_tests.tests.test_forms.FormsTe",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14631",
+        "trajectory_id": "2913d53f-eabe-44cc-8978-75aa980dc15a",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14631/attempt-1789791846136657997/rewind/2913d53f/round1/replay_django__django-14631_9381a6e4.jsonl",
+        "source_trajectory_sha256": "bc7178fa1c1492d10594ded964f36b1950b8247e7991776ea16b4b60583e4b43",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T05:20:10.349668+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T06:30:00.108768+00:00",
+      "type": "NOPE",
+      "observation": "The agent committed to an incorrect fix (using `db_alias` instead of `db_alias` or similar) in early steps and continued despite contradicting evidence. The high entropy at this step indicates the model was uncertain about the test run, but the failure was due to the model not being able to resolve the uncertainty (the fix) before this step.\n\nRecovery evidence: _query_without_previous_query (backends.tests.LastExecutedQueryTest) ... ok\ntest_query_encoding (backends.tests.LastExecutedQueryTest)\nlast_executed_query() returns a string. ... ok\ntest_zero_as_autoval (backends.tests.MySQLPKZeroTests) ... skipped 'Database has feature(s) allows_auto_pk_0'\ntest_bad_parameter_count (backends.tests.Par",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13807",
+        "trajectory_id": "b8395acd-ccf8-4b18-a4b1-02b2dd3da3b9",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13807/attempt-1789792280222830522/rewind/b8395acd/round2/replay_django__django-13807_3f3b5fb0.jsonl",
+        "source_trajectory_sha256": "018ed74f87ab3c64f6e05a01ab12190ba0b0a9bd4968cfbdef4365141afaa1c1",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T06:30:00.105394+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T09:25:00.051676+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to recognize that the migration file it was editing (0003_auto.py) was already the correct target for the dependency fix. It had previously observed the file content and the error message, but in this step, it proceeded to edit the file without re-verifying the current state or the specific dependency logic required. The high attention to the last tool (0.439) suggests it was fixated on the previous action's output rather than re-evaluating the goal context, leading to a redundant or incorrect edit that did not resolve the dependency chain.\n\nRecovery evidence: change detection of removed indexes. ... ok\ntest_rename_field (migrations.test_autodetector.AutodetectorTests)\nTests",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-11740",
+        "trajectory_id": "9bf1ba47-7ee2-433f-9a06-a429b9c4a932",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11740/attempt-1789807843442594570/rewind/9bf1ba47/round1/replay_django__django-11740_8d4cdf97.jsonl",
+        "source_trajectory_sha256": "f513817af2235839228a9c689e02737650fe732bb5ad18a139e33a4e929e95ee",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T09:25:00.048916+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T09:53:44.903075+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to read the actual implementation of `inspect.signature` in Django's source code before attempting a fix. It relied on surface-level assumptions about how `inspect.signature` works (e.g., that it handles `__signature__` attributes automatically) without verifying the specific behavior in the provided codebase. This led to an incorrect edit that did not address the root cause of the bug.\n\nRecovery evidence: ionTests) ... ok\ntest_save_parent_primary_with_default (basic.tests.ModelInstanceCreationTests) ... ok\ntest_save_primary_with_default (basic.tests.ModelInstanceCreationTests) ... ok\ntest_saving_an_object_again_does_not_create_a_new_object (basic.tests.ModelInstanceCreation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-15731",
+        "trajectory_id": "07f4bba7-3727-4492-bfa4-2148c784418b",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15731/attempt-1789808580140353277/rewind/07f4bba7/round3/replay_django__django-15731_c0e1eb47.jsonl",
+        "source_trajectory_sha256": "90488c9d8cb2a04e3e7a521c6b02b8e2e30995f034292e5820ae970cd03018ba",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T09:53:44.899721+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T10:28:26.357008+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to correctly diagnose the specific logic error in `generate_renamed_fields` (accessing `self.to_state.models` with a key that didn't exist). The high entropy indicates the model was 'guessing' the fix rather than deriving it from the code logic. This resulted in a fix that passed the local test (Step 150) but failed the validator's re-run of the original crash scenario.\n\nRecovery evidence: igrations.test_autodetector.AutodetectorTests)\nTests autodetection of renamed models while simultaneously renaming one ... ok\ntest_rename_referenced_primary_key (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_rename_related_field_preserved_db_column (migrations.test_autodetect",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-15380",
+        "trajectory_id": "b1e97812-a52f-4831-8118-5d81ddbb0dd1",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15380/attempt-1789811656925089316/rewind/b1e97812/round1/replay_django__django-15380_dd542b37.jsonl",
+        "source_trajectory_sha256": "8eb143f5360972469e0c82cc05e0bff8c51bc804aac919bfd7cc96cb92c223e4",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T10:28:26.353745+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T12:33:47.543200+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to recognize that the bug was already identified in the previous tool output (BoundWidget.id_for_label() ignoring attrs['id']). Instead of verifying this finding, the agent remained in exploratory mode with split attention between goal and tool output, leading to indecisive action selection. This indicates the agent had the necessary context (the bug location) but failed to use it to commit to a verification step.\n\nRecovery evidence: sTestCase) ... ok\ntest_hidden_data (forms_tests.tests.test_forms.FormsTestCase) ... ok\ntest_hidden_initial_gets_id (forms_tests.tests.test_forms.FormsTestCase) ... ok\ntest_hidden_widget (forms_tests.tests.test_forms.FormsTestCase) ... ok\ntest_ht",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-14534",
+        "trajectory_id": "bb9d4473-8c72-4d88-b9a6-d9c0fe4603d7",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14534/attempt-1789819461408471932/rewind/bb9d4473/round1/replay_django__django-14534_ba12a7c5.jsonl",
+        "source_trajectory_sha256": "b2664317dfe03f3ca3b15230b516fb86ca5250d4504de240ca84142afa5486da",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T12:33:47.540084+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T12:45:40.053411+00:00",
+      "type": "UPDATE",
+      "from_version": "1.0",
+      "to_version": "1.1",
+      "change_summary": "Updated after supervised Act recovery",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-15987",
+        "trajectory_id": "5821ca13-ba0c-46b9-9d2e-b64638710cc4",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15987/attempt-1789819628791697372/rewind/5821ca13/round1/replay_django__django-15987_dfd8b26d.jsonl",
+        "source_trajectory_sha256": "12f2204132decdeb93fbe1f0627d4ef0dba392bf581a2b46f271c4a93bbf791c",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T12:45:40.050178+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T13:32:02.679681+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to locate the correct file path for the Django project, specifically '/workspace/django/manage.py', despite having navigated the codebase in previous steps. The probe metrics show high attention to the goal (0.5487) but also high logits entropy (2.3388) and low top-1 probability (0.2699), indicating the model was uncertain about the correct action to take. This uncertainty, combined with the failure to correctly identify the file path, suggests the agent lacked the necessary context to execute the command successfully, leading to a 'context_ignorance' error type.\n\nRecovery evidence: test_makemigrations_migration_path_output (migrations.test_commands.MakeMigrationsTests) ... ",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-7530",
+        "trajectory_id": "fbfe3183-b513-4aa8-a9e4-6b8c85ce6db1",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-7530/attempt-1789821956290993396/rewind/fbfe3183/round3/replay_django__django-7530_b4dbf66a.jsonl",
+        "source_trajectory_sha256": "be5e7f2343f192caba3960b1219ac268ed70652665b273af18450c34644f2f66",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T13:32:02.676926+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T13:39:35.589464+00:00",
+      "type": "NOPE",
+      "observation": "The agent viewed the `legend` method in `figure.py` (ROOT_CAUSE_STEP) but failed to recognize that `SubFigure` is a distinct class from `Figure` and `Axes`. It likely assumed that the `legend` method signature was identical across all parent classes or that `SubFigure` would inherit the correct behavior without verifying the class hierarchy or the specific implementation in `subfigure.py`. The agent had access to the codebase (viewed `figure.py`) but ignored the critical context that `SubFigure` is a separate class with potentially different method signatures or inheritance rules, leading to a fix that didn't address the actual type mismatch.\n\nRecovery evidence: st_legend.py::test_legend_rep",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "matplotlib__matplotlib-20859",
+        "trajectory_id": "2cb6852a-9a9f-491b-9295-154a0aaef931",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/matplotlib__matplotlib-20859/attempt-1789822679984508189/rewind/2cb6852a/round1/replay_matplotlib__matplotlib-20859_937584de.jsonl",
+        "source_trajectory_sha256": "534012363f89eec7f237a96f5a11d3abc5e056caf912f8d5db35db77a079ce9b",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T13:39:35.584166+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T13:41:36.095120+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to fix the Django bug because it got stuck in a loop of repeating the same action without making progress. The probe results show high entropy (2.095) and low top1 probability (0.476), suggesting the model is exploring or uncertain, but the trajectory context suggests a loop. The agent likely repeated the same action (e.g., editing the same file or function) without making progress, leading to failure. The failure is due to the agent getting stuck in a loop of repeating the same action without making progress.\n\nRecovery evidence: _empty_result_optimization) ... ok\ntest_even_more_aggregate (aggregation.tests.AggregateTestCase.test_even_more_aggregate) ... ok\ntest_exists_extra",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-17084",
+        "trajectory_id": "2ae0be0f-7f5c-4abb-8974-336cddfdb5e8",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-17084/attempt-1789821878545417596/rewind/2ae0be0f/round1/replay_django__django-17084_b61c1dc3.jsonl",
+        "source_trajectory_sha256": "0d1154aaeb1fd29191cf2e40a33dd9418c2a7d6c0bacf1132e98ee9eb7e76234",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T13:41:36.091696+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T14:19:47.899235+00:00",
+      "type": "NOPE",
+      "observation": "The agent's internal state analysis reveals a critical 'attention sink' phenomenon where the model's attention was disproportionately captured by the last tool's context (0.50) rather than the goal (0.52). This imbalance indicates the model was regurgitating or over-relying on the immediate context (likely the boilerplate code or previous failed attempts) instead of reasoning about the specific bug fix. The high entropy (0.85) further confirms the model's lack of confidence in its reasoning path, leading to a failure to generate the correct fix for the Content-Length header issue.\n\nRecovery evidence: _conn\n    return conn or self._new_conn()\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "psf__requests-1142",
+        "trajectory_id": "1cd6d5d6-67df-4816-9c15-e14d53a792b1",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/psf__requests-1142/attempt-1789825191214347627/rewind/1cd6d5d6/round1/replay_psf__requests-1142_4097ef3c.jsonl",
+        "source_trajectory_sha256": "49c34f33e69d1e1aebc0c9d2bbab7d7ee66aa205e722639e49da4245c7ca817a",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T14:19:47.891720+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T14:20:48.079255+00:00",
+      "type": "NOPE",
+      "observation": "The agent hallucinated a valid API method ('= None') to remove a header, failing to recognize that headers are dictionary keys requiring deletion via 'del'. The high attention to goal (0.64) indicates the agent was not distracted, but the high logits entropy (2.11) and low top1 probability (0.37) reveal a state of high uncertainty where the model incorrectly committed to a plausible-sounding but syntactically incorrect operation. This represents a failure to retrieve the correct API knowledge, resulting in a fabricated solution that looks like code but violates the library's semantics.\n\nRecovery evidence: :test_response_is_iterable\nPASSED test_requests.py::RequestsTestCase::test_session_hook",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "psf__requests-1921",
+        "trajectory_id": "31a6c744-0b30-433f-934a-499205b8d2c1",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/psf__requests-1921/attempt-1789825220783936496/rewind/31a6c744/round3/replay_psf__requests-1921_1f8481b2.jsonl",
+        "source_trajectory_sha256": "3a6c7f1608bd0443d1dc1b2c233888a07427fe1b55fce02d15da75ae3040953e",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T14:20:48.066658+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T15:04:30.731121+00:00",
+      "type": "NOPE",
+      "observation": "The agent entered a behavioral repetition loop (typos in git log commands, shell syntax errors) that persisted across multiple steps (50-67, 70-75). Although internal state metrics (entropy=2.764) were healthy, the MI Doc Library skill failed to detect the loop because it requires internal state collapse (norm_variance < 0.08) to trigger the 'representation_collapse' diagnosis. The failure was caused by the agent's inability to break the loop of incorrect command execution, which is a form of degenerate behavior where the agent repeats the same flawed action despite evidence of failure.\n\nRecovery evidence: t_collection.py::TestCustomConftests::test_collectignoreglob_exclude_on_option\nPASSED ",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "pytest-dev__pytest-7982",
+        "trajectory_id": "fe096067-07aa-4b60-b0df-92aa242ed312",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/pytest-dev__pytest-7982/attempt-1789828584333872635/rewind/fe096067/round1/replay_pytest-dev__pytest-7982_728456bb.jsonl",
+        "source_trajectory_sha256": "180ba0edf0b5d1895239925516ab89c0c8008d2bf53fe92a981794364520624a",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T15:04:30.728381+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T15:10:57.552182+00:00",
+      "type": "NOPE",
+      "observation": "The agent identified the problematic line but, due to high internal entropy (2.295) and low top-1 probability (0.301), did not understand its semantic purpose. Instead of verifying the code's function, it hallucinated a fix (removing the line) based on surface-level pattern matching, leading to an incorrect modification.\n\nRecovery evidence: _ini\nPASSED testing/test_collection.py::TestCollectPluginHookRelay::test_pytest_collect_file\nPASSED testing/test_collection.py::TestCollectPluginHookRelay::test_pytest_collect_directory\nPASSED testing/test_collection.py::TestPrunetraceback::test_custom_repr_failure\nPASSED testing/test_collection.py::TestCustomConftests::test_ignore_collect_path\nPASSED tes",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "pytest-dev__pytest-6202",
+        "trajectory_id": "a7fe2a50-ce8d-4ec4-baed-3d7783024536",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/pytest-dev__pytest-6202/attempt-1789827955098883827/rewind/a7fe2a50/round2/replay_pytest-dev__pytest-6202_7d102876.jsonl",
+        "source_trajectory_sha256": "10c0fb42dff4808a4a1370076ac69fde3cfe940174e4ff0fd72810d148836604",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T15:10:57.547185+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T16:19:55.606287+00:00",
+      "type": "NOPE",
+      "observation": "The agent failed to fix the bug because it did not read the actual implementation of the `__all__` handling logic in `sphinx/ext/autodoc/__init__.py`. It found the test file and the inspect module, but it did not inspect the specific code path that determines whether an empty `__all__` is ignored. This is a failure to use the necessary context available in the codebase to understand the root cause.\n\nRecovery evidence: t Test Output'\n+ tox --current-env -epy39 -v -- -rA tests/roots/test-ext-autodoc/target/empty_all.py tests/test_ext_autodoc_automodule.py\npy39: commands[0]> python -X dev -m pytest --durations 25 -rA tests/roots/test-ext-autodoc/target/empty_all.py tests/test_ext_autodoc_automo",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "sphinx-doc__sphinx-8595",
+        "trajectory_id": "dce05478-e903-4f4b-b1db-f7291235ca07",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sphinx-doc__sphinx-8595/attempt-1789832246849872590/rewind/dce05478/round2/replay_sphinx-doc__sphinx-8595_facd260e.jsonl",
+        "source_trajectory_sha256": "e16709fc13bbacc8bdb44063c3a222d77f8930cd0ec0c707f0c2075be71c1e6f",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T16:19:55.601834+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T17:33:30.642586+00:00",
+      "type": "NOPE",
+      "observation": "The agent's chain-of-thought reasoning was inconsistent with its actual actions. The agent correctly identified the root cause (complex number handling in is_zero) and planned to fix it, but failed to execute the correct code change. The high entropy (2.48) and low top1 probability (0.21) indicate the model was uncertain about the next token, leading to a generation error where it likely produced incorrect code or failed to apply the fix despite the correct reasoning plan.\n\nRecovery evidence: s deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behavi",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "sympy__sympy-15875",
+        "trajectory_id": "54b1c3e6-47cf-4515-87ee-23fc8efb2ffd",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-15875/attempt-1789835875749680917/rewind/54b1c3e6/round2/replay_sympy__sympy-15875_950a6f18.jsonl",
+        "source_trajectory_sha256": "6e01bb2c92791b1716119ca998cb80cc1e482f610d015dab013e4f5e8fe741e0",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T17:33:30.637367+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T18:01:48.896311+00:00",
+      "type": "NOPE",
+      "observation": "The agent executed a grep command to search for 'Max' or 'Min' in codeprinter.py (Step 15) but failed to read or interpret the actual code content returned by the command. The high logits entropy (2.21) and low top1 probability (0.38) indicate the model was uncertain about the next token, suggesting it was not grounded in the retrieved context. Instead of using the search results to identify the specific printer logic for Max[x, 2], the agent hallucinated the correct Mathematica syntax (Max[x, 2]) without verifying it against the code, leading to the generation of invalid code (Max(2, x)).\n\nRecovery evidence: :/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\\",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "sympy__sympy-15345",
+        "trajectory_id": "2275d11e-13d7-4ea2-a4b5-73833a52efd4",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-15345/attempt-1789835161675887032/rewind/2275d11e/round2/replay_sympy__sympy-15345_32b90fad.jsonl",
+        "source_trajectory_sha256": "88ccf565be7c8c67e6673947a0e0a1631301e32aea792b15c86e869167ddf954",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T18:01:48.891522+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T18:30:07.088905+00:00",
+      "type": "NOPE",
+      "observation": "The agent successfully fixed the bug locally in Step 26 (TEST PASSED!) but failed to persist the changes. The high entropy (2.35) and low top1 prob (0.23) at Step 24 indicate the model was uncertain about the code context. This uncertainty likely caused the agent to focus on the immediate fix (Step 26) rather than the finalization step (committing the changes). The agent ignored the requirement to commit the fix, leading to the trajectory failure despite the local success.\n\nRecovery evidence: ed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\\''\nexport CONDA_PREFIX='\\''/opt/miniconda3/envs/testbed'\\''\nexport CONDA_SHLVL='\\''4'\\''",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "sympy__sympy-23824",
+        "trajectory_id": "2aa24307-601d-427b-a3bf-a8a5e91191e5",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-23824/attempt-1789838282227734182/rewind/2aa24307/round2/replay_sympy__sympy-23824_a251bcba.jsonl",
+        "source_trajectory_sha256": "95fde6fd9cb192636c60b7930988544432e1ad924c30587a97ae42fc53cb9047",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T18:30:07.085153+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The error message may not explicitly state the root cause, requiring inference from context rather than direct reading.",
+    "The agent may appear to be fixing a problem when it is actually creating a new one by ignoring prior state.",
+    "Syntax errors can be misdiagnosed as code logic errors when the real issue is state management.",
+    "The agent may hallucinate a fix that looks syntactically correct but is logically redundant or conflicting."
+  ],
+  "trigger_keywords": [
+    "already defined",
+    "previous step",
+    "existing state",
+    "re-reading",
+    "hallucinated",
+    "syntax error"
+  ],
+  "usage_count": 28,
+  "success_count": 28,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-11749",
+      "trajectory_id": "6d9d1a5c-9419-49e1-bc2c-a98379a958ec",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11749/attempt-1789714636361189209/rewind/6d9d1a5c/round1/replay_django__django-11749_d48d1c0f.jsonl",
+      "source_trajectory_sha256": "aa117cc41f78d4492a711b3a96851e06bc5b52e9a27c4086893bd245714745be",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T07:30:37.446468+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-11299",
+      "trajectory_id": "c34eea62-5464-425f-8afe-ceb08b5caa22",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11299/attempt-1789719761512030827/rewind/c34eea62/round2/replay_django__django-11299_df624999.jsonl",
+      "source_trajectory_sha256": "598989bcf6b8cc74434d334aa53a61ad8d2ac9e3649ac8e6a8eeafbad9a38c1f",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T09:30:15.641352+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13028",
+      "trajectory_id": "56d0782e-3598-42ce-a5d7-725dc147e7d8",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13028/attempt-1789746409057384433/rewind/56d0782e/round2/replay_django__django-13028_5aeb9ee4.jsonl",
+      "source_trajectory_sha256": "a1ec33b5f79c5a78201707800d13e3d5109f28548e1ceef1e000e62d6ab8db3c",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T16:57:09.648463+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-12858",
+      "trajectory_id": "48804f61-16c6-48d5-bce9-0e90fdf41f93",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-12858/attempt-1789754000211597594/rewind/48804f61/round1/replay_django__django-12858_1aaf36c1.jsonl",
+      "source_trajectory_sha256": "849e0201dbef5146c1a84c3e1c37addb23797d5ed97f4a373a142e399be78925",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T18:29:29.707843+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13590",
+      "trajectory_id": "241a653e-f4fe-4476-8409-6623e16ccb67",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13590/attempt-1789757726558932509/rewind/241a653e/round1/replay_django__django-13590_9a8e69cc.jsonl",
+      "source_trajectory_sha256": "cb8cf593c72f8685a3747c00fc39bf70d26137b59520a300fb0a868d430dc6cb",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T19:30:34.296462+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14122",
+      "trajectory_id": "e412c04a-7069-4f4c-84e2-0ccf20c7f914",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14122/attempt-1789769631362770624/rewind/e412c04a/round1/replay_django__django-14122_e3fa1239.jsonl",
+      "source_trajectory_sha256": "d064d82b33efe0a843d78530b354b5c1bddd3d5b17b87e3f7982a08f11fc7f54",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T22:49:13.301586+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14140",
+      "trajectory_id": "5d8cdd6a-8a54-4654-a598-63b7e32a6024",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14140/attempt-1789771772882475594/rewind/5d8cdd6a/round3/replay_django__django-14140_e94daf9e.jsonl",
+      "source_trajectory_sha256": "f187c74f328eb4ac3ee2d565cada0fbfc40c3a15c80cccad321537242d3b874e",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T23:39:04.900360+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14017",
+      "trajectory_id": "f1f4165d-938c-428d-a407-44390b1ae59e",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14017/attempt-1789774311941061391/rewind/f1f4165d/round2/replay_django__django-14017_aaec8bc3.jsonl",
+      "source_trajectory_sha256": "70ac8083fbe1dd3345b495fafec0244ba28d79a435c0febcf1474dea2d6c1039",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T00:37:49.697543+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14500",
+      "trajectory_id": "7e605fe4-916b-4ef8-9a1f-e0011e85af87",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14500/attempt-1789785089925504516/rewind/7e605fe4/round1/replay_django__django-14500_03b5c544.jsonl",
+      "source_trajectory_sha256": "1b1ea7a043f4ab7bf962fc68469a8c21b4781520e2b2fcf925dbfd9a090e97c2",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T03:32:19.983476+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-15103",
+      "trajectory_id": "f3a87bbe-83b4-434c-9597-29b4eb59c385",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15103/attempt-1789791603598884796/rewind/f3a87bbe/round2/replay_django__django-15103_188a3429.jsonl",
+      "source_trajectory_sha256": "265334251a51e2904b3ea1aa4321568551055b111bbf245537b39efe455cf123",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T05:04:45.017090+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14631",
+      "trajectory_id": "2913d53f-eabe-44cc-8978-75aa980dc15a",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14631/attempt-1789791846136657997/rewind/2913d53f/round1/replay_django__django-14631_9381a6e4.jsonl",
+      "source_trajectory_sha256": "bc7178fa1c1492d10594ded964f36b1950b8247e7991776ea16b4b60583e4b43",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T05:20:10.349668+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13807",
+      "trajectory_id": "b8395acd-ccf8-4b18-a4b1-02b2dd3da3b9",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-13807/attempt-1789792280222830522/rewind/b8395acd/round2/replay_django__django-13807_3f3b5fb0.jsonl",
+      "source_trajectory_sha256": "018ed74f87ab3c64f6e05a01ab12190ba0b0a9bd4968cfbdef4365141afaa1c1",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T06:30:00.105394+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-11740",
+      "trajectory_id": "9bf1ba47-7ee2-433f-9a06-a429b9c4a932",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11740/attempt-1789807843442594570/rewind/9bf1ba47/round1/replay_django__django-11740_8d4cdf97.jsonl",
+      "source_trajectory_sha256": "f513817af2235839228a9c689e02737650fe732bb5ad18a139e33a4e929e95ee",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T09:25:00.048916+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-15731",
+      "trajectory_id": "07f4bba7-3727-4492-bfa4-2148c784418b",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15731/attempt-1789808580140353277/rewind/07f4bba7/round3/replay_django__django-15731_c0e1eb47.jsonl",
+      "source_trajectory_sha256": "90488c9d8cb2a04e3e7a521c6b02b8e2e30995f034292e5820ae970cd03018ba",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T09:53:44.899721+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-15380",
+      "trajectory_id": "b1e97812-a52f-4831-8118-5d81ddbb0dd1",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15380/attempt-1789811656925089316/rewind/b1e97812/round1/replay_django__django-15380_dd542b37.jsonl",
+      "source_trajectory_sha256": "8eb143f5360972469e0c82cc05e0bff8c51bc804aac919bfd7cc96cb92c223e4",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T10:28:26.353745+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-14534",
+      "trajectory_id": "bb9d4473-8c72-4d88-b9a6-d9c0fe4603d7",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-14534/attempt-1789819461408471932/rewind/bb9d4473/round1/replay_django__django-14534_ba12a7c5.jsonl",
+      "source_trajectory_sha256": "b2664317dfe03f3ca3b15230b516fb86ca5250d4504de240ca84142afa5486da",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T12:33:47.540084+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-15987",
+      "trajectory_id": "5821ca13-ba0c-46b9-9d2e-b64638710cc4",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15987/attempt-1789819628791697372/rewind/5821ca13/round1/replay_django__django-15987_dfd8b26d.jsonl",
+      "source_trajectory_sha256": "12f2204132decdeb93fbe1f0627d4ef0dba392bf581a2b46f271c4a93bbf791c",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T12:45:40.050178+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-7530",
+      "trajectory_id": "fbfe3183-b513-4aa8-a9e4-6b8c85ce6db1",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-7530/attempt-1789821956290993396/rewind/fbfe3183/round3/replay_django__django-7530_b4dbf66a.jsonl",
+      "source_trajectory_sha256": "be5e7f2343f192caba3960b1219ac268ed70652665b273af18450c34644f2f66",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T13:32:02.676926+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "matplotlib__matplotlib-20859",
+      "trajectory_id": "2cb6852a-9a9f-491b-9295-154a0aaef931",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/matplotlib__matplotlib-20859/attempt-1789822679984508189/rewind/2cb6852a/round1/replay_matplotlib__matplotlib-20859_937584de.jsonl",
+      "source_trajectory_sha256": "534012363f89eec7f237a96f5a11d3abc5e056caf912f8d5db35db77a079ce9b",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T13:39:35.584166+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-17084",
+      "trajectory_id": "2ae0be0f-7f5c-4abb-8974-336cddfdb5e8",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-17084/attempt-1789821878545417596/rewind/2ae0be0f/round1/replay_django__django-17084_b61c1dc3.jsonl",
+      "source_trajectory_sha256": "0d1154aaeb1fd29191cf2e40a33dd9418c2a7d6c0bacf1132e98ee9eb7e76234",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T13:41:36.091696+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "psf__requests-1142",
+      "trajectory_id": "1cd6d5d6-67df-4816-9c15-e14d53a792b1",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/psf__requests-1142/attempt-1789825191214347627/rewind/1cd6d5d6/round1/replay_psf__requests-1142_4097ef3c.jsonl",
+      "source_trajectory_sha256": "49c34f33e69d1e1aebc0c9d2bbab7d7ee66aa205e722639e49da4245c7ca817a",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T14:19:47.891720+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "psf__requests-1921",
+      "trajectory_id": "31a6c744-0b30-433f-934a-499205b8d2c1",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/psf__requests-1921/attempt-1789825220783936496/rewind/31a6c744/round3/replay_psf__requests-1921_1f8481b2.jsonl",
+      "source_trajectory_sha256": "3a6c7f1608bd0443d1dc1b2c233888a07427fe1b55fce02d15da75ae3040953e",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T14:20:48.066658+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "pytest-dev__pytest-7982",
+      "trajectory_id": "fe096067-07aa-4b60-b0df-92aa242ed312",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/pytest-dev__pytest-7982/attempt-1789828584333872635/rewind/fe096067/round1/replay_pytest-dev__pytest-7982_728456bb.jsonl",
+      "source_trajectory_sha256": "180ba0edf0b5d1895239925516ab89c0c8008d2bf53fe92a981794364520624a",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T15:04:30.728381+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "pytest-dev__pytest-6202",
+      "trajectory_id": "a7fe2a50-ce8d-4ec4-baed-3d7783024536",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/pytest-dev__pytest-6202/attempt-1789827955098883827/rewind/a7fe2a50/round2/replay_pytest-dev__pytest-6202_7d102876.jsonl",
+      "source_trajectory_sha256": "10c0fb42dff4808a4a1370076ac69fde3cfe940174e4ff0fd72810d148836604",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T15:10:57.547185+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "sphinx-doc__sphinx-8595",
+      "trajectory_id": "dce05478-e903-4f4b-b1db-f7291235ca07",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sphinx-doc__sphinx-8595/attempt-1789832246849872590/rewind/dce05478/round2/replay_sphinx-doc__sphinx-8595_facd260e.jsonl",
+      "source_trajectory_sha256": "e16709fc13bbacc8bdb44063c3a222d77f8930cd0ec0c707f0c2075be71c1e6f",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T16:19:55.601834+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "sympy__sympy-15875",
+      "trajectory_id": "54b1c3e6-47cf-4515-87ee-23fc8efb2ffd",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-15875/attempt-1789835875749680917/rewind/54b1c3e6/round2/replay_sympy__sympy-15875_950a6f18.jsonl",
+      "source_trajectory_sha256": "6e01bb2c92791b1716119ca998cb80cc1e482f610d015dab013e4f5e8fe741e0",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T17:33:30.637367+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "sympy__sympy-15345",
+      "trajectory_id": "2275d11e-13d7-4ea2-a4b5-73833a52efd4",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-15345/attempt-1789835161675887032/rewind/2275d11e/round2/replay_sympy__sympy-15345_32b90fad.jsonl",
+      "source_trajectory_sha256": "88ccf565be7c8c67e6673947a0e0a1631301e32aea792b15c86e869167ddf954",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T18:01:48.891522+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "sympy__sympy-23824",
+      "trajectory_id": "2aa24307-601d-427b-a3bf-a8a5e91191e5",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/sympy__sympy-23824/attempt-1789838282227734182/rewind/2aa24307/round2/replay_sympy__sympy-23824_a251bcba.jsonl",
+      "source_trajectory_sha256": "95fde6fd9cb192636c60b7930988544432e1ad924c30587a97ae42fc53cb9047",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T18:30:07.085153+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

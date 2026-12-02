@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash",
+      "Git",
+      "Npm",
+      "Pip",
+      "Grep",
+      "Glob",
+      "WebSearch",
+      "Bash(wget -O TheAgentCompany.pdf https://arxiv.org/pdf/2412.14161.pdf)"
+    ],
+    "deny": [
+      "Rm",
+      "Ssh",
+      "Sud"
+    ],
+    "initialPermissionMode": "acceptEdits"
+  }
+}

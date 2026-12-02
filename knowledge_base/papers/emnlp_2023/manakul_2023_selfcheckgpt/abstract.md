@@ -1,0 +1,3 @@
+# SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
+
+SelfCheckGPT is a zero-resource hallucination detection method that samples multiple responses from the same LLM and measures consistency. The key insight: if a model truly 'knows' a fact, it will consistently reproduce it across samples; hallucinated facts are inconsistent across samples. The paper proposes four consistency metrics: BERTScore, NLI entailment, n-gram overlap, and prompting the LLM itself. Key finding: NLI-based consistency achieves 0.72 AUC at detecting hallucinated sentences.

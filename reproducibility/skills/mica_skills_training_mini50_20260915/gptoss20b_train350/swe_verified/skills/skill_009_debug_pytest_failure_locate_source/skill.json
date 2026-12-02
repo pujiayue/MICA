@@ -1,0 +1,105 @@
+{
+  "skill_id": "skill_009_debug_pytest_failure_locate_source",
+  "name": "debug_pytest_failure_locate_source",
+  "version": "1.0",
+  "applicable_error_types": [
+    "other"
+  ],
+  "analysis_procedure": [
+    "1. Re‑run the failing test with `pytest -s -vv` to capture the full traceback and any captured output.",
+    "2. Identify the exact assertion that failed and note the expected vs. actual strings.",
+    "3. Locate the test file and the fixture or helper function that is executed before the assertion (e.g., `TestCaptureFixture::test_partial_setup_failure`).",
+    "4. Inspect the fixture code to find any calls to the model or tools (e.g., `get_attention_to_goal`, `get_logits_entropy`).",
+    "5. Insert diagnostic calls: before the tool call, log the hidden‑state norm of the deepest layer using `get_hidden_state_norm` (if available) or approximate with `get_attention_to_goal` and `get_logits_entropy`.",
+    "6. Run the test again and record the values of: ",
+    "   - `anomaly_score` (derived from high entropy or low top‑1 probability),",
+    "   - `hidden_state_norm` (or proxy metrics),",
+    "   - the captured output string.",
+    "7. Compare the captured output to the expected string. If the output differs only by a carriage‑return vs. newline, note that the model mis‑interpreted the character.",
+    "8. Verify that the anomaly metrics exceed the thresholds defined in `success_criteria` (see below).",
+    "9. If the metrics are within normal ranges, consider environmental factors (e.g., OS, Python version) and repeat the test on a clean environment.",
+    "10. Once the anomaly is confirmed, propose a fix: either adjust the test to normalize line endings before comparison, or modify the tool invocation to suppress hidden‑state noise (e.g., by resetting the model state or using a lower‑temperature prompt)."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The test is considered successfully localized if the following quantitative thresholds are met during a diagnostic run: \n- `get_logits_entropy` returns an entropy > 2.5 (high uncertainty) AND \n- `get_attention_to_goal` indicates a low attention weight (< 0.1) to the goal token, AND \n- the captured output string differs from the expected string by a single carriage‑return vs. newline conversion. \nIf all three conditions hold, the failure is attributed to hidden‑state anomaly rather than a logical bug.",
+  "description": [
+    "1. Re‑run the failing test with `pytest -s -vv` to capture the full traceback and any captured output.",
+    "2. Identify the exact assertion that failed and note the expected vs. actual strings.",
+    "3. Locate the test file and the fixture or helper function that is executed before the assertion (e.g., `TestCaptureFixture::test_partial_setup_failure`).",
+    "4. Inspect the fixture code to find any calls to the model or tools (e.g., `get_attention_to_goal`, `get_logits_entropy`).",
+    "5. Insert diagnostic calls: before the tool call, log the hidden‑state norm of the deepest layer using `get_hidden_state_norm` (if available) or approximate with `get_attention_to_goal` and `get_logits_entropy`.",
+    "6. Run the test again and record the values of: ",
+    "   - `anomaly_score` (derived from high entropy or low top‑1 probability),",
+    "   - `hidden_state_norm` (or proxy metrics),",
+    "   - the captured output string.",
+    "7. Compare the captured output to the expected string. If the output differs only by a carriage‑return vs. newline, note that the model mis‑interpreted the character.",
+    "8. Verify that the anomaly metrics exceed the thresholds defined in `success_criteria` (see below).",
+    "9. If the metrics are within normal ranges, consider environmental factors (e.g., OS, Python version) and repeat the test on a clean environment.",
+    "10. Once the anomaly is confirmed, propose a fix: either adjust the test to normalize line endings before comparison, or modify the tool invocation to suppress hidden‑state noise (e.g., by resetting the model state or using a lower‑temperature prompt)."
+  ],
+  "example": "In `sting/test_capture.py::TestCaptureFixture::test_partial_setup_failure`, the test fails because the model’s hidden‑state norms explode during a `get_attention_to_goal` call, producing a high anomaly_score and low top‑1 token probability. This causes the model to misinterpret a carriage‑return character in the captured output as a newline, so the assertion comparing the captured output to the expected string fails.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T17:12:54.947268+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "pytest-dev__pytest-7521",
+        "trajectory_id": "f4c3bcc4-e5db-4164-a1a1-7c8a4b85517d",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard7_of_10/rewind/f4c3bcc4/round1/replay_pytest-dev__pytest-7521_bd0507fc.jsonl",
+        "source_trajectory_sha256": "d55c0295337b02f8962ed84f94034cb3b373e473164138ba9a6b6cf640acb691",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T17:12:23.245862+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "Assuming the failure is a logical bug in the test or fixture when it is actually caused by hidden‑state instability during a tool call.",
+    "Ignoring that the failure occurs while the model is executing a tool (e.g., get_attention_to_goal) and the tool’s output is being captured by capfd/capsys.",
+    "Misreading the failure as a string‑comparison error caused by a typo in the expected value, rather than a carriage‑return → newline conversion triggered by hidden‑state noise.",
+    "Overlooking that the anomaly manifests only at the deepest layers of the model, so surface‑level metrics (e.g., loss) may look normal.",
+    "Assuming that a high entropy from get_logits_entropy always indicates a bug; it can also be normal for certain prompts.",
+    "Failing to check that the anomaly is reproducible across multiple runs; a one‑off spike may be a statistical fluke.",
+    "Treating the failure as a fixture‑teardown issue when the root cause is the model’s internal state during the tool invocation."
+  ],
+  "trigger_keywords": [
+    "pytest",
+    "test failure",
+    "capture",
+    "capfd",
+    "capsys",
+    "assert",
+    "output mismatch",
+    "unexpected output",
+    "captured output",
+    "hidden state",
+    "anomaly",
+    "norm",
+    "exploded",
+    "high anomaly_score",
+    "low top‑1 token probability"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "pytest-dev__pytest-7521",
+      "trajectory_id": "f4c3bcc4-e5db-4164-a1a1-7c8a4b85517d",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard7_of_10/rewind/f4c3bcc4/round1/replay_pytest-dev__pytest-7521_bd0507fc.jsonl",
+      "source_trajectory_sha256": "d55c0295337b02f8962ed84f94034cb3b373e473164138ba9a6b6cf640acb691",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T17:12:23.245862+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

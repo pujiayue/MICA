@@ -1,0 +1,14 @@
+{
+  "paper_id": "pan_2024_autonomous_evaluation",
+  "title": "Autonomous Evaluation and Refinement of Digital Agents",
+  "venue": "ICML",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2404.06474",
+  "topic_tags": [
+    "agent",
+    "evaluation",
+    "self_improvement",
+    "planning"
+  ],
+  "has_script": false
+}

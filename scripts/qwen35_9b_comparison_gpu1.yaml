@@ -1,0 +1,60 @@
+llm:
+  act_agent:
+    model: "openai/Qwen3.5-9B"
+    base_url: "http://127.0.0.1:8011/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 1.0
+    top_p: 0.95
+    top_k: null
+    act_max_iterations: 500
+    obs_max_chars: 4000
+    obs_smart_truncate: true
+    condenser_enabled: true
+    condenser_max_size: 240
+    condenser_keep_first: 2
+    feedback_max_tokens: 1024
+    feedback_reasoning_effort: "low"
+    feedback_context_max_chars: 60000
+
+  critical_agent:
+    model: "Qwen3.5-9B"
+    base_url: "http://127.0.0.1:8011/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.6
+    enable_thinking: true
+
+  error_locator:
+    model: "Qwen3.5-9B"
+    base_url: "http://127.0.0.1:8011/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+
+  judge:
+    model: "Qwen3.5-9B"
+    base_url: "http://127.0.0.1:8011/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+paths:
+  traj_dir: "/root/data/mica_experiments/yingboyun_lite_comparison_methods/qwen35_9b/frozen/trajectories"
+  skills_dir: "/root/MICA/code_ready/data/skills_frozen/empty_zero_20260808"
+  memory_dir: "/root/data/mica_experiments/yingboyun_lite_comparison_methods/qwen35_9b/memory"
+  eval_dir: "/root/data/mica_experiments/yingboyun_lite_comparison_methods/qwen35_9b/evaluation"
+
+benchmark:
+  name: "swebench_lite"
+
+swebench_full:
+  hf_dataset: "princeton-nlp/SWE-bench_Lite"
+  split: "test"
+  test_limit: 150
+
+probes:
+  enabled: false
+
+logging:
+  dir: "/root/data/mica_experiments/yingboyun_lite_comparison_methods/qwen35_9b/logs"

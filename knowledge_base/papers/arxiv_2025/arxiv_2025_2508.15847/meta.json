@@ -1,0 +1,15 @@
+{
+  "paper_id": "arxiv_2025_2508.15847",
+  "title": "Mechanistic Exploration of Backdoored Large Language Model Attention Patterns",
+  "venue": "arXiv",
+  "year": 2025,
+  "url": "http://arxiv.org/abs/2508.15847v1",
+  "arxiv_id": "2508.15847",
+  "topic_tags": [
+    "activation_steering",
+    "attention",
+    "circuits",
+    "hidden_states"
+  ],
+  "has_script": false
+}

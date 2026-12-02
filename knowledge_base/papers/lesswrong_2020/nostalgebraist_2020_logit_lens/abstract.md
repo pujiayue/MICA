@@ -1,0 +1,3 @@
+# Interpreting GPT: the Logit Lens
+
+The Logit Lens technique interprets intermediate hidden states in GPT models by applying the final unembedding matrix (W_U) to intermediate layer activations. This gives a 'prediction' at each layer, showing how the model's 'opinion' about the next token evolves across layers. Key finding: GPT models form their predictions gradually, with early layers encoding positional/syntactic information and later layers resolving semantic content. The technique reveals layer-by-layer computation and identifies where specific factual knowledge 'enters' the residual stream.

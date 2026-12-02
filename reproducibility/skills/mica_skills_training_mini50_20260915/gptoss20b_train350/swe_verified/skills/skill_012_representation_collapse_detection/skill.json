@@ -1,0 +1,86 @@
+{
+  "skill_id": "skill_012_representation_collapse_detection",
+  "name": "representation_collapse_detection",
+  "version": "1.0",
+  "applicable_error_types": [
+    "representation_collapse"
+  ],
+  "analysis_procedure": [
+    "1. Call `get_hidden_state_norm` to obtain the norm of each transformer layer.",
+    "2. Identify any layer where the norm exceeds a conservative threshold (e.g., 1e3).",
+    "3. Call `get_logits_entropy` to retrieve the entropy of the output distribution and the top‑1 probability.",
+    "4. Verify that the entropy is above a high‑uncertainty threshold (e.g., >2.5) and the top‑1 probability is below a low‑confidence threshold (e.g., <0.3).",
+    "5. Optionally call `get_attention_to_goal` to check the attention weight on the most recent tool output; a value below ~0.2 indicates the model is not incorporating the tool.",
+    "6. If steps 2–5 all indicate abnormal values, conclude that a representation collapse has occurred.",
+    "7. Report the offending layer(s), the norm values, entropy, top‑1 probability, and attention weight, and suggest remedial actions (e.g., reset hidden state, apply gradient clipping, review recent code edits)."
+  ],
+  "tool_calls": [
+    "get_hidden_state_norm",
+    "get_logits_entropy",
+    "get_attention_to_goal"
+  ],
+  "success_criteria": "Hidden‑state norm > 1e3 in at least one layer AND entropy > 2.5 AND top‑1 probability < 0.3 (optionally attention_to_last_tool < 0.2).",
+  "description": [
+    "1. Call `get_hidden_state_norm` to obtain the norm of each transformer layer.",
+    "2. Identify any layer where the norm exceeds a conservative threshold (e.g., 1e3).",
+    "3. Call `get_logits_entropy` to retrieve the entropy of the output distribution and the top‑1 probability.",
+    "4. Verify that the entropy is above a high‑uncertainty threshold (e.g., >2.5) and the top‑1 probability is below a low‑confidence threshold (e.g., <0.3).",
+    "5. Optionally call `get_attention_to_goal` to check the attention weight on the most recent tool output; a value below ~0.2 indicates the model is not incorporating the tool.",
+    "6. If steps 2–5 all indicate abnormal values, conclude that a representation collapse has occurred.",
+    "7. Report the offending layer(s), the norm values, entropy, top‑1 probability, and attention weight, and suggest remedial actions (e.g., reset hidden state, apply gradient clipping, review recent code edits)."
+  ],
+  "example": "During a failing inference, Layer‑24 norm ≈ 2.7×10⁴, entropy ≈ 2.74, top‑1 probability ≈ 0.17, and attention_to_last_tool ≈ 0.13. These values satisfy the success criteria, confirming a representation collapse.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T18:02:42.375443+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "pytest-dev__pytest-7490",
+        "trajectory_id": "309116ce-6d72-4cea-aa25-b0dc4c4a9112",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard6_of_10/rewind/309116ce/round1/replay_pytest-dev__pytest-7490_4a379fc3.jsonl",
+        "source_trajectory_sha256": "7713cc171cb4f093e557676518e404e995866471fb16d9f749bba4c4e3d79f06",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T18:02:30.138029+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "High entropy can arise from genuinely ambiguous inputs; it is not a definitive sign of collapse.",
+    "Large hidden‑state norms may be a consequence of model scaling or fine‑tuning, not necessarily a collapse.",
+    "Collapse is usually accompanied by a simultaneous spike in entropy and a drop in top‑1 probability; checking only one metric can be misleading.",
+    "The anomaly_score alone is insufficient; it must be interpreted in the context of the norm distribution.",
+    "Attention to the last tool can be low for reasons unrelated to representation collapse (e.g., the tool was not relevant to the current query).",
+    "If the model has been trained with layer‑wise normalization, the norm thresholds must be adjusted accordingly.",
+    "Transient spikes in norms may occur during normal inference; a single high value does not guarantee collapse unless it persists across layers or time steps."
+  ],
+  "trigger_keywords": [
+    "hidden-state norms exploded",
+    "norm ≈",
+    "runaway activation",
+    "diffuse logits",
+    "entropy high",
+    "top-1 probability low",
+    "attention_to_last_tool low"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "pytest-dev__pytest-7490",
+      "trajectory_id": "309116ce-6d72-4cea-aa25-b0dc4c4a9112",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard6_of_10/rewind/309116ce/round1/replay_pytest-dev__pytest-7490_4a379fc3.jsonl",
+      "source_trajectory_sha256": "7713cc171cb4f093e557676518e404e995866471fb16d9f749bba4c4e3d79f06",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T18:02:30.138029+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

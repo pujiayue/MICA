@@ -1,0 +1,14 @@
+{
+  "paper_id": "fomicheva_2020_uncertainty_mt",
+  "title": "Unsupervised Quality Estimation for Neural Machine Translation",
+  "venue": "TACL",
+  "year": 2020,
+  "url": "https://arxiv.org/abs/2005.10608",
+  "topic_tags": [
+    "uncertainty",
+    "logits",
+    "calibration",
+    "entropy"
+  ],
+  "has_script": false
+}

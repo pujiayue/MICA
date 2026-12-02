@@ -1,0 +1,14 @@
+{
+  "paper_id": "wei_2023_sycophancy",
+  "title": "Simple Synthetic Data Reduces Sycophancy in Large Language Models",
+  "venue": "arXiv",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2308.03958",
+  "topic_tags": [
+    "sycophancy",
+    "hallucination",
+    "overconfidence",
+    "calibration"
+  ],
+  "has_script": false
+}

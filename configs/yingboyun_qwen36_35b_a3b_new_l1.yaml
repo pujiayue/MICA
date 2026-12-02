@@ -1,0 +1,51 @@
+llm:
+  act_agent:
+    model: "openai//root/data1/models/Qwen3.6-35B-A3B"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 1.0
+    top_p: 0.95
+    top_k: null
+    act_max_iterations: 500
+    obs_max_chars: 4000
+    obs_smart_truncate: true
+    condenser_enabled: true
+    condenser_max_size: 240
+    condenser_keep_first: 2
+  critical_agent:
+    model: "/root/data1/models/Qwen3.6-35B-A3B"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.6
+    enable_thinking: true
+  error_locator:
+    model: "/root/data1/models/Qwen3.6-35B-A3B"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+  judge:
+    model: "/root/data1/models/Qwen3.6-35B-A3B"
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+paths:
+  traj_dir: "/root/data1/experiments/qwen36_35b_a3b_new_l1_20260921/frozen_source/trajectories"
+  skills_dir: "/root/data1/experiments/qwen36_35b_a3b_skills_training/artifacts/qwen36_35b_a3b/swe_lite/skills"
+  memory_dir: "/root/data1/experiments/qwen36_35b_a3b_skills_training/artifacts/qwen36_35b_a3b/swe_lite/memory"
+  eval_dir: "/root/data1/experiments/qwen36_35b_a3b_new_l1_20260921/evaluation"
+benchmark:
+  name: "swebench_lite"
+probes:
+  enabled: true
+  require_direct_internal_hooks: true
+  hook_dir: "/root/data1/experiments/qwen36_35b_a3b_new_l1_20260921/hooks"
+  vllm_hook_path: "/root/MICA/code_ready/third_party/vLLM-Hook"
+  model_config_dir: "/root/MICA/code_ready/third_party/vLLM-Hook/model_configs"
+  attn_hook_server_url: "http://127.0.0.1:8011"
+  hs_hook_server_url: "http://127.0.0.1:8012"
+logging:
+  dir: "/root/data1/experiments/qwen36_35b_a3b_new_l1_20260921/logs"

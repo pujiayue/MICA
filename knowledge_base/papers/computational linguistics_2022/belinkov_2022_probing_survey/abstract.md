@@ -1,0 +1,3 @@
+# Probing Classifiers: Promises, Shortcomings, and Advances
+
+This survey reviews probing classifier methodology for interpreting neural NLP models. Probing classifiers are simple (typically linear) models trained on frozen hidden states to predict linguistic properties. The paper discusses best practices: (1) use probes that are simpler than the main model; (2) compare against random baseline; (3) consider 'minimum description length' probes over accuracy. Key finding: while probes can detect what information is *present* in representations, they cannot determine whether the model *uses* that information.

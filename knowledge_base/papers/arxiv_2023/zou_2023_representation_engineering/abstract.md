@@ -1,0 +1,3 @@
+# Representation Engineering: A Top-Down Approach to AI Transparency
+
+This paper introduces Representation Engineering (RepE), a top-down approach to AI interpretability that focuses on representations of high-level concepts rather than individual neurons. RepE identifies concept directions in the residual stream by contrasting activations for concept-present vs concept-absent inputs. These directions can be used for monitoring (linear probes) or control (activation steering). Key finding: emotion, morality, and reasoning concepts have consistent linear representations across model layers, enabling reliable probing and steering without fine-tuning.

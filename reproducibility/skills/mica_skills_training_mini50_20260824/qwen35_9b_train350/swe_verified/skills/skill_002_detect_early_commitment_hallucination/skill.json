@@ -1,0 +1,96 @@
+{
+  "skill_id": "skill_002_detect_early_commitment_hallucination",
+  "name": "detect_early_commitment_hallucination",
+  "version": "1.1",
+  "applicable_error_types": [
+    "overconfident_hallucination",
+    "early_commitment"
+  ],
+  "analysis_procedure": "The agent's attention split between the goal and the last tool output (0.59 vs 0.52) indicates a loss of focus on the primary objective. The high anomaly score (2.43) and increasing layer norms (20.61 -> 35.34 -> 81.45) suggest the model's internal representation is becoming unstable and 'excited' in deeper layers, consistent with a drift away from the intended task trajectory. The agent is likely prioritizing the immediate tool output over the original goal, leading to a sub-optimal action.\n\nRecovery evidence: igrations.test_autodetector.AutodetectorTests)\nTests autodetection of renamed models while simultaneously renaming one ... ok\ntest_rename_referenced_primary_key (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_rename_related_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_renamed_referenced_m2m_model_case (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_replace_string_with_foreignkey (migrations.test_autodetector.AutodetectorTests)\n#22300 - Adding an FK in the same \"spot\" as a deleted CharField should ... ok\ntest_same_app_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests)\nA migration with a FK between two models of the same app does ... ok\ntest_same_app_circular_fk_dependency_with_unique_together_and_indexes (migrations.test_autodetector.AutodetectorTests)\n#22275 - A migration with circular FK dependency does not try ... ok\ntest_same_app_no_fk_dependency (migrations.test_autodetector.AutodetectorTests)\nA migration with a FK between two models of the same app ... ok\ntest_set_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests)\nSetting order_with_respect_to adds a field. ... ok\ntest_set_alter_order_with_respect_to_index_constraint_foo_together (migrations.tes",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy",
+    "get_hidden_state_norm"
+  ],
+  "success_criteria": "High logit entropy (>2.0) combined with low top1 probability (<0.5) and deep-layer hidden state norms (>80) alongside passing tests after the edit.",
+  "description": "The agent's attention split between the goal and the last tool output (0.59 vs 0.52) indicates a loss of focus on the primary objective. The high anomaly score (2.43) and increasing layer norms (20.61 -> 35.34 -> 81.45) suggest the model's internal representation is becoming unstable and 'excited' in deeper layers, consistent with a drift away from the intended task trajectory. The agent is likely prioritizing the immediate tool output over the original goal, leading to a sub-optimal action.\n\nRecovery evidence: igrations.test_autodetector.AutodetectorTests)\nTests autodetection of renamed models while simultaneously renaming one ... ok\ntest_rename_referenced_primary_key (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_rename_related_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_renamed_referenced_m2m_model_case (migrations.test_autodetector.AutodetectorTests) ... ok\ntest_replace_string_with_foreignkey (migrations.test_autodetector.AutodetectorTests)\n#22300 - Adding an FK in the same \"spot\" as a deleted CharField should ... ok\ntest_same_app_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests)\nA migration with a FK between two models of the same app does ... ok\ntest_same_app_circular_fk_dependency_with_unique_together_and_indexes (migrations.test_autodetector.AutodetectorTests)\n#22275 - A migration with circular FK dependency does not try ... ok\ntest_same_app_no_fk_dependency (migrations.test_autodetector.AutodetectorTests)\nA migration with a FK between two models of the same app ... ok\ntest_set_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests)\nSetting order_with_respect_to adds a field. ... ok\ntest_set_alter_order_with_respect_to_index_constraint_foo_together (migrations.tes",
+  "example": "The agent failed to recognize that the permission check logic was already present in the codebase (in has_add_permission), leading it to hallucinate a non-existent fix or misidentify the root cause. The high logit entropy (2.528) and low top1 probability (0.30) indicate the model was uncertain about the correct action, yet it proceeded with an incorrect edit (likely adding redundant logic or modifying the wrong file). The hidden state norms (layer 24: 88.66) suggest deep-layer activation consistent with complex reasoning failure, where the model overconfidently assumed a specific fix was needed despite evidence to the contrary.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-18T04:16:24.317661+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-11149",
+        "trajectory_id": "86813925-628e-4f22-bd86-650302dfb431",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11149/attempt-1789703059971536760/rewind/86813925/round1/replay_django__django-11149_8b83f271.jsonl",
+        "source_trajectory_sha256": "c88f842ebfb7f51a1b2d3a478dc619f1d8cd36a525fc65660db5e4a399f0d0e6",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-18T04:16:05.948896+00:00"
+      }
+    },
+    {
+      "date": "2026-09-19T11:32:31.448462+00:00",
+      "type": "UPDATE",
+      "from_version": "1.0",
+      "to_version": "1.1",
+      "change_summary": "Updated after supervised Act recovery",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-15268",
+        "trajectory_id": "f370c9ba-2fdb-4070-9c9d-364f499dba5a",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15268/attempt-1789813397122155953/rewind/f370c9ba/round1/replay_django__django-15268_c8ece205.jsonl",
+        "source_trajectory_sha256": "30e7ff223111a20fad85035ab47318f4cf0b9725f1d3ca3732bd09189722bc80",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-19T11:32:31.445619+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "High logit entropy does not always mean uncertainty; it can indicate the model is exploring multiple plausible but ultimately wrong paths before committing.",
+    "Hidden state norms in deep layers (e.g., layer 24) can mimic complex reasoning but actually signal overconfident assumption of a fix that isn't needed.",
+    "Test suite passing (OK) after the 'fix' is the strongest evidence that the edit was redundant or hallucinated, not that it fixed a bug.",
+    "The model may hallucinate a permission check fix even when the logic already exists in a different function (e.g., has_add_permission), leading to redundant code addition.",
+    "Naive analysts might focus on the 'failure' in the task description and assume a bug exists, missing the fact that the codebase already handles the scenario correctly."
+  ],
+  "trigger_keywords": [
+    "hallucinate",
+    "non-existent fix",
+    "misidentify",
+    "uncertain",
+    "proceeded with incorrect edit"
+  ],
+  "usage_count": 2,
+  "success_count": 2,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-11149",
+      "trajectory_id": "86813925-628e-4f22-bd86-650302dfb431",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-11149/attempt-1789703059971536760/rewind/86813925/round1/replay_django__django-11149_8b83f271.jsonl",
+      "source_trajectory_sha256": "c88f842ebfb7f51a1b2d3a478dc619f1d8cd36a525fc65660db5e4a399f0d0e6",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-18T04:16:05.948896+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-15268",
+      "trajectory_id": "f370c9ba-2fdb-4070-9c9d-364f499dba5a",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen35_9b_train350/swe_verified/training_jobs_20260917/django__django-15268/attempt-1789813397122155953/rewind/f370c9ba/round1/replay_django__django-15268_c8ece205.jsonl",
+      "source_trajectory_sha256": "30e7ff223111a20fad85035ab47318f4cf0b9725f1d3ca3732bd09189722bc80",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-19T11:32:31.445619+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

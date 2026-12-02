@@ -1,0 +1,14 @@
+{
+  "paper_id": "zou_2023_representation_engineering",
+  "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+  "venue": "arXiv",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2310.01405",
+  "topic_tags": [
+    "representation_engineering",
+    "hidden_states",
+    "steering",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

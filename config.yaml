@@ -1,0 +1,161 @@
+# MICA Global Configuration
+
+# LLM settings
+llm:
+  act_agent:
+    model: "openai/Qwen3.6-35B-A3B"   # Qwen3-30B-A3B (served via vLLM; LiteLLM needs openai/ prefix)
+    base_url: "http://183.174.228.159:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 32768                  # Qwen3 官方推荐 agent/coding: 32768
+    temperature: 0.7                   # Qwen3 非 thinking 模式官方推荐: 0.7（Act Agent 未开 thinking）
+                                       # 对齐 E_baseline_condenser_on（28% baseline）；0.6 仅用于 thinking 模式
+    top_p: 0.95                        # Qwen3 官方推荐: 0.95
+    top_k: 20                          # Qwen3 官方推荐: 20
+    max_iteration_per_run: 50          # replay budget; original trajectories avg ~16 steps
+    act_max_iterations: 500            # 与当前正式Act-only及全部反馈臂对齐
+                                       # E27 实验: 20→30 无收益（模型能力边界非迭代限制），50 是标准对齐值
+    obs_max_chars: 4000                # 对齐 E_baseline_condenser_on；condenser=ON 时 4000 安全
+                                       # E16(600 vs 1200) 是 condenser=OFF 场景，已过时
+    obs_smart_truncate: true           # 智能截断：优先保留末尾而非截断头部
+    # LLMSummarizingCondenser (OpenHands SDK 原生): 超过 max_history_events 事件时自动摘要历史
+    # SDK 默认值: max_size=80, keep_first=4（preset/default.py: get_default_condenser）
+    # E_baseline_condenser_on 验证值: max_size=30, keep_first=2（对 32K context 下的 Qwen3 更保守）
+    condenser_enabled: true            # 启用上下文压缩（防止长轨迹 ContextWindowExceeded）
+    condenser_max_size: 30             # 触发摘要的事件数阈值（action+observation 各算1）
+                                       # 30 = 15 actions + 15 obs；对 SWE-bench 任务（avg 43 steps）足够安全
+    condenser_keep_first: 2            # 永远保留最前 N 个事件（system prompt + 初始任务）
+
+  critical_agent:
+    model: "Qwen3.6-35B-A3B"   # Critical Agent model
+    base_url: "http://183.174.228.159:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.6             # Qwen3 thinking 模式推荐: 0.6（CA 开启 thinking 做推理分析）
+                                 # 对 CA 用 thinking mode: 复杂机制推理比确定性更重要
+                                 # temperature=0.0 + thinking 会导致 Qwen3 thinking 路径退化
+
+  error_locator:
+    model: "Qwen3.6-35B-A3B"   # Error Locator model
+    base_url: "http://183.174.228.159:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0             # 定位任务: 确定性输出，不需要 thinking
+
+  judge:
+    model: "Qwen3.6-35B-A3B"   # Judge LLM (should be different from CA ideally)
+    base_url: "http://183.174.228.159:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+  # 强模型定位：用于 multi_candidate_mi 的 Phase 1 召回（外部模型，凭据由 MICA_STRONG_API_KEY 提供）
+  locator_strong:
+    model: "gpt-5.5"
+    base_url: "https://api.openai.com/v1"
+    api_key: ""
+    max_tokens: 2048
+    temperature: 0.0             # 定位任务: 确定性输出
+
+# Benchmark settings
+benchmark:
+  name: "swebench_lite"
+  train_size: 200
+  test_size: 100
+  random_seed: 42
+  data_dir: "data/trajectories"
+  splits_file: "data/splits.json"
+
+# Claw-Eval settings (second benchmark; general split = 161 tasks)
+claw_eval:
+  enabled: false             # set true once Docker sandbox is ready
+  split: "general"           # general (161) | multimodal (101) | multi_turn (38)
+  sandbox_image: "claw-eval:latest"
+  grader_model: "gemini/gemini-flash-3"  # requires GEMINI_API_KEY env var
+  trials: 1                  # Pass^3 requires 3; use 1 for dev/debug
+  fixtures_dir: "data/claw_eval_fixtures"
+  splits_file: "data/claw_eval_splits_general.json"
+  train_ratio: 0.8
+  seed: 42
+  # Attack synthesis settings (scripts/synthesize_claw_eval_failures.py)
+  attack:
+    max_attacks_per_traj: 2  # injection attempts per success trajectory
+    output_file: "data/labeled/claw_eval_synthetic.jsonl"
+
+# vLLM-Hook settings (for probe tools)
+probes:
+  enabled: true
+  hook_dir: "/tmp/mica_hooks"
+  vllm_hook_path: "/new_disk1/jiayue_pu_data/code_ready/vLLM-Hook"
+  model_config_dir: "/new_disk1/jiayue_pu_data/code_ready/vLLM-Hook/model_configs"
+  # Real MI probe servers (started by scripts/start_hook_servers.sh)
+  # GPU 0 → attention (port 8011),  GPU 2 → hidden states (port 8012)
+  # Set to "" to disable and fall back to vLLM API approximation
+  attn_hook_server_url: "http://localhost:8011"
+  hs_hook_server_url: "http://localhost:8012"
+
+# Knowledge base settings
+knowledge_base:
+  root_dir: "knowledge_base"
+  index_file: "knowledge_base/index.faiss"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  top_k_search: 5
+
+# Skills settings
+skills:
+  root_dir: "skills"
+  index_file: "skills/skills_index.md"
+  max_skill_attempts: 5        # max new skill tries per sample
+
+# Skills evolution module (mica/skills/)
+skills_evolution:
+  enabled: true
+  library_path: "data/skills/library.json"  # built by SkillEvolutionPipeline.run()
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  top_k: 3                                  # skills retrieved per task
+  similarity_threshold: 0.30               # cosine sim floor for static threshold modes
+  max_inject_chars: 1500                   # cap on injected skill block (chars); 1500≈375 tokens, avoids ctx overflow
+  # Dynamic threshold (E5): per-task adaptive injection
+  use_dynamic_threshold: false             # set true to enable dynamic mode
+  dynamic_threshold_high: 0.30            # high-confidence tier: inject all matching skills
+  dynamic_threshold_low: 0.15             # low-confidence tier: inject top-1 as a hint
+  # Pipeline build settings (used by scripts/build_skill_library.py)
+  llm_base_url: "http://183.174.228.159:8010/v1"
+  llm_api_key: "token-mica"
+  llm_model: "Qwen3.6-35B-A3B"
+  num_epochs: 2
+  reward_threshold: 0.5
+
+# Error location settings
+error_locator:
+  max_loop_rounds: 10
+  replay_timeout: 300          # seconds per replay attempt
+
+# Training settings
+training:
+  skip_exhausted: true         # skip samples where error location failed
+  min_labeled_samples: 50      # min samples before starting skill evolution
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  phases:
+    act_agent: "logs/phase1_act_agent"
+    error_location: "logs/phase2_error_location"
+    skill_evolution: "logs/phase3_skill_evolution"
+    evaluation: "logs/phase4_evaluation"
+
+# Data paths
+data:
+  trajectories_dir: "data/trajectories"
+  labeled_dir: "data/labeled"
+  evaluation_dir: "data/evaluation"
+
+# Observability (OTEL) — default: console exporter (debug), set otlp_endpoint for Jaeger/Tempo
+observability:
+  enabled: true
+  service_name: "mica"
+  otlp_endpoint: ""        # "" → ConsoleSpanExporter; "http://localhost:4317" → Jaeger/Tempo
+  export_traces: true
+  export_metrics: true
+  export_prompt_content: false   # never include raw prompt text in spans

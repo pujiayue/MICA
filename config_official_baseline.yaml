@@ -1,0 +1,67 @@
+# Official-matching baseline config for Qwen3.6-35B-A3B on SWE-bench Lite
+#
+# Reference: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+#   "Internal agent scaffold (bash + file-edit tools); temp=1.0, top_p=0.95, 200K context"
+#
+# Key differences from config.yaml (our default):
+#   temperature: 1.0   (official) vs 0.6 (our default thinking-mode recommendation)
+#   top_k: not set     (official uses nucleus sampling only)
+#   act_max_iterations: 500  (current formal terminal budget)
+#   condenser_enabled: false  (official uses 200K native context; we disable compression)
+#   obs_max_chars: 8000       (much larger obs window to match full-context approach)
+#   skills_evolution.enabled: false  (pure baseline, no MICA skill injection)
+
+llm:
+  act_agent:
+    model: "openai/Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 32768
+    temperature: 1.0          # Official: temperature=1.0
+    top_p: 0.95               # Official: top_p=0.95
+    # top_k intentionally omitted — official uses nucleus sampling without top_k
+    act_max_iterations: 500   # Current formal terminal budget
+    obs_max_chars: 8000       # Match full-context approach (official: 200K context)
+    obs_smart_truncate: true
+    condenser_enabled: false  # Official uses full context natively; no compression
+    log_dir: "logs/official_baseline"
+
+  critical_agent:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.0
+
+  error_locator:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+
+  judge:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8000/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+benchmark:
+  name: "swebench_lite"
+  train_size: 200
+  test_size: 100
+  random_seed: 42
+  data_dir: "data/trajectories"
+  splits_file: "data/splits.json"
+
+skills_evolution:
+  enabled: false              # Pure baseline: no skill injection whatsoever
+
+logging:
+  level: "INFO"
+  phases:
+    phase1: "logs/official_baseline"
+    phase2: "logs/phase2_ca"
+    phase3: "logs/phase3_skills"
+    phase4: "logs/phase4_eval"

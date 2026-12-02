@@ -1,0 +1,13 @@
+{
+  "paper_id": "belinkov_2022_probing_survey",
+  "title": "Probing Classifiers: Promises, Shortcomings, and Advances",
+  "venue": "Computational Linguistics",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2102.12452",
+  "topic_tags": [
+    "probing",
+    "hidden_states",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

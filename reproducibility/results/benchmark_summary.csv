@@ -1,0 +1,93 @@
+dataset,model,method,cohort,target,identified_cases,official_resolved,official_unresolved,other_or_missing,official_binary_rate_pct,baseline_resolved,recoveries,regressions,test_resolved_or_known_lower_bound,test_pct,net_vs_baseline
+lite,GPTOSS-20B,Baseline full inventory,full_dataset,300,300,83,217,0,27.6667,,,,,,
+lite,GPTOSS-20B,Baseline test,frozen_test,150,150,44,106,0,29.3333,,,,,,
+verified,GPTOSS-20B,Baseline full inventory,full_dataset,500,500,219,279,2,43.8,,,,,,
+verified,GPTOSS-20B,Baseline test,frozen_test,50,50,17,33,0,34.0,,,,,,
+lite,Qwen3.6-35B-A3B,Baseline full inventory,full_dataset,300,300,155,131,14,51.6667,,,,,,
+lite,Qwen3.6-35B-A3B,Baseline test,frozen_test,150,150,86,64,0,57.3333,,,,,,
+verified,Qwen3.6-35B-A3B,Baseline full inventory,full_dataset,500,500,256,165,79,51.2,,,,,,
+verified,Qwen3.6-35B-A3B,Baseline test,frozen_test,50,50,27,23,0,54.0,,,,,,
+lite,Qwen3.5-4B,Baseline full inventory,full_dataset,300,300,140,160,0,46.6667,,,,,,
+lite,Qwen3.5-4B,Baseline test,frozen_test,150,150,74,76,0,49.3333,,,,,,
+verified,Qwen3.5-4B,Baseline full inventory,full_dataset,500,500,262,235,3,52.4,,,,,,
+verified,Qwen3.5-4B,Baseline test,frozen_test,50,50,22,28,0,44.0,,,,,,
+lite,Qwen3.5-9B,Baseline full inventory,full_dataset,300,300,112,188,0,37.3333,,,,,,
+lite,Qwen3.5-9B,Baseline test,frozen_test,150,150,60,90,0,40.0,,,,,,
+verified,Qwen3.5-9B,Baseline full inventory,full_dataset,500,500,207,290,3,41.4,,,,,,
+verified,Qwen3.5-9B,Baseline test,frozen_test,50,50,16,34,0,32.0,,,,,,
+lite,GPTOSS-20B,AgentTracer,baseline_failure_subset,106,106,11,95,0,10.3774,44,11,0,55,36.6667,11
+lite,GPTOSS-20B,LLM-as-Judge,baseline_failure_subset,106,106,15,91,0,14.1509,44,15,0,59,39.3333,15
+lite,GPTOSS-20B,AdaMAST,baseline_failure_subset,106,106,5,101,0,4.717,44,5,0,49,32.6667,5
+lite,GPTOSS-20B,L1-AgentTracer,baseline_failure_subset,106,106,18,88,0,16.9811,44,18,0,62,41.3333,18
+lite,GPTOSS-20B,L1-LLMJudge,baseline_failure_subset,106,106,19,87,0,17.9245,44,19,0,63,42.0,19
+lite,GPTOSS-20B,old_L1,baseline_failure_subset,106,106,14,92,0,13.2075,44,14,0,58,38.6667,14
+lite,GPTOSS-20B,old_L2,all_test_single_run,150,150,15,135,0,10.0,44,3,32,15,10.0,-29
+lite,GPTOSS-20B,old_L3,all_test_single_run,150,150,24,126,0,16.0,44,6,26,24,16.0,-20
+lite,GPTOSS-20B,L3 generalized r0016,all_test_single_run,150,150,50,100,0,33.3333,44,20,14,50,33.3333,6
+lite,GPTOSS-20B,L3 self-experience r0016,all_test_single_run,150,150,56,94,0,37.3333,44,23,11,56,37.3333,12
+lite,GPTOSS-20B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,150,150,64,86,0,42.6667,44,23,3,64,42.6667,20
+verified,GPTOSS-20B,AdaMAST,baseline_failure_subset,33,33,6,23,4,18.1818,17,6,0,23,46.0,6
+verified,GPTOSS-20B,AgentTracer,baseline_failure_subset,33,33,2,31,0,6.0606,17,2,0,19,38.0,2
+verified,GPTOSS-20B,LLM-as-Judge,baseline_failure_subset,33,33,4,29,0,12.1212,17,4,0,21,42.0,4
+verified,GPTOSS-20B,L3 generalized r0016,all_test_single_run,50,50,20,30,0,40.0,17,7,4,20,40.0,3
+verified,GPTOSS-20B,L3 self-experience r0016,all_test_single_run,50,50,20,29,1,40.0,17,7,4,20,40.0,3
+verified,GPTOSS-20B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,50,50,21,28,1,42.0,17,7,3,21,42.0,4
+lite,Qwen3.6-35B-A3B,AgentTracer,baseline_failure_subset,64,64,15,47,2,23.4375,86,15,0,101,67.3333,15
+lite,Qwen3.6-35B-A3B,LLM-as-Judge,baseline_failure_subset,64,64,11,53,0,17.1875,86,11,0,97,64.6667,11
+lite,Qwen3.6-35B-A3B,AdaMAST,baseline_failure_subset,64,64,4,60,0,6.25,86,4,0,90,60.0,4
+lite,Qwen3.6-35B-A3B,L1-AgentTracer (archived eval),baseline_failure_subset,64,64,12,16,36,18.75,86,12,0,98,65.3333,12
+lite,Qwen3.6-35B-A3B,L1-LLMJudge (archived eval),baseline_failure_subset,64,64,14,26,24,21.875,86,14,0,100,66.6667,14
+lite,Qwen3.6-35B-A3B,L1-AgentTracer,baseline_failure_subset,64,64,19,45,0,29.6875,86,19,0,105,70.0,19
+lite,Qwen3.6-35B-A3B,L1-LLMJudge,baseline_failure_subset,64,64,20,44,0,31.25,86,20,0,106,70.6667,20
+lite,Qwen3.6-35B-A3B,L3 generalized r0016,all_test_single_run,150,150,92,58,0,61.3333,86,18,12,92,61.3333,6
+lite,Qwen3.6-35B-A3B,L3 self-experience r0016,all_test_single_run,150,150,85,65,0,56.6667,86,11,12,85,56.6667,-1
+lite,Qwen3.6-35B-A3B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,150,150,92,58,0,61.3333,86,11,5,92,61.3333,6
+verified,Qwen3.6-35B-A3B,AdaMAST,baseline_failure_subset,23,23,5,18,0,21.7391,27,5,0,32,64.0,5
+verified,Qwen3.6-35B-A3B,AgentTracer,baseline_failure_subset,23,23,3,20,0,13.0435,27,3,0,30,60.0,3
+verified,Qwen3.6-35B-A3B,LLM-as-Judge,baseline_failure_subset,23,23,3,20,0,13.0435,27,3,0,30,60.0,3
+verified,Qwen3.6-35B-A3B,L3 generalized r0016,all_test_single_run,50,50,28,22,0,56.0,27,4,3,28,56.0,1
+verified,Qwen3.6-35B-A3B,L3 self-experience r0016,all_test_single_run,50,50,30,20,0,60.0,27,6,3,30,60.0,3
+verified,Qwen3.6-35B-A3B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,50,50,30,20,0,60.0,27,6,3,30,60.0,3
+lite,Qwen3.5-4B,AgentTracer,baseline_failure_subset,75,75,6,69,0,8.0,74,6,0,80,53.3333,6
+lite,Qwen3.5-4B,LLM-as-Judge,baseline_failure_subset,75,75,4,71,0,5.3333,74,4,0,78,52.0,4
+lite,Qwen3.5-4B,AdaMAST,baseline_failure_subset,75,75,7,68,0,9.3333,74,7,0,81,54.0,7
+lite,Qwen3.5-4B,L1-AgentTracer,baseline_failure_subset,75,75,9,66,0,12.0,74,9,0,83,55.3333,9
+lite,Qwen3.5-4B,L1-LLMJudge,baseline_failure_subset,75,75,9,66,0,12.0,74,9,0,83,55.3333,9
+lite,Qwen3.5-4B,L2 AgentTracer (earlier variant),all_test_single_run,150,150,51,98,1,34.0,74,8,31,51,34.0,-23
+lite,Qwen3.5-4B,L2 LLMJudge (earlier variant),all_test_single_run,150,150,47,103,0,31.3333,74,8,35,47,31.3333,-27
+lite,Qwen3.5-4B,L3 generalized r0016,all_test_single_run,150,150,61,89,0,40.6667,74,5,18,61,40.6667,-13
+lite,Qwen3.5-4B,L3 generalized r0016 + targeted retries,all_test_cumulative_extra_budget,150,150,75,75,0,50.0,74,5,4,75,50.0,1
+lite,Qwen3.5-4B,L3 self-experience r0016,all_test_single_run,150,150,58,91,1,38.6667,74,7,22,58,38.6667,-16
+lite,Qwen3.5-4B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,150,150,76,73,1,50.6667,74,7,4,76,50.6667,2
+verified,Qwen3.5-4B,L1-AgentTracer (initial grading),baseline_failure_subset,28,28,2,26,0,7.1429,22,2,0,24,48.0,2
+verified,Qwen3.5-4B,L1-AgentTracer (protected final selection),baseline_failure_subset,28,28,6,22,0,21.4286,22,6,0,28,56.0,6
+verified,Qwen3.5-4B,L1-LLMJudge (initial grading),baseline_failure_subset,28,28,3,25,0,10.7143,22,3,0,25,50.0,3
+verified,Qwen3.5-4B,L1-LLMJudge (protected final selection),baseline_failure_subset,28,28,6,22,0,21.4286,22,6,0,28,56.0,6
+verified,Qwen3.5-4B,AdaMAST,baseline_failure_subset,28,28,7,21,0,25.0,22,7,0,29,58.0,7
+verified,Qwen3.5-4B,AgentTracer,baseline_failure_subset,28,28,5,23,0,17.8571,22,5,0,27,54.0,5
+verified,Qwen3.5-4B,LLM-as-Judge,baseline_failure_subset,28,28,5,23,0,17.8571,22,5,0,27,54.0,5
+verified,Qwen3.5-4B,L3 generalized r0016,all_test_single_run,50,50,24,26,0,48.0,22,5,3,24,48.0,2
+verified,Qwen3.5-4B,L3 self-experience r0016,all_test_single_run,50,50,19,30,1,38.0,22,5,8,19,38.0,-3
+verified,Qwen3.5-4B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,50,50,24,25,1,48.0,22,5,3,24,48.0,2
+lite,Qwen3.5-9B,AdaMAST (Oct 9 + Oct 14 retry),baseline_failure_subset,90,90,7,68,15,7.7778,60,7,0,67,44.6667,7
+lite,Qwen3.5-9B,L1-AgentTracer (pre-v3 full90),baseline_failure_subset,90,90,13,77,0,14.4444,60,13,0,73,48.6667,13
+lite,Qwen3.5-9B,L1-AgentTracer (v5 pure-success subset),pure_success_retention_subset,23,23,18,5,0,78.2609,,,,,,
+lite,Qwen3.5-9B,AgentTracer,baseline_failure_subset,90,90,23,67,0,25.5556,60,23,0,83,55.3333,23
+lite,Qwen3.5-9B,LLM-as-Judge,baseline_failure_subset,90,90,16,74,0,17.7778,60,16,0,76,50.6667,16
+lite,Qwen3.5-9B,AdaMAST,baseline_failure_subset,90,90,9,81,0,10.0,60,9,0,69,46.0,9
+lite,Qwen3.5-9B,L1-AgentTracer,baseline_failure_subset,90,90,12,78,0,13.3333,60,12,0,72,48.0,12
+lite,Qwen3.5-9B,L1-LLMJudge,baseline_failure_subset,90,90,20,70,0,22.2222,60,20,0,80,53.3333,20
+lite,Qwen3.5-9B,L3 generalized r0016,all_test_single_run,150,150,66,84,0,44.0,60,18,12,66,44.0,6
+lite,Qwen3.5-9B,L3 self-experience r0016,all_test_single_run,150,150,55,95,0,36.6667,60,12,17,55,36.6667,-5
+lite,Qwen3.5-9B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,150,150,66,84,0,44.0,60,12,6,66,44.0,6
+verified,Qwen3.5-9B,L1-LLMJudge (direct harness),baseline_failure_subset,34,34,4,29,1,11.7647,16,4,0,20,40.0,4
+verified,Qwen3.5-9B,L1-LLMJudge (same-patch audit),baseline_failure_subset,34,34,4,30,0,11.7647,16,4,0,20,40.0,4
+verified,Qwen3.5-9B,AgentTracer (closed),baseline_failure_subset,34,34,4,30,0,11.7647,16,4,0,20,40.0,4
+verified,Qwen3.5-9B,LLM-as-Judge (closed),baseline_failure_subset,34,34,4,30,0,11.7647,16,4,0,20,40.0,4
+verified,Qwen3.5-9B,AdaMAST,baseline_failure_subset,34,34,5,28,1,14.7059,16,5,0,21,42.0,5
+verified,Qwen3.5-9B,AgentTracer,baseline_failure_subset,34,34,3,12,19,8.8235,16,3,0,19,38.0,3
+verified,Qwen3.5-9B,LLM-as-Judge,baseline_failure_subset,34,34,0,7,27,0.0,16,0,0,16,32.0,0
+verified,Qwen3.5-9B,L1-LLMJudge (blind fallback),baseline_failure_subset,34,34,4,29,1,11.7647,16,4,0,20,40.0,4
+verified,Qwen3.5-9B,L3 generalized r0016,all_test_single_run,50,50,20,30,0,40.0,16,9,5,20,40.0,4
+verified,Qwen3.5-9B,L3 self-experience r0016,all_test_single_run,50,50,20,29,1,40.0,16,8,4,20,40.0,4
+verified,Qwen3.5-9B,L3 self-experience r0016 + targeted retries,all_test_cumulative_extra_budget,50,50,22,27,1,44.0,16,8,2,22,44.0,6

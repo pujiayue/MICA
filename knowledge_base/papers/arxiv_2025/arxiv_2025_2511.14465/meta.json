@@ -1,0 +1,15 @@
+{
+  "paper_id": "arxiv_2025_2511.14465",
+  "title": "nnterp: A Standardized Interface for Mechanistic Interpretability of Transformers",
+  "venue": "arXiv",
+  "year": 2025,
+  "url": "http://arxiv.org/abs/2511.14465v2",
+  "arxiv_id": "2511.14465",
+  "topic_tags": [
+    "activation_steering",
+    "attention",
+    "hidden_states",
+    "logits"
+  ],
+  "has_script": false
+}

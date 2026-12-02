@@ -1,0 +1,4 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-bullseye
+ARG HEALTH_URL
+RUN python -c "import urllib.request; print('SIDECAR_TO_VLLM_PROXY', urllib.request.urlopen('${HEALTH_URL}', timeout=5).status)"

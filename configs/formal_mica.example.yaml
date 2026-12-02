@@ -1,0 +1,58 @@
+llm:
+  act_agent:
+    model: "openai/Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 1.0
+    top_p: 0.95
+    top_k: null
+    act_max_iterations: 500
+    obs_max_chars: 4000
+    obs_smart_truncate: true
+    condenser_enabled: true
+    condenser_max_size: 240
+    condenser_keep_first: 2
+
+  critical_agent:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 8192
+    temperature: 0.6
+    enable_thinking: true
+
+  error_locator:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 4096
+    temperature: 0.0
+
+  judge:
+    model: "Qwen3.6-35B-A3B"
+    base_url: "http://localhost:8010/v1"
+    api_key: "token-mica"
+    max_tokens: 2048
+    temperature: 0.0
+
+paths:
+  traj_dir: "artifacts/trajectories"
+  skills_dir: "artifacts/training/skills"
+  memory_dir: "artifacts/training/memory"
+  eval_dir: "artifacts/evaluation"
+
+benchmark:
+  name: "swebench_lite"
+
+probes:
+  enabled: true
+  require_direct_internal_hooks: true
+  hook_dir: "artifacts/hooks"
+  vllm_hook_path: "vLLM-Hook"
+  model_config_dir: "vLLM-Hook/model_configs"
+  attn_hook_server_url: "http://localhost:8011"
+  hs_hook_server_url: "http://localhost:8012"
+
+logging:
+  dir: "artifacts/logs"

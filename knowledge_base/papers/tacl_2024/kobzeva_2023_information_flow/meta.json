@@ -1,0 +1,14 @@
+{
+  "paper_id": "kobzeva_2023_information_flow",
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "venue": "TACL",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2307.03172",
+  "topic_tags": [
+    "attention",
+    "context_length",
+    "information_flow",
+    "agent"
+  ],
+  "has_script": false
+}

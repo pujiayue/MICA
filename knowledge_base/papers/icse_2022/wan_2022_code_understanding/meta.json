@@ -1,0 +1,14 @@
+{
+  "paper_id": "wan_2022_code_understanding",
+  "title": "What Do They Capture? A Structural Analysis of Pre-Trained Language Models for Source Code",
+  "venue": "ICSE",
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2202.06840",
+  "topic_tags": [
+    "probing",
+    "coding",
+    "hidden_states",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

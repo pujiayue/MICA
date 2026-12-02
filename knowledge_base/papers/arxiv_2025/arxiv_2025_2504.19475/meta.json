@@ -1,0 +1,15 @@
+{
+  "paper_id": "arxiv_2025_2504.19475",
+  "title": "Prisma: An Open Source Toolkit for Mechanistic Interpretability in Vision and Video",
+  "venue": "arXiv",
+  "year": 2025,
+  "url": "http://arxiv.org/abs/2504.19475v3",
+  "arxiv_id": "2504.19475",
+  "topic_tags": [
+    "attention",
+    "circuits",
+    "hidden_states",
+    "sparse_autoencoders"
+  ],
+  "has_script": false
+}

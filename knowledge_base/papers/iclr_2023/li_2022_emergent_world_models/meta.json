@@ -1,0 +1,14 @@
+{
+  "paper_id": "li_2022_emergent_world_models",
+  "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+  "venue": "ICLR",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2210.13382",
+  "topic_tags": [
+    "world_models",
+    "hidden_states",
+    "mechanistic_interpretability",
+    "planning"
+  ],
+  "has_script": false
+}

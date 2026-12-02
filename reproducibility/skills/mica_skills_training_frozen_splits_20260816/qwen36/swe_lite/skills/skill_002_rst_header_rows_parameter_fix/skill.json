@@ -1,0 +1,64 @@
+{
+  "skill_id": "skill_002_rst_header_rows_parameter_fix",
+  "name": "rst_header_rows_parameter_fix",
+  "version": "1.0",
+  "applicable_error_types": [
+    "other"
+  ],
+  "analysis_procedure": "1. Identify the failing test case and the specific error message. Look for 'ValueError: Column ... failed to convert' in the traceback.\n2. Trace the error back to the reader function call. In this case, it's `QTable.read(lines, format='ascii.rst', header_rows=[...])`.\n3. Check the documentation or source code for the 'ascii.rst' format reader to understand the expected parameters. Specifically, look for 'header_rows'.\n4. Verify if the 'header_rows' parameter is being passed correctly in the test case. In this case, it is passed as `header_rows=['name', 'unit', 'dtype']`.\n5. If the parameter is passed, check if the reader implementation correctly handles it. Look for the 'rst.py' file in the astropy/io/ascii directory.\n6. Inspect the 'rst.py' file to see if the 'header_rows' parameter is being used in the reader function. If it is missing, this is the root cause.\n7. Implement the fix by adding the 'header_rows' parameter to the reader function in 'rst.py'.\n8. Re-run the failing test to confirm the fix.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The test 'test_rst_with_header_rows' passes without errors. The anomaly score is low, and attention to goal is high, indicating a stable and focused resolution.",
+  "description": "1. Identify the failing test case and the specific error message. Look for 'ValueError: Column ... failed to convert' in the traceback.\n2. Trace the error back to the reader function call. In this case, it's `QTable.read(lines, format='ascii.rst', header_rows=[...])`.\n3. Check the documentation or source code for the 'ascii.rst' format reader to understand the expected parameters. Specifically, look for 'header_rows'.\n4. Verify if the 'header_rows' parameter is being passed correctly in the test case. In this case, it is passed as `header_rows=['name', 'unit', 'dtype']`.\n5. If the parameter is passed, check if the reader implementation correctly handles it. Look for the 'rst.py' file in the astropy/io/ascii directory.\n6. Inspect the 'rst.py' file to see if the 'header_rows' parameter is being used in the reader function. If it is missing, this is the root cause.\n7. Implement the fix by adding the 'header_rows' parameter to the reader function in 'rst.py'.\n8. Re-run the failing test to confirm the fix.",
+  "example": "In the astropy library, the 'test_rst_with_header_rows' test was failing with a 'ValueError: Column wave failed to convert: could not convert string to float: 'float64''. The root cause was identified as the missing 'header_rows' parameter in the 'rst.py' reader implementation. The fix involved adding the 'header_rows' parameter to the reader function, which correctly parsed the table headers and resolved the conversion error.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-08-20T13:36:00.600941+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "astropy__astropy-14182",
+        "trajectory_id": "515c4784-0ce6-42ee-80e4-9356a14a4505",
+        "source_trajectory_path": "work/rewind/e9dd6fd1/round1/replay_astropy__astropy-14182_515c4784.jsonl",
+        "source_trajectory_sha256": "b3ca9cff93e553105ecf1b1a83471f26df75a69bbeb0c670fdf383a9c0799b3d",
+        "result_row_sha256": "ba0013016b873f6dbe518c5f8124bfc4209c147558df417f5cf8d8d37661506e",
+        "training_event": "ADD",
+        "history_date": "2026-08-20T13:36:00.600941+00:00",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+        "time_delta_seconds": 33.553
+      }
+    }
+  ],
+  "gotchas": [
+    "Apply only when the recorded trajectory evidence and applicable error type match; do not infer missing probe signals."
+  ],
+  "trigger_keywords": [
+    "other",
+    "rst_header_rows_parameter_fix"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "astropy__astropy-14182",
+      "trajectory_id": "515c4784-0ce6-42ee-80e4-9356a14a4505",
+      "source_trajectory_path": "work/rewind/e9dd6fd1/round1/replay_astropy__astropy-14182_515c4784.jsonl",
+      "source_trajectory_sha256": "b3ca9cff93e553105ecf1b1a83471f26df75a69bbeb0c670fdf383a9c0799b3d",
+      "result_row_sha256": "ba0013016b873f6dbe518c5f8124bfc4209c147558df417f5cf8d8d37661506e",
+      "training_event": "ADD",
+      "history_date": "2026-08-20T13:36:00.600941+00:00",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "provenance_method": "reconstructed_from_history_timestamp_and_replay_mtime",
+      "time_delta_seconds": 33.553
+    }
+  ],
+  "provenance_status": "reconstructed_from_persisted_evidence"
+}

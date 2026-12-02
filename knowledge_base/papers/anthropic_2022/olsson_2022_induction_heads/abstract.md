@@ -1,0 +1,3 @@
+# In-context Learning and Induction Heads
+
+This paper identifies induction heads as the primary mechanistic driver of in-context learning (ICL) in transformers. Induction heads are pairs of attention heads that implement a 'previous token → copy next token' algorithm: one head attends to the previous occurrence of the current token (prefix matching), and a second head copies the token that followed it. Key finding: there is a sharp phase transition in loss curves that correlates with the formation of induction heads, and ablating induction heads reduces ICL ability proportionally. The paper also shows induction heads perform fuzzy pattern matching beyond exact repetition.

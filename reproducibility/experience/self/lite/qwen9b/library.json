@@ -1,0 +1,317 @@
+{
+  "algorithm": "contract_divergence_replay_v20",
+  "application_protocol": {
+    "instruction": "Activate a WHEN clause only when the issue, loaded code, or an existing test supplies evidence. Before editing, ledger exact requested/preserved observations, the real path to each final effect, and actual boundary values/types/API/terminal states. Use the nearest existing test or its code to locate the first contract divergence; only then select the edit boundary\u2014proximity and fewest lines are not ownership. After editing, replay the same ledger in the supplied runtime.",
+    "stage_order": [
+      "DELTA",
+      "PROOF"
+    ]
+  },
+  "causal_abstraction": "complete training diagnosis plus verified successful-redo patch shape -> clause-local applicability, exact changed/preserved observations, executable path replay, first contract divergence, actual interface and terminal representations, complete product delta, and same-test runtime proof; regexes route but never replace source evidence",
+  "completion_rule": "Stop only when the same ledger replays: requested outputs are exact, preserved observations are unchanged, every evidenced final effect is reached, and terminal paths terminate. Inspect the whole diff. Only relevant existing assertions with zero exit in the supplied runtime close work.",
+  "composition": "ordered_contract_divergence_replay",
+  "conflict_policy": [
+    "Exact issue and existing-test evidence beats symmetry, normalization, and general cleanup.",
+    "Select an edit boundary by the first demonstrated contract divergence; locality and line count do not establish behavioral ownership.",
+    "A loaded existing test outranks a self-authored snippet; neither new tests nor scaffolding can close an unresolved existing failure."
+  ],
+  "correction_policy": "retain safe supplied correction clauses at source scope; attach only operation clauses that match a routed claim, mark unmatched claims diagnosis-only instead of projecting unrelated correction text, and exclude environment workarounds, validation substitutes, scope evasion, and unsupported product-edit bans; render only merged general safeguards",
+  "decision_precedence": [
+    "issue_exact_observables_and_explicit_preservation",
+    "loaded_existing_test_and_runtime_contract",
+    "first_contract_divergence_on_each_evidenced_path",
+    "smallest_complete_behavior_delta",
+    "same_ledger_replay_and_final_diff",
+    "new_tests_or_speculation"
+  ],
+  "schema_version": 3,
+  "skills": [
+    {
+      "content": "WHEN the first divergence is located; DO make the smallest complete behavior delta in loaded production source; CHECK the whole diff plus parse/import; remove scaffolding, speculative rewrites, debug/scratch/duplicate/unrelated hunks.",
+      "document": "Conditional obligation gate grounded in clause-local diagnosis, matched correction when present, and actual successful-redo product-patch evidence.",
+      "metadata": {
+        "activation": "precase_all_merged_once; issue, loaded code, existing tests, and runtime determine applicability; locate first divergence and replay the same evidence before completion",
+        "causal_dependencies": [
+          {
+            "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+            "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+            "condition": "a mechanical edit can miss its target or checkout",
+            "name": "patch_application",
+            "prompt": "first divergence established -> complete loaded product delta -> inspect diff",
+            "source_tasks": [
+              "astropy__astropy-12907",
+              "matplotlib__matplotlib-23299",
+              "sympy__sympy-18189"
+            ]
+          },
+          {
+            "action": "preserve existing container and declaration structure and remove speculative, reciprocal, duplicate, debug, setup, and scratch hunks",
+            "check": "reread the complete final diff and parse or import each changed production file before behavior replay",
+            "condition": "an edit touches indentation, a class or function body, or a mapping",
+            "name": "structural_scope",
+            "prompt": "preserve structure -> task-only final diff -> parse then replay",
+            "source_tasks": [
+              "sphinx-doc__sphinx-8801"
+            ]
+          }
+        ],
+        "repair_record": {
+          "action": "make the smallest complete behavior delta in loaded production source",
+          "check": "the whole diff plus parse/import; remove scaffolding, speculative rewrites, debug/scratch/duplicate/unrelated hunks.",
+          "condition": "the first divergence is located"
+        },
+        "source_claim_evidence": {
+          "patch_application": {
+            "astropy__astropy-12907": {
+              "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+              "applicability_evidence": [
+                "The agent entered a degenerate loop of verification (repeated `view` and `grep` actions) without executing any corrective `str_replace` or `create` actions."
+              ],
+              "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+              "condition": "a mechanical edit can miss its target or checkout",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "astropy/modeling/separable.py",
+                  "conftest.py"
+                ],
+                "final_patch_sha256": "465eb39b947fa2b8d312000c0ca26b9551487fc9bfe95c07bd5c994d2e751c0a",
+                "final_success": true,
+                "production_files": [
+                  "astropy/modeling/separable.py",
+                  "conftest.py"
+                ],
+                "rewind_success": true,
+                "round_num": 2,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen9b/trajectories/astropy__astropy-12907_replay_astropy__astropy-12907_b2dbf844.jsonl",
+                "trajectory_sha256": "66b60998ee8d9441e60db27f19b0b9500c1a4485c24e910569c8f437b2e9e4b6",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            },
+            "matplotlib__matplotlib-23299": {
+              "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+              "applicability_evidence": [
+                "Agent attempted to edit rc_context() but the edit was incomplete/null (new_str was null in the str_replace action)."
+              ],
+              "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+              "condition": "a mechanical edit can miss its target or checkout",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "lib/matplotlib/__init__.py"
+                ],
+                "final_patch_sha256": "acd6bfd40de5d418a78dc3f767fdc795583262d0d3b8222191e8bb64ffa8af94",
+                "final_success": true,
+                "production_files": [
+                  "lib/matplotlib/__init__.py"
+                ],
+                "rewind_success": true,
+                "round_num": 3,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen9b/trajectories/matplotlib__matplotlib-23299_replay_matplotlib__matplotlib-23299_a330516a.jsonl",
+                "trajectory_sha256": "e908e9acf81e566196fb71fcd1887782bbc703cd8042032c8457d0e69cd46760",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            },
+            "sympy__sympy-18189": {
+              "action": "after locating the first divergence, anchor the smallest complete behavior delta to loaded production source before adding validation artifacts",
+              "applicability_evidence": [
+                "Despite the `str_replace` action failing at Step 46 (and subsequent attempts at 54 and 57), the agent did not verify the success of the edit or reconsider its strategy."
+              ],
+              "check": "the executing boundary and every evidenced path changed; tests, docs, fixtures, settings, debug code, or scratch alone do not close work",
+              "condition": "a mechanical edit can miss its target or checkout",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "sympy/solvers/diophantine.py"
+                ],
+                "final_patch_sha256": "e672564bc7d253b54856178f8341596a7a3f14417145448ef1397dcd38b33e36",
+                "final_success": true,
+                "production_files": [
+                  "sympy/solvers/diophantine.py"
+                ],
+                "rewind_success": true,
+                "round_num": 1,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen9b/trajectories/sympy__sympy-18189_replay_sympy__sympy-18189_3fa2cb71.jsonl",
+                "trajectory_sha256": "68a1700a4df5c5c9329dd5b655b70cd40acb8e425f135f103afeb618e1ba4295",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            }
+          },
+          "structural_scope": {
+            "sphinx-doc__sphinx-8801": {
+              "action": "preserve existing container and declaration structure and remove speculative, reciprocal, duplicate, debug, setup, and scratch hunks",
+              "applicability_evidence": [
+                "Agent created an incomplete test file with syntax errors and incorrect imports."
+              ],
+              "check": "reread the complete final diff and parse or import each changed production file before behavior replay",
+              "condition": "an edit touches indentation, a class or function body, or a mapping",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "sphinx/ext/autodoc/__init__.py"
+                ],
+                "final_patch_sha256": "7f2308f2589961806c83d62ad479452dc0352d5e0da55556bd49cde923f582ac",
+                "final_success": true,
+                "production_files": [
+                  "sphinx/ext/autodoc/__init__.py"
+                ],
+                "rewind_success": true,
+                "round_num": 1,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen9b/trajectories/sphinx-doc__sphinx-8801_replay_sphinx-doc__sphinx-8801_d432d3af.jsonl",
+                "trajectory_sha256": "7e02430416af302c6c9f15dad53b58db6d92ab8a58ae76241fd06eea48084118",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            }
+          }
+        },
+        "source_cues": {
+          "astropy__astropy-12907": [
+            "The agent entered a degenerate loop of verification (repeated `view` and `grep` actions) without executing any corrective `str_replace` or `create` actions."
+          ],
+          "matplotlib__matplotlib-23299": [
+            "Agent attempted to edit rc_context() but the edit was incomplete/null (new_str was null in the str_replace action)."
+          ],
+          "sphinx-doc__sphinx-8801": [
+            "Agent created an incomplete test file with syntax errors and incorrect imports."
+          ],
+          "sympy__sympy-18189": [
+            "Despite the `str_replace` action failing at Step 46 (and subsequent attempts at 54 and 57), the agent did not verify the success of the edit or reconsider its strategy."
+          ]
+        },
+        "source_dependency_evidence": {
+          "patch_application": {
+            "astropy__astropy-12907": [
+              "The agent entered a degenerate loop of verification (repeated `view` and `grep` actions) without executing any corrective `str_replace` or `create` actions."
+            ],
+            "matplotlib__matplotlib-23299": [
+              "Agent attempted to edit rc_context() but the edit was incomplete/null (new_str was null in the str_replace action)."
+            ],
+            "sympy__sympy-18189": [
+              "Despite the `str_replace` action failing at Step 46 (and subsequent attempts at 54 and 57), the agent did not verify the success of the edit or reconsider its strategy."
+            ]
+          },
+          "structural_scope": {
+            "sphinx-doc__sphinx-8801": [
+              "Agent created an incomplete test file with syntax errors and incorrect imports."
+            ]
+          }
+        },
+        "source_ground_truth_assisted": {
+          "astropy__astropy-12907": true,
+          "matplotlib__matplotlib-23299": true,
+          "sphinx-doc__sphinx-8801": true,
+          "sympy__sympy-18189": true
+        },
+        "source_routing_evidence": {
+          "astropy__astropy-12907": [
+            "The agent entered a degenerate loop of verification (repeated `view` and `grep` actions) without executing any corrective `str_replace` or `create` actions."
+          ],
+          "matplotlib__matplotlib-23299": [
+            "Agent attempted to edit rc_context() but the edit was incomplete/null (new_str was null in the str_replace action)."
+          ],
+          "sphinx-doc__sphinx-8801": [
+            "Agent created an incomplete test file with syntax errors and incorrect imports."
+          ],
+          "sympy__sympy-18189": [
+            "Despite the `str_replace` action failing at Step 46 (and subsequent attempts at 54 and 57), the agent did not verify the success of the edit or reconsider its strategy."
+          ]
+        },
+        "source_tasks": [
+          "astropy__astropy-12907",
+          "matplotlib__matplotlib-23299",
+          "sphinx-doc__sphinx-8801",
+          "sympy__sympy-18189"
+        ],
+        "stage": "DELTA"
+      },
+      "name": "l3v3_edit_integrity"
+    },
+    {
+      "content": "WHEN validating; DO replay the nearest existing test through the supplied wrapper after the final edit; CHECK it exercises the changed path and exits zero; custom/host pass, skip/failure/crash/hang/timeout/non-execution reopens the divergence.",
+      "document": "Conditional obligation gate grounded in clause-local diagnosis, matched correction when present, and actual successful-redo product-patch evidence.",
+      "metadata": {
+        "activation": "precase_all_merged_once; issue, loaded code, existing tests, and runtime determine applicability; locate first divergence and replay the same evidence before completion",
+        "causal_dependencies": [
+          {
+            "action": "use the supplied wrapper and nearest existing focused test against the loaded checkout; do not substitute a host interpreter or self-authored snippet",
+            "check": "relevant existing assertions ran after the final edit and exited zero against the changed production path",
+            "condition": "a result depends on setup, dependency, checkout, or import origin",
+            "name": "runtime_identity",
+            "prompt": "loaded runtime -> supplied wrapper plus existing test -> changed path and zero",
+            "source_tasks": [
+              "sphinx-doc__sphinx-8801"
+            ]
+          }
+        ],
+        "repair_record": {
+          "action": "replay the nearest existing test through the supplied wrapper after the final edit",
+          "check": "it exercises the changed path and exits zero; custom/host pass, skip/failure/crash/hang/timeout/non-execution reopens the divergence.",
+          "condition": "validating"
+        },
+        "source_claim_evidence": {
+          "runtime_identity": {
+            "sphinx-doc__sphinx-8801": {
+              "action": "use the supplied wrapper and nearest existing focused test against the loaded checkout; do not substitute a host interpreter or self-authored snippet",
+              "applicability_evidence": [
+                "This shows the agent didn't properly understand how to set up a Sphinx test environment, leading to hours of debugging that could have been avoided by reading existing test patterns first."
+              ],
+              "check": "relevant existing assertions ran after the final edit and exited zero against the changed production path",
+              "condition": "a result depends on setup, dependency, checkout, or import origin",
+              "corrective_operation_evidence": [],
+              "operation_evidence_mode": "diagnosis_only",
+              "successful_redo": {
+                "changed_files": [
+                  "sphinx/ext/autodoc/__init__.py"
+                ],
+                "final_patch_sha256": "7f2308f2589961806c83d62ad479452dc0352d5e0da55556bd49cde923f582ac",
+                "final_success": true,
+                "production_files": [
+                  "sphinx/ext/autodoc/__init__.py"
+                ],
+                "rewind_success": true,
+                "round_num": 1,
+                "trajectory_path": "/new_disk1/jiayue_pu_data/mica_l3_own_dataset_r0016_20261004/imported_yingboyun/l1_source_export_138_20261004/qwen9b/trajectories/sphinx-doc__sphinx-8801_replay_sphinx-doc__sphinx-8801_d432d3af.jsonl",
+                "trajectory_sha256": "7e02430416af302c6c9f15dad53b58db6d92ab8a58ae76241fd06eea48084118",
+                "validation_files": [],
+                "validation_protocol": "official_instance_image_v1"
+              }
+            }
+          }
+        },
+        "source_cues": {
+          "sphinx-doc__sphinx-8801": [
+            "This shows the agent didn't properly understand how to set up a Sphinx test environment, leading to hours of debugging that could have been avoided by reading existing test patterns first."
+          ]
+        },
+        "source_dependency_evidence": {
+          "runtime_identity": {
+            "sphinx-doc__sphinx-8801": [
+              "This shows the agent didn't properly understand how to set up a Sphinx test environment, leading to hours of debugging that could have been avoided by reading existing test patterns first."
+            ]
+          }
+        },
+        "source_ground_truth_assisted": {
+          "sphinx-doc__sphinx-8801": true
+        },
+        "source_routing_evidence": {
+          "sphinx-doc__sphinx-8801": [
+            "This shows the agent didn't properly understand how to set up a Sphinx test environment, leading to hours of debugging that could have been avoided by reading existing test patterns first."
+          ]
+        },
+        "source_tasks": [
+          "sphinx-doc__sphinx-8801"
+        ],
+        "stage": "PROOF"
+      },
+      "name": "l3v3_runtime_proof"
+    }
+  ]
+}

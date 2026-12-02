@@ -1,0 +1,89 @@
+{
+  "skill_id": "skill_005_named_tuple_reconstruction_error",
+  "name": "named_tuple_reconstruction_error",
+  "version": "1.0",
+  "applicable_error_types": [
+    "representation_collapse",
+    "early_commitment"
+  ],
+  "analysis_procedure": [
+    "1. Capture the failure trace and locate the exact line where the TypeError is raised (look for references to `Pos` or `Query.resolve_lookup_value`).",
+    "2. Verify that the code path is indeed `Query.resolve_lookup_value` and that it attempts to rebuild a `Pos` named‑tuple from an iterator of resolved values.",
+    "3. Inspect the call to the `Pos` constructor: confirm that the arguments passed are an iterator rather than a list/tuple, causing the required `far` argument to be omitted.",
+    "4. Use the tool `get_attention_to_goal` to obtain the attention distribution for the current step. Check whether the attention weight on the `Pos` reconstruction code block is unusually high (e.g., >0.7).",
+    "5. Use the tool `get_logits_entropy` to compute the entropy of the logits at this step. A low entropy (e.g., <0.2) indicates the model is over‑confident in the wrong prediction.",
+    "6. (Optional) Compute the hidden‑state L2 norm manually or via `get_hidden_state_norm` to confirm the spike that accompanies the error.",
+    "7. If steps 4–6 show a high attention to the `Pos` block and low entropy, conclude that the error is due to the iterator‑to‑constructor mismatch.",
+    "8. Document the root cause and apply a patch: convert the iterator to a list/tuple before passing it to `Pos` or modify the constructor to accept an iterator."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The skill is considered successful when `get_attention_to_goal` returns a value >0.7 for the `Pos` reconstruction step and `get_logits_entropy` returns a value <0.2, indicating that the model is focusing on the wrong code path and is over‑confident in its incorrect prediction.",
+  "description": [
+    "1. Capture the failure trace and locate the exact line where the TypeError is raised (look for references to `Pos` or `Query.resolve_lookup_value`).",
+    "2. Verify that the code path is indeed `Query.resolve_lookup_value` and that it attempts to rebuild a `Pos` named‑tuple from an iterator of resolved values.",
+    "3. Inspect the call to the `Pos` constructor: confirm that the arguments passed are an iterator rather than a list/tuple, causing the required `far` argument to be omitted.",
+    "4. Use the tool `get_attention_to_goal` to obtain the attention distribution for the current step. Check whether the attention weight on the `Pos` reconstruction code block is unusually high (e.g., >0.7).",
+    "5. Use the tool `get_logits_entropy` to compute the entropy of the logits at this step. A low entropy (e.g., <0.2) indicates the model is over‑confident in the wrong prediction.",
+    "6. (Optional) Compute the hidden‑state L2 norm manually or via `get_hidden_state_norm` to confirm the spike that accompanies the error.",
+    "7. If steps 4–6 show a high attention to the `Pos` block and low entropy, conclude that the error is due to the iterator‑to‑constructor mismatch.",
+    "8. Document the root cause and apply a patch: convert the iterator to a list/tuple before passing it to `Pos` or modify the constructor to accept an iterator."
+  ],
+  "example": "During a Django query involving a `Pos` named‑tuple, the agent attempted to rebuild the tuple from an iterator of resolved values in `Query.resolve_lookup_value`. The constructor received an iterator instead of a sequence, causing the required `far` argument to be omitted. This mis‑encoding corrupted the hidden state, leading to a dramatic spike in the final layer’s L2 norm and a very high anomaly score. The corrupted hidden state manifested as a `TypeError` when Django tried to instantiate the tuple, causing the trajectory to fail.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T15:52:33.446806+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13590",
+        "trajectory_id": "410f05fa-b22f-4918-8f32-f81862cf2b7e",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard5_of_10/rewind/410f05fa/round3/replay_django__django-13590_3e46b286.jsonl",
+        "source_trajectory_sha256": "7a14a6001f5c1773c74add424e2110938a61d1b6131bef0616ed992674aa5130",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T15:52:18.331744+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "Assuming the TypeError is a database or Django bug – the root cause is in the model’s tuple‑reconstruction logic.",
+    "Believing that a missing argument is a simple syntax error – the constructor actually receives an iterator, not a sequence, so the argument is silently omitted.",
+    "Overlooking that the error occurs during the *rebuild* phase of a lookup value, not during query compilation or execution.",
+    "Ignoring the hidden‑state norm spike; a high L2 norm is a symptom, not the cause.",
+    "Assuming that a high anomaly score automatically points to the final layer – the anomaly originates from an earlier mis‑encoding step.",
+    "Treating the attention‑to‑goal signal as a generic “focus” metric without checking that it is aligned with the specific code path (e.g., the Pos constructor call).",
+    "Relying solely on logits entropy – a low entropy can be caused by many over‑confident mistakes, not just tuple reconstruction."
+  ],
+  "trigger_keywords": [
+    "named‑tuple",
+    "Pos",
+    "iterator",
+    "far argument omitted",
+    "TypeError",
+    "Django tried to instantiate the tuple",
+    "Query.resolve_lookup_value",
+    "e2fcc7e8"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13590",
+      "trajectory_id": "410f05fa-b22f-4918-8f32-f81862cf2b7e",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard5_of_10/rewind/410f05fa/round3/replay_django__django-13590_3e46b286.jsonl",
+      "source_trajectory_sha256": "7a14a6001f5c1773c74add424e2110938a61d1b6131bef0616ed992674aa5130",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T15:52:18.331744+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

@@ -1,0 +1,14 @@
+{
+  "paper_id": "tenney_2019_bert_rediscovers",
+  "title": "BERT Rediscovers the Classical NLP Pipeline",
+  "venue": "ACL",
+  "year": 2019,
+  "url": "https://arxiv.org/abs/1905.05950",
+  "topic_tags": [
+    "probing",
+    "hidden_states",
+    "mechanistic_interpretability",
+    "attention"
+  ],
+  "has_script": false
+}

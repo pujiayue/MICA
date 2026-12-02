@@ -1,0 +1,13 @@
+cell,valid_generated,generation_total,official_terminal,official_pending,not_evaluable_generation,resolved,unresolved,eval_error,invalid_patch,source_log
+agentracer_steps300,98,106,98,0,8,26,72,0,0,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_steps300,97,106,97,0,9,23,73,1,0,138/gptoss_sensitivity_current_official_20261008/status.json
+agentracer_steps400,95,106,95,0,11,20,75,0,0,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_steps400,96,106,96,0,10,18,78,0,0,138/gptoss_sensitivity_current_official_20261008/status.json
+agentracer_steps500,98,106,98,0,8,21,76,1,0,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_steps500,96,106,96,0,10,22,74,0,0,138/gptoss_sensitivity_current_official_20261008/status.json
+agentracer_k1,106,106,106,0,0,24,82,0,0,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_k1,106,106,106,0,0,16,90,0,,138/gptoss_sensitivity_current_official_20261008/status.json
+agentracer_k5,106,106,106,0,0,17,89,0,,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_k5,105,106,105,0,1,23,81,0,1,138/gptoss_sensitivity_current_official_20261008/status.json
+agentracer_k7,106,106,106,0,0,25,81,0,,138/gptoss_sensitivity_current_official_20261008/status.json
+llmjudge_k7,105,106,105,0,1,21,84,0,0,138/gptoss_sensitivity_current_official_20261008/status.json

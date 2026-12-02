@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "protocol_id": "mica-paper-formal-methods-20260826",
+  "seed": 20260727,
+  "max_agent_iterations": 500,
+  "max_recovery_rounds": 3,
+  "datasets": {
+    "swe_lite": {
+      "enabled": true,
+      "source": "princeton-nlp/SWE-bench_Lite",
+      "source_split": "test",
+      "paper_train_ids": "data/splits/skills_train_mini50_protocol_20260824/swe_lite_train150.txt",
+      "paper_train_count": 150,
+      "paper_test_ids": "data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt",
+      "paper_test_count": 150,
+      "evaluator": "official SWE-bench Docker harness"
+    },
+    "swe_verified": {
+      "enabled": true,
+      "source": "princeton-nlp/SWE-bench_Verified",
+      "source_split": "test",
+      "paper_train_ids": "data/splits/skills_train_mini50_protocol_20260824/swe_verified_train350.txt",
+      "paper_train_count": 350,
+      "paper_test_ids": "data/splits/skills_train_mini50_protocol_20260824/swe_verified_test50.txt",
+      "paper_test_count": 50,
+      "evaluator": "official SWE-bench Docker harness"
+    },
+    "gaia": {
+      "enabled": true,
+      "source": "gaia-benchmark/GAIA",
+      "source_config": "2023_all",
+      "source_split": "validation",
+      "paper_train_ids": "data/splits/gaia_protocol_20260826/gaia_train110.txt",
+      "paper_train_count": 110,
+      "paper_dev_ids": "data/splits/gaia_protocol_20260826/gaia_dev20.txt",
+      "paper_dev_count": 20,
+      "paper_test_ids": "data/splits/gaia_protocol_20260826/gaia_test35.txt",
+      "paper_test_count": 35,
+      "gated": true,
+      "evaluator": "GAIA exact-match scorer plus recorded Judge policy"
+    },
+    "hybridgym_issue_localization": {
+      "enabled": false,
+      "status": "blocked_by_no_swe_gym_policy",
+      "reason": "The official Hybrid-Gym IssueLocalization adapter declares SWE-Gym/SWE-Gym-Raw as its data source. It must not be downloaded or run until the project owner supplies an approved non-SWE-Gym artifact or explicitly changes this policy.",
+      "historical_ids": "data/splits/hybridgym_issuelocalize_1251/cohort_qwen36_binary_1251.txt",
+      "historical_denominator": 1251,
+      "evaluator": "historical results only; not schedulable"
+    }
+  },
+  "forbidden_sources": [
+    "SWE-Gym/SWE-Gym",
+    "SWE-Gym/SWE-Gym-Raw"
+  ],
+  "methods": [
+    "base",
+    "agenttracer",
+    "llm_judge",
+    "adamast",
+    "formal_l1",
+    "formal_l2",
+    "formal_l3"
+  ],
+  "retained_analysis_methods": [
+    "analysis_direct_feedback_rewind",
+    "analysis_mi_feedback_rewind",
+    "analysis_memory_feedback_rewind"
+  ],
+  "method_contract_version": "formal-methods-20260824-v1",
+  "ground_truth_policy": "training-only locator retry for prior valid-but-unrecovered train cases; never exposed to Act Agent or held-out evaluation",
+  "status_contract": {
+    "paper_outcomes": ["resolved", "unresolved"],
+    "retryable": ["generation_error", "eval_error", "infrastructure_error"],
+    "never_count_as_outcome": ["pending", "assumed_resolved", "invalid_generation"],
+    "empty_patch": "valid generation, evaluated as unresolved by the official evaluator"
+  }
+}

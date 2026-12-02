@@ -1,0 +1,14 @@
+{
+  "paper_id": "nostalgebraist_2020_logit_lens",
+  "title": "Interpreting GPT: the Logit Lens",
+  "venue": "LessWrong",
+  "year": 2020,
+  "url": "https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens",
+  "topic_tags": [
+    "logits",
+    "hidden_states",
+    "mechanistic_interpretability",
+    "residual_stream"
+  ],
+  "has_script": false
+}

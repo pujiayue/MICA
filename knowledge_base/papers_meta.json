@@ -1,0 +1,1168 @@
+[
+  {
+    "paper_id": "arxiv_1997_cmp-lg_9705013",
+    "title": "FASTUS: A Cascaded Finite-State Transducer for Extracting Information from Natural-Language Text",
+    "venue": "arXiv",
+    "year": 1997,
+    "url": "http://arxiv.org/abs/cmp-lg/9705013v1",
+    "arxiv_id": "cmp-lg/9705013",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2002_cs_0205016",
+    "title": "From Alife Agents to a Kingdom of N Queens",
+    "venue": "arXiv",
+    "year": 2002,
+    "url": "http://arxiv.org/abs/cs/0205016v1",
+    "arxiv_id": "cs/0205016",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2003_astro-ph_0303381",
+    "title": "Shear-selected clusters from the Deep Lens Survey",
+    "venue": "arXiv",
+    "year": 2003,
+    "url": "http://arxiv.org/abs/astro-ph/0303381v1",
+    "arxiv_id": "astro-ph/0303381",
+    "topic_tags": [
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2003_cs_0306115",
+    "title": "D0 Regional Analysis Center Concepts",
+    "venue": "arXiv",
+    "year": 2003,
+    "url": "http://arxiv.org/abs/cs/0306115v1",
+    "arxiv_id": "cs/0306115",
+    "topic_tags": [
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2010_1008.1047",
+    "title": "Robust Adaptive Beamforming Based on Steering Vector Estimation via Semidefinite Programming Relaxation",
+    "venue": "arXiv",
+    "year": 2010,
+    "url": "http://arxiv.org/abs/1008.1047v1",
+    "arxiv_id": "1008.1047",
+    "topic_tags": [
+      "activation_steering"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2015_1506.08968",
+    "title": "The Witten-Reshetikhin-Turaev invariant of a knot in a lens space",
+    "venue": "arXiv",
+    "year": 2015,
+    "url": "http://arxiv.org/abs/1506.08968v2",
+    "arxiv_id": "1506.08968",
+    "topic_tags": [
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2016_1607.04745",
+    "title": "A Posteriori Error Analysis for the Optimal Control of Magneto-Static Fields",
+    "venue": "arXiv",
+    "year": 2016,
+    "url": "http://arxiv.org/abs/1607.04745v1",
+    "arxiv_id": "1607.04745",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2016_1610.00030",
+    "title": "Modeling Language Change in Historical Corpora: The Case of Portuguese",
+    "venue": "arXiv",
+    "year": 2016,
+    "url": "http://arxiv.org/abs/1610.00030v1",
+    "arxiv_id": "1610.00030",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2017_1707.09430",
+    "title": "Human in the Loop: Interactive Passive Automata Learning via Evidence-Driven State-Merging Algorithms",
+    "venue": "arXiv",
+    "year": 2017,
+    "url": "http://arxiv.org/abs/1707.09430v1",
+    "arxiv_id": "1707.09430",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2018_1806.03256",
+    "title": "Incorporating Features Learned by an Enhanced Deep Knowledge Tracing Model for STEM/Non-STEM Job Prediction",
+    "venue": "arXiv",
+    "year": 2018,
+    "url": "http://arxiv.org/abs/1806.03256v1",
+    "arxiv_id": "1806.03256",
+    "topic_tags": [
+      "activation_steering",
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2018_1809.09702",
+    "title": "The Origins Space Telescope (OST) Mission Concept Study Interim Report",
+    "venue": "arXiv",
+    "year": 2018,
+    "url": "http://arxiv.org/abs/1809.09702v1",
+    "arxiv_id": "1809.09702",
+    "topic_tags": [
+      "activation_steering"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2019_1908.02146",
+    "title": "Knowledge Query Network: How Knowledge Interacts with Skills",
+    "venue": "arXiv",
+    "year": 2019,
+    "url": "http://arxiv.org/abs/1908.02146v2",
+    "arxiv_id": "1908.02146",
+    "topic_tags": [
+      "activation_steering",
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2020_2005.00928",
+    "title": "Quantifying Attention Flow in Transformers",
+    "venue": "arXiv",
+    "year": 2020,
+    "url": "http://arxiv.org/abs/2005.00928v2",
+    "arxiv_id": "2005.00928",
+    "topic_tags": [
+      "attention",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2020_2007.09774",
+    "title": "An Overview of Natural Language State Representation for Reinforcement Learning",
+    "venue": "arXiv",
+    "year": 2020,
+    "url": "http://arxiv.org/abs/2007.09774v1",
+    "arxiv_id": "2007.09774",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2020_2009.03276",
+    "title": "Ray-Singer Torsion and the Rumin Laplacian on Lens Spaces",
+    "venue": "arXiv",
+    "year": 2020,
+    "url": "http://arxiv.org/abs/2009.03276v6",
+    "arxiv_id": "2009.03276",
+    "topic_tags": [
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2020_2010.02695",
+    "title": "Analyzing Individual Neurons in Pre-trained Language Models",
+    "venue": "arXiv",
+    "year": 2020,
+    "url": "http://arxiv.org/abs/2010.02695v1",
+    "arxiv_id": "2010.02695",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2021_2110.11559",
+    "title": "Single atom trapping in a metasurface lens optical tweezer",
+    "venue": "arXiv",
+    "year": 2021,
+    "url": "http://arxiv.org/abs/2110.11559v2",
+    "arxiv_id": "2110.11559",
+    "topic_tags": [
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2021_2111.09854",
+    "title": "Towards semi-classical analysis for sub-elliptic operators",
+    "venue": "arXiv",
+    "year": 2021,
+    "url": "http://arxiv.org/abs/2111.09854v1",
+    "arxiv_id": "2111.09854",
+    "topic_tags": [
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2021_2112.09118",
+    "title": "Unsupervised Dense Information Retrieval with Contrastive Learning",
+    "venue": "arXiv",
+    "year": 2021,
+    "url": "http://arxiv.org/abs/2112.09118v4",
+    "arxiv_id": "2112.09118",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2201.00978",
+    "title": "PyramidTNT: Improved Transformer-in-Transformer Baselines with Pyramid Architecture",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2201.00978v1",
+    "arxiv_id": "2201.00978",
+    "topic_tags": [
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2202.05262",
+    "title": "Locating and Editing Factual Associations in GPT",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2202.05262v5",
+    "arxiv_id": "2202.05262",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2202.12719",
+    "title": "Ask2Mask: Guided Data Selection for Masked Speech Modeling",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2202.12719v1",
+    "arxiv_id": "2202.12719",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2203.08975",
+    "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2203.08975v2",
+    "arxiv_id": "2203.08975",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2208.00173",
+    "title": "A Survey on Masked Autoencoder for Self-supervised Learning in Vision and Beyond",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2208.00173v1",
+    "arxiv_id": "2208.00173",
+    "topic_tags": [
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2209.10652",
+    "title": "Toy Models of Superposition",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2209.10652v1",
+    "arxiv_id": "2209.10652",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2209.11895",
+    "title": "In-context Learning and Induction Heads",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2209.11895v1",
+    "arxiv_id": "2209.11895",
+    "topic_tags": [
+      "attention",
+      "circuits",
+      "induction_heads"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2209.14687",
+    "title": "Diffusion Posterior Sampling for General Noisy Inverse Problems",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2209.14687v4",
+    "arxiv_id": "2209.14687",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2211.00593",
+    "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2211.00593v1",
+    "arxiv_id": "2211.00593",
+    "topic_tags": [
+      "attention",
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2211.05409",
+    "title": "Radiomics-enhanced Deep Multi-task Learning for Outcome Prediction in Head and Neck Cancer",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2211.05409v1",
+    "arxiv_id": "2211.05409",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2022_2211.09169",
+    "title": "Engineering Monosemanticity in Toy Models",
+    "venue": "arXiv",
+    "year": 2022,
+    "url": "http://arxiv.org/abs/2211.09169v1",
+    "arxiv_id": "2211.09169",
+    "topic_tags": [
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2301.05217",
+    "title": "Progress measures for grokking via mechanistic interpretability",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2301.05217v3",
+    "arxiv_id": "2301.05217",
+    "topic_tags": [
+      "attention",
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2303.08112",
+    "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2303.08112v6",
+    "arxiv_id": "2303.08112",
+    "topic_tags": [
+      "hidden_states",
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2304.01210",
+    "title": "Distributed Multi-Agent Deep Q-Learning for Fast Roaming in IEEE 802.11ax Wi-Fi Systems",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2304.01210v1",
+    "arxiv_id": "2304.01210",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2304.14997",
+    "title": "Towards Automated Circuit Discovery for Mechanistic Interpretability",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2304.14997v4",
+    "arxiv_id": "2304.14997",
+    "topic_tags": [
+      "activation_steering",
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2305.00586",
+    "title": "How does GPT-2 compute greater-than?: Interpreting mathematical abilities in a pre-trained language model",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2305.00586v5",
+    "arxiv_id": "2305.00586",
+    "topic_tags": [
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2306.08302",
+    "title": "Unifying Large Language Models and Knowledge Graphs: A Roadmap",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2306.08302v3",
+    "arxiv_id": "2306.08302",
+    "topic_tags": [
+      "activation_steering",
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2308.10248",
+    "title": "Steering Language Models With Activation Engineering",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2308.10248v5",
+    "arxiv_id": "2308.10248",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2310.01405",
+    "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2310.01405v4",
+    "arxiv_id": "2310.01405",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2310.10159",
+    "title": "Joint Music and Language Attention Models for Zero-shot Music Tagging",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2310.10159v1",
+    "arxiv_id": "2310.10159",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2310.11510",
+    "title": "Observations of Low and Intermediate Spectral Peak Blazars with the Imaging X-ray Polarimetry Explorer",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2310.11510v2",
+    "arxiv_id": "2310.11510",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2310.13220",
+    "title": "Towards Understanding How Transformers Learn In-context Through a Representation Learning Lens",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2310.13220v2",
+    "arxiv_id": "2310.13220",
+    "topic_tags": [
+      "hidden_states",
+      "induction_heads",
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2310.15916",
+    "title": "In-Context Learning Creates Task Vectors",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2310.15916v1",
+    "arxiv_id": "2310.15916",
+    "topic_tags": [
+      "activation_steering",
+      "induction_heads"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2312.09390",
+    "title": "Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2312.09390v1",
+    "arxiv_id": "2312.09390",
+    "topic_tags": [
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2312.10045",
+    "title": "Interpretable Knowledge Tracing via Response Influence-based Counterfactual Reasoning",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2312.10045v2",
+    "arxiv_id": "2312.10045",
+    "topic_tags": [
+      "activation_steering",
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2023_2312.10793",
+    "title": "Demystifying Instruction Mixing for Fine-tuning Large Language Models",
+    "venue": "arXiv",
+    "year": 2023,
+    "url": "http://arxiv.org/abs/2312.10793v3",
+    "arxiv_id": "2312.10793",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2401.05459",
+    "title": "Personal LLM Agents: Insights and Survey about the Capability, Efficiency and Security",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2401.05459v2",
+    "arxiv_id": "2401.05459",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2401.12181",
+    "title": "Universal Neurons in GPT2 Language Models",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2401.12181v1",
+    "arxiv_id": "2401.12181",
+    "topic_tags": [
+      "attention",
+      "circuits",
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2402.03855",
+    "title": "Challenges in Mechanistically Interpreting Model Representations",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2402.03855v2",
+    "arxiv_id": "2402.03855",
+    "topic_tags": [
+      "attention",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2402.11651",
+    "title": "Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2402.11651v2",
+    "arxiv_id": "2402.11651",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2403.05767",
+    "title": "Extending Activation Steering to Broad Skills and Multiple Behaviours",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2403.05767v1",
+    "arxiv_id": "2403.05767",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2403.09893",
+    "title": "BAT-LZ Out of Hell",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2403.09893v2",
+    "arxiv_id": "2403.09893",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2404.16014",
+    "title": "Improving Dictionary Learning with Gated Sparse Autoencoders",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2404.16014v2",
+    "arxiv_id": "2404.16014",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.04093",
+    "title": "Scaling and evaluating sparse autoencoders",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.04093v1",
+    "arxiv_id": "2406.04093",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.04331",
+    "title": "PaCE: Parsimonious Concept Engineering for Large Language Models",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.04331v2",
+    "arxiv_id": "2406.04331",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.07839",
+    "title": "Review of the low-lying excited baryons $Σ^*(1/2^-)$",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.07839v2",
+    "arxiv_id": "2406.07839",
+    "topic_tags": [
+      "circuits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.11323",
+    "title": "Transparency, Privacy, and Fairness in Recommender Systems",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.11323v2",
+    "arxiv_id": "2406.11323",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.12785",
+    "title": "In-Context Learning of Energy Functions",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.12785v1",
+    "arxiv_id": "2406.12785",
+    "topic_tags": [
+      "attention",
+      "induction_heads",
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.12814",
+    "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.12814v3",
+    "arxiv_id": "2406.12814",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.12896",
+    "title": "Leveraging Pedagogical Theories to Understand Student Learning Process with Graph-based Reasonable Knowledge Tracing",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.12896v1",
+    "arxiv_id": "2406.12896",
+    "topic_tags": [
+      "activation_steering",
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2406.17969",
+    "title": "Encourage or Inhibit Monosemanticity? Revisit Monosemanticity from a Feature Decorrelation Perspective",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2406.17969v2",
+    "arxiv_id": "2406.17969",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2407.01502",
+    "title": "AI Agents That Matter",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2407.01502v1",
+    "arxiv_id": "2407.01502",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2407.19346",
+    "title": "Polynomial Regression as a Task for Understanding In-context Learning Through Finetuning and Alignment",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2407.19346v1",
+    "arxiv_id": "2407.19346",
+    "topic_tags": [
+      "attention",
+      "induction_heads"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2408.05147",
+    "title": "Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2408.05147v2",
+    "arxiv_id": "2408.05147",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2409.01907",
+    "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2409.01907v1",
+    "arxiv_id": "2409.01907",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2409.02228",
+    "title": "Unforgettable Generalization in Language Models",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2409.02228v1",
+    "arxiv_id": "2409.02228",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2409.13714",
+    "title": "TracrBench: Generating Interpretability Testbeds with Large Language Models",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2409.13714v1",
+    "arxiv_id": "2409.13714",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2410.08355",
+    "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2410.08355v3",
+    "arxiv_id": "2410.08355",
+    "topic_tags": [
+      "attention",
+      "induction_heads"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2410.08397",
+    "title": "VoxelPrompt: A Vision Agent for End-to-End Medical Image Analysis",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2410.08397v2",
+    "arxiv_id": "2410.08397",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2410.21331",
+    "title": "Beyond Interpretability: The Gains of Feature Monosemanticity on Model Robustness",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2410.21331v1",
+    "arxiv_id": "2410.21331",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2024_2411.13282",
+    "title": "Combining Autoregressive and Autoencoder Language Models for Text Classification",
+    "venue": "arXiv",
+    "year": 2024,
+    "url": "http://arxiv.org/abs/2411.13282v2",
+    "arxiv_id": "2411.13282",
+    "topic_tags": [
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2503.18762",
+    "title": "Mechanistic Interpretability of Fine-Tuned Vision Transformers on Distorted Images: Decoding Attention Head Behavior for Transparent and Trustworthy AI",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2503.18762v1",
+    "arxiv_id": "2503.18762",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2503.21676",
+    "title": "How do language models learn facts? Dynamics, curricula and hallucinations",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2503.21676v2",
+    "arxiv_id": "2503.21676",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2503.24102",
+    "title": "Is Small Language Model the Silver Bullet to Low-Resource Languages Machine Translation?",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2503.24102v3",
+    "arxiv_id": "2503.24102",
+    "topic_tags": [
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2504.02821",
+    "title": "Sparse Autoencoders Learn Monosemantic Features in Vision-Language Models",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2504.02821v3",
+    "arxiv_id": "2504.02821",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2504.03889",
+    "title": "Identifying and Evaluating Inactive Heads in Pretrained LLMs",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2504.03889v4",
+    "arxiv_id": "2504.03889",
+    "topic_tags": [
+      "attention",
+      "induction_heads"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2504.19475",
+    "title": "Prisma: An Open Source Toolkit for Mechanistic Interpretability in Vision and Video",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2504.19475v3",
+    "arxiv_id": "2504.19475",
+    "topic_tags": [
+      "attention",
+      "circuits",
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2504.19483",
+    "title": "Improving Reasoning Performance in Large Language Models via Representation Engineering",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2504.19483v1",
+    "arxiv_id": "2504.19483",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states",
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2506.19382",
+    "title": "Measuring and Guiding Monosemanticity",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2506.19382v2",
+    "arxiv_id": "2506.19382",
+    "topic_tags": [
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2508.14153",
+    "title": "LENS: Learning to Segment Anything with Unified Reinforced Reasoning",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2508.14153v2",
+    "arxiv_id": "2508.14153",
+    "topic_tags": [
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2508.15847",
+    "title": "Mechanistic Exploration of Backdoored Large Language Model Attention Patterns",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2508.15847v1",
+    "arxiv_id": "2508.15847",
+    "topic_tags": [
+      "activation_steering",
+      "attention",
+      "circuits",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2510.20303",
+    "title": "Citation Failure: Definition, Analysis and Efficient Mitigation",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2510.20303v3",
+    "arxiv_id": "2510.20303",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2511.09432",
+    "title": "Group Equivariance Meets Mechanistic Interpretability: Equivariant Sparse Autoencoders",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2511.09432v1",
+    "arxiv_id": "2511.09432",
+    "topic_tags": [
+      "attention",
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2511.09710",
+    "title": "Echoing: Identity Failures when LLM Agents Talk to Each Other",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2511.09710v3",
+    "arxiv_id": "2511.09710",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2511.14465",
+    "title": "nnterp: A Standardized Interface for Mechanistic Interpretability of Transformers",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2511.14465v2",
+    "arxiv_id": "2511.14465",
+    "topic_tags": [
+      "activation_steering",
+      "attention",
+      "hidden_states",
+      "logits"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2512.07667",
+    "title": "Depth-Wise Activation Steering for Honest Language Models",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2512.07667v1",
+    "arxiv_id": "2512.07667",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2025_2512.13568",
+    "title": "Superposition as Lossy Compression: Measure with Sparse Autoencoders and Connect to Adversarial Vulnerability",
+    "venue": "arXiv",
+    "year": 2025,
+    "url": "http://arxiv.org/abs/2512.13568v1",
+    "arxiv_id": "2512.13568",
+    "topic_tags": [
+      "circuits",
+      "hidden_states",
+      "sparse_autoencoders"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2601.22873",
+    "title": "EmoShift: Lightweight Activation Steering for Enhanced Emotion-Aware Speech Synthesis",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2601.22873v1",
+    "arxiv_id": "2601.22873",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2602.08169",
+    "title": "Spherical Steering: Geometry-Aware Activation Rotation for Language Models",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2602.08169v1",
+    "arxiv_id": "2602.08169",
+    "topic_tags": [
+      "activation_steering",
+      "hidden_states"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2602.17664",
+    "title": "Sink-Aware Pruning for Diffusion Language Models",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2602.17664v1",
+    "arxiv_id": "2602.17664",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2603.15483",
+    "title": "Talk, Evaluate, Diagnose: User-aware Agent Evaluation with Automated Error Analysis",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2603.15483v1",
+    "arxiv_id": "2603.15483",
+    "topic_tags": [
+      "agent_failure"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2604.10697",
+    "title": "Attention Sinks as Internal Signals for Hallucination Detection in Large Language Models",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2604.10697v1",
+    "arxiv_id": "2604.10697",
+    "topic_tags": [
+      "attention"
+    ],
+    "has_script": false
+  },
+  {
+    "paper_id": "arxiv_2026_2604.22345",
+    "title": "Preference Heads in Large Language Models: A Mechanistic Framework for Interpretable Personalization",
+    "venue": "arXiv",
+    "year": 2026,
+    "url": "http://arxiv.org/abs/2604.22345v1",
+    "arxiv_id": "2604.22345",
+    "topic_tags": [
+      "attention",
+      "logits"
+    ],
+    "has_script": false
+  }
+]

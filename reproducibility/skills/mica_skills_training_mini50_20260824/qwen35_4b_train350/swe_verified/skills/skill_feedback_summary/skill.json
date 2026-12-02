@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_feedback_summary",
+  "name": "feedback_summary",
+  "version": "1.0",
+  "applicable_error_types": [
+    "feedback_summary"
+  ],
+  "analysis_procedure": "Summarize the verified error mechanism and the minimal corrective action for the Act agent. Preserve evidence and constraints, remove task-specific identifiers, and state what to retry from the failed step.",
+  "tool_calls": [],
+  "success_criteria": "The Act agent receives an evidence-grounded, actionable retry instruction.",
+  "description": "Summarize verified mechanism evidence into a concise corrective instruction that the Act agent can apply from the failed step.",
+  "example": "",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-21T02:04:56.026713+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation (fixed-id)"
+    }
+  ],
+  "gotchas": [],
+  "trigger_keywords": [
+    "feedback_summary"
+  ],
+  "usage_count": 0,
+  "success_count": 0,
+  "source_cases": [],
+  "provenance_status": "system_fixed_id"
+}

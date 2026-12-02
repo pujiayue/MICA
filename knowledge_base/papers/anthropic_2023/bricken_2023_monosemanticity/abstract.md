@@ -1,0 +1,3 @@
+# Towards Monosemanticity: Decomposing Language Models With Dictionary Learning
+
+This paper applies dictionary learning (sparse autoencoders, SAEs) to decompose one-layer transformer MLP activations into monosemantic features. The SAE learns an overcomplete basis where each direction corresponds to a single interpretable concept (e.g., 'base64 encoding', 'Arabic text', 'DNA sequences'). Key findings: (1) polysemantic neurons (encoding multiple concepts) decompose into monosemantic features; (2) features show consistent activation across diverse contexts; (3) ~512 neurons expand to ~4096 features, each with cleaner semantic meaning.

@@ -1,0 +1,3 @@
+# Large Language Model-Based Agents for Software Engineering: A Survey
+
+This survey reviews 70+ LLM-based software engineering agent systems, categorizing failure modes into three levels: task-level (wrong solution), step-level (wrong action), and observation-level (misinterpretation). The paper finds that step-level failures are most common and most addressable — specifically, misinterpretation of tool outputs and incorrect action selection given correct observations. The survey also identifies that multi-step reasoning failures (where early errors compound into late failures) account for ~40% of all task-level failures.

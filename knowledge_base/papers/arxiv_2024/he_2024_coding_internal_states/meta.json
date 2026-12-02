@@ -1,0 +1,14 @@
+{
+  "paper_id": "he_2024_coding_internal_states",
+  "title": "Interpretability of Code Language Models via Sparse Autoencoders",
+  "venue": "arXiv",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2412.00765",
+  "topic_tags": [
+    "coding",
+    "sparse_autoencoders",
+    "mechanistic_interpretability",
+    "hidden_states"
+  ],
+  "has_script": false
+}

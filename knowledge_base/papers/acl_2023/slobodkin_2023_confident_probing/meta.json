@@ -1,0 +1,14 @@
+{
+  "paper_id": "slobodkin_2023_confident_probing",
+  "title": "Curious Case of Hallucinations in Neural Machine Translation",
+  "venue": "ACL",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2303.01042",
+  "topic_tags": [
+    "hallucination",
+    "uncertainty",
+    "logits",
+    "hidden_states"
+  ],
+  "has_script": false
+}

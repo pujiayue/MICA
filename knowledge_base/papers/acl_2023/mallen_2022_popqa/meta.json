@@ -1,0 +1,14 @@
+{
+  "paper_id": "mallen_2022_popqa",
+  "title": "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories",
+  "venue": "ACL",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2212.10560",
+  "topic_tags": [
+    "factual_knowledge",
+    "hallucination",
+    "uncertainty",
+    "retrieval"
+  ],
+  "has_script": false
+}

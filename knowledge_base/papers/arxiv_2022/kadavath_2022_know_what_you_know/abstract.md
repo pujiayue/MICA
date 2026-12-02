@@ -1,0 +1,3 @@
+# Language Models (Mostly) Know What They Know
+
+This paper investigates whether large language models have calibrated uncertainty about their own knowledge. Using Anthropic's Claude models (5B to 52B parameters), the paper shows that models are well-calibrated on True/False questions when asked 'Is this claim correct?'. Larger models show better calibration. The paper introduces P(True) as a confidence metric: asking the model to evaluate its own answer achieves better calibration than extracting next-token probabilities directly. Key finding: models have semantic self-knowledge — they can identify when they are likely to be wrong, even across different question phrasings.

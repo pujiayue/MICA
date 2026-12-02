@@ -1,0 +1,125 @@
+{
+  "skill_id": "skill_003_context_ignorance_import_missing",
+  "name": "context_ignorance_import_missing",
+  "version": "1.0",
+  "applicable_error_types": [
+    "context_ignorance"
+  ],
+  "analysis_procedure": [
+    "1. Observe the failure message; if it contains a NameError or an undefined variable, note the variable name.",
+    "2. Search the repository for the variable’s definition. If it is not defined in the same file, search for an import statement that should provide it.",
+    "3. If no import is found, determine the correct import path (e.g., `from django.db.models.functions import Random`).",
+    "4. Open the target file (e.g., `/workspace/django/django/db/models/sql/compiler.py`) and confirm that the import is indeed missing.",
+    "5. Add the import at the very top of the file, before any other statements, ensuring correct indentation and syntax.",
+    "6. If a prior code‑block replacement was attempted, verify that the replacement succeeded by comparing the file’s current content to the expected content. If the old string did not match exactly (missing newlines/indentation), redo the replacement with the correct string.",
+    "7. Run `get_attention_to_goal` to confirm the model’s focus on the goal; a value > 0.5 indicates the model is attending to the relevant part of the code.",
+    "8. Run `get_logits_entropy` to ensure the model’s confidence is reasonable (entropy < 0.9).",
+    "9. Re‑run the failing test or script to confirm that the NameError is resolved and the code behaves as expected."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The NameError is eliminated, the import appears at the top of the file, and the test suite passes. Additionally, `get_attention_to_goal` should exceed 0.5 and `get_logits_entropy` should be below 0.9, indicating the model is correctly focused and confident.",
+  "description": [
+    "1. Observe the failure message; if it contains a NameError or an undefined variable, note the variable name.",
+    "2. Search the repository for the variable’s definition. If it is not defined in the same file, search for an import statement that should provide it.",
+    "3. If no import is found, determine the correct import path (e.g., `from django.db.models.functions import Random`).",
+    "4. Open the target file (e.g., `/workspace/django/django/db/models/sql/compiler.py`) and confirm that the import is indeed missing.",
+    "5. Add the import at the very top of the file, before any other statements, ensuring correct indentation and syntax.",
+    "6. If a prior code‑block replacement was attempted, verify that the replacement succeeded by comparing the file’s current content to the expected content. If the old string did not match exactly (missing newlines/indentation), redo the replacement with the correct string.",
+    "7. Run `get_attention_to_goal` to confirm the model’s focus on the goal; a value > 0.5 indicates the model is attending to the relevant part of the code.",
+    "8. Run `get_logits_entropy` to ensure the model’s confidence is reasonable (entropy < 0.9).",
+    "9. Re‑run the failing test or script to confirm that the NameError is resolved and the code behaves as expected."
+  ],
+  "example": "In Django’s `compiler.py`, the `order_by('?')` branch referenced `Random` without importing it, causing a NameError. Adding `from django.db.models.functions import Random` at the top of the file resolved the issue.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T14:41:46.288181+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "django__django-13569",
+        "trajectory_id": "f1dbe5cd-0664-4c53-b87a-aa18d0a024b0",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/protocol_cutover_20260915T2204/old_no_gt_then_retry_artifacts/parallel10/shard4_of_10/rewind/f1dbe5cd/round2/replay_django__django-13569_f51a2aba.jsonl",
+        "source_trajectory_sha256": "2fef2ae7e8a9bdf2ed2fcea5854444f72c5c5fdebc92c790987e444d6897e777",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/work/trajectories/django__django-13569_f1dbe5cd.jsonl",
+        "source_failure_trajectory_sha256": "cddf71d72491f9146ed19db7feeb344f864ea02080e0224c3042e1aa0eb04d90",
+        "training_event": "ADD",
+        "recovery_round": 2,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "bf9ac0017c7800bbc82e5f0d306c2981b4d659b6cc8e4792efa10567b36b585f",
+        "recorded_at": "2026-09-15T14:41:27.677554+00:00"
+      }
+    },
+    {
+      "date": "2026-09-15T15:38:36.279611+00:00",
+      "type": "NOPE",
+      "observation": "At the ROOT_CAUSE_STEP the agent performed a file‑edit that replaced the call to `json.dumps` with an argument `ensure_ascii=False`. The internal state metrics show that the model was only moderately focused on the task goal (attention 0.382) and that its next‑token distribution was highly uncertain (entropy 2.48, top‑1 probability 0.229). This combination indicates that the agent applied a surface‑level heuristic—changing a function signature—without fully parsing the surrounding code or verifying that the change was syntactically and semantically correct. The resulting edit was either incomplete or incorrect, which caused the subsequent test run to fail (e.g., malformed JSON output or a sy",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "django__django-13512",
+        "trajectory_id": "ace8b015-8734-4de2-a615-de31dfa6dd55",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard0_of_10/rewind/ace8b015/round1/replay_django__django-13512_b35a6893.jsonl",
+        "source_trajectory_sha256": "c729e0eaca91388249c6f4e4ace50b8a896da0f197a7046b66c450142cba522e",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 1,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T15:38:36.271175+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "A NameError can be caused by a missing import rather than a missing function definition; assuming the function is defined elsewhere will mislead the analysis.",
+    "When a code‑block replacement is attempted, the old string must match the file exactly—including newlines, indentation, and surrounding whitespace. A mismatch will silently leave the original code unchanged, so the subsequent NameError will still occur.",
+    "Adding an import inside a function or after other imports can break the module’s import order or create circular imports; the import must be added at the very top of the file, before any other statements.",
+    "The import path may differ between Django versions; using the wrong module (e.g., `django.db.models.functions` vs. `django.db.models` directly) will not resolve the NameError.",
+    "If the file is edited in a temporary or cached copy, the change may not persist; always verify the file on disk after editing."
+  ],
+  "trigger_keywords": [
+    "NameError",
+    "undefined",
+    "missing import",
+    "import",
+    "Random",
+    "context_ignorance"
+  ],
+  "usage_count": 2,
+  "success_count": 2,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "django__django-13569",
+      "trajectory_id": "f1dbe5cd-0664-4c53-b87a-aa18d0a024b0",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/protocol_cutover_20260915T2204/old_no_gt_then_retry_artifacts/parallel10/shard4_of_10/rewind/f1dbe5cd/round2/replay_django__django-13569_f51a2aba.jsonl",
+      "source_trajectory_sha256": "2fef2ae7e8a9bdf2ed2fcea5854444f72c5c5fdebc92c790987e444d6897e777",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/work/trajectories/django__django-13569_f1dbe5cd.jsonl",
+      "source_failure_trajectory_sha256": "cddf71d72491f9146ed19db7feeb344f864ea02080e0224c3042e1aa0eb04d90",
+      "training_event": "ADD",
+      "recovery_round": 2,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "bf9ac0017c7800bbc82e5f0d306c2981b4d659b6cc8e4792efa10567b36b585f",
+      "recorded_at": "2026-09-15T14:41:27.677554+00:00"
+    },
+    {
+      "schema_version": 1,
+      "task_id": "django__django-13512",
+      "trajectory_id": "ace8b015-8734-4de2-a615-de31dfa6dd55",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard0_of_10/rewind/ace8b015/round1/replay_django__django-13512_b35a6893.jsonl",
+      "source_trajectory_sha256": "c729e0eaca91388249c6f4e4ace50b8a896da0f197a7046b66c450142cba522e",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 1,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T15:38:36.271175+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

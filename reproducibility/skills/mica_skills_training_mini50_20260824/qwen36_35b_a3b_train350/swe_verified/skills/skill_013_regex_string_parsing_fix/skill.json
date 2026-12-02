@@ -1,0 +1,79 @@
+{
+  "skill_id": "skill_013_regex_string_parsing_fix",
+  "name": "regex_string_parsing_fix",
+  "version": "1.0",
+  "applicable_error_types": [
+    "early_commitment"
+  ],
+  "analysis_procedure": "1. Identify the file containing the regex-based string parsing logic (e.g., `astropy/io/fits/card.py`).\n2. Locate the specific regex pattern used for string extraction (e.g., `_strg = r\"\\'(?P<strg>([ -~]+?|\\'\\'|) *?)\\'(?=$|/| )\"`).\n3. Analyze the regex components: non-greedy match `+?`, empty alternative `|`, and lookahead `(?=$|/| )`.\n4. Test the regex against edge cases involving consecutive single quotes (`''`) or null-like strings.\n5. Modify the regex to correctly handle consecutive quotes by adjusting the non-greedy match or removing the empty alternative.\n6. Validate the fix by ensuring the parser correctly captures the full string content without consuming the closing quote prematurely.\n7. Verify the fix resolves the inconsistent FITS card formatting issue.",
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The regex correctly parses strings with consecutive single quotes (`''`) without premature termination, resulting in consistent FITS card formatting. Validation protocol `official_instance_image_v1` confirms success.",
+  "description": "1. Identify the file containing the regex-based string parsing logic (e.g., `astropy/io/fits/card.py`).\n2. Locate the specific regex pattern used for string extraction (e.g., `_strg = r\"\\'(?P<strg>([ -~]+?|\\'\\'|) *?)\\'(?=$|/| )\"`).\n3. Analyze the regex components: non-greedy match `+?`, empty alternative `|`, and lookahead `(?=$|/| )`.\n4. Test the regex against edge cases involving consecutive single quotes (`''`) or null-like strings.\n5. Modify the regex to correctly handle consecutive quotes by adjusting the non-greedy match or removing the empty alternative.\n6. Validate the fix by ensuring the parser correctly captures the full string content without consuming the closing quote prematurely.\n7. Verify the fix resolves the inconsistent FITS card formatting issue.",
+  "example": "In `astropy/io/fits/card.py`, the regex `_strg = r\"\\'(?P<strg>([ -~]+?|\\'\\'|) *?)\\'(?=$|/| )\"` was modified to handle consecutive quotes. The fix involved adjusting the non-greedy match to prevent premature termination, ensuring the full string content is captured. This resolved the bug where null-like or escaped quotes caused inconsistent formatting.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-02T05:07:06.960732+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 2,
+        "task_id": "astropy__astropy-14598",
+        "trajectory_id": "bf192390-202e-476b-a646-d0b435933f57",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/bf192390/round1/replay_astropy__astropy-14598_e1616c47.jsonl",
+        "source_trajectory_sha256": "d3dfdc3f51ec64c72634e4565eaf759778de7d71ca855520a5a4e9b8f29474c6",
+        "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/bf192390/round1/replay_astropy__astropy-14598_e1616c47.jsonl",
+        "source_failure_trajectory_sha256": "d3dfdc3f51ec64c72634e4565eaf759778de7d71ca855520a5a4e9b8f29474c6",
+        "training_event": "ADD",
+        "recovery_round": 1,
+        "validation_protocol": "official_instance_image_v1",
+        "ground_truth_assisted": false,
+        "ground_truth_sha256": "",
+        "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+        "result_row_sha256_before_commit": "6dc5cf26bbb040aff043e816e1942e3f1aeeb96b19d95ca2900a206df938f59f",
+        "recorded_at": "2026-09-02T05:06:49.136178+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "The regex uses a non-greedy match `+?` combined with an empty alternative `|`, which can cause premature termination of the match when encountering consecutive single quotes (`''`) or null-like strings.",
+    "The lookahead `(?=$|/| )` assumes the string ends at a space, slash, or end-of-string, but consecutive quotes can break this assumption by consuming the closing quote or leaving the parser in an inconsistent state.",
+    "The error manifests as inconsistent FITS card formatting, not a direct crash, making it harder to trace without examining the parsed output structure.",
+    "The failure occurs during string parsing logic, not during test execution, so skills requiring test failure context (like `early_commitment_exploratory_analysis`) are not applicable."
+  ],
+  "trigger_keywords": [
+    "regex",
+    "string parsing",
+    "quote handling",
+    "FITS card",
+    "card.py",
+    "non-greedy match",
+    "consecutive quotes",
+    "empty alternative"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 2,
+      "task_id": "astropy__astropy-14598",
+      "trajectory_id": "bf192390-202e-476b-a646-d0b435933f57",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/bf192390/round1/replay_astropy__astropy-14598_e1616c47.jsonl",
+      "source_trajectory_sha256": "d3dfdc3f51ec64c72634e4565eaf759778de7d71ca855520a5a4e9b8f29474c6",
+      "source_failure_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260824/qwen36_35b_a3b_train350/swe_verified/work/rewind/bf192390/round1/replay_astropy__astropy-14598_e1616c47.jsonl",
+      "source_failure_trajectory_sha256": "d3dfdc3f51ec64c72634e4565eaf759778de7d71ca855520a5a4e9b8f29474c6",
+      "training_event": "ADD",
+      "recovery_round": 1,
+      "validation_protocol": "official_instance_image_v1",
+      "ground_truth_assisted": false,
+      "ground_truth_sha256": "",
+      "resume_mode": "retained_recovery_post_selection_skill_transaction_v2",
+      "result_row_sha256_before_commit": "6dc5cf26bbb040aff043e816e1942e3f1aeeb96b19d95ca2900a206df938f59f",
+      "recorded_at": "2026-09-02T05:06:49.136178+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

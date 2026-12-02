@@ -1,0 +1,82 @@
+{
+  "skill_id": "skill_014_xr_where_keep_attrs_scalar_index_error",
+  "name": "xr_where_keep_attrs_scalar_index_error",
+  "version": "1.0",
+  "applicable_error_types": [
+    "early_commitment",
+    "shortcut_reasoning"
+  ],
+  "analysis_procedure": [
+    "1. Re‑run the failing test or reproduce the failure in a minimal script.",
+    "2. Capture the full stack trace; look for an `IndexError` that references `attrs[1]` inside `xarray/core/ufunc.py` or `xarray/core/array.py`.",
+    "3. Inspect the call to `xr.where` in the failing code: confirm that `keep_attrs=True` is passed.",
+    "4. Verify the type of the second argument: if it is a Python scalar (int, float, bool) or a 0‑d NumPy array, the bug will trigger.",
+    "5. Use `get_attention_to_goal` to confirm that the model’s attention is not focused on the goal token (high entropy indicates the model is not committed to a correct output).",
+    "6. Use `get_logits_entropy` to confirm that the logits are highly uncertain, which is a side‑effect of the broken attribute handling.",
+    "7. If steps 2–4 confirm the pattern, flag the failure as the `xr_where_keep_attrs_scalar_index_error` bug."
+  ],
+  "tool_calls": [
+    "get_attention_to_goal",
+    "get_logits_entropy"
+  ],
+  "success_criteria": "The failure is successfully localized when the stack trace contains an `IndexError` on `attrs[1]` and the second argument to `xr.where` is a scalar while `keep_attrs=True` is set. Additionally, the attention entropy should be high (> 1.5) and the logits entropy should be elevated, indicating the model was unable to produce a token.",
+  "description": [
+    "1. Re‑run the failing test or reproduce the failure in a minimal script.",
+    "2. Capture the full stack trace; look for an `IndexError` that references `attrs[1]` inside `xarray/core/ufunc.py` or `xarray/core/array.py`.",
+    "3. Inspect the call to `xr.where` in the failing code: confirm that `keep_attrs=True` is passed.",
+    "4. Verify the type of the second argument: if it is a Python scalar (int, float, bool) or a 0‑d NumPy array, the bug will trigger.",
+    "5. Use `get_attention_to_goal` to confirm that the model’s attention is not focused on the goal token (high entropy indicates the model is not committed to a correct output).",
+    "6. Use `get_logits_entropy` to confirm that the logits are highly uncertain, which is a side‑effect of the broken attribute handling.",
+    "7. If steps 2–4 confirm the pattern, flag the failure as the `xr_where_keep_attrs_scalar_index_error` bug."
+  ],
+  "example": "In `xarray/tests/test_computation.py::test_corr_lazycorr_consistency[x-da_a6-da_b6]` the test fails with `IndexError: list index out of range` inside `apply_ufunc`. The call is `xr.where(cond, scalar_value, keep_attrs=True)`. This matches the pattern described by the skill.",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T18:22:09.947679+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation",
+      "source_case": {
+        "schema_version": 1,
+        "task_id": "pydata__xarray-6461",
+        "trajectory_id": "47d72a83-d086-42c1-98b6-8adf1a491dd9",
+        "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard2_of_10/rewind/47d72a83/round3/replay_pydata__xarray-6461_f20f8228.jsonl",
+        "source_trajectory_sha256": "71ea69e8a834cdcdfe335d1e0f8d64278871b037a924aad842eda05d2b9d6c30",
+        "training_event": "official_ca_recovery",
+        "recovery_round": 3,
+        "validation_protocol": "official_testspec_buildkit_v2",
+        "recorded_at": "2026-09-15T18:22:02.973370+00:00"
+      }
+    }
+  ],
+  "gotchas": [
+    "Assuming the failure is due to high entropy or hidden‑state explosion when in fact the crash occurs before any token is produced.",
+    "Treating the bug as a generic attribute‑preservation issue; the root cause is the scalar second argument, not a broader attribute handling problem.",
+    "Overlooking that the error is deterministic and always raises an IndexError on the stack trace, so it will not appear as a runtime exception during normal model inference.",
+    "Missing the fact that the bug is triggered only when `keep_attrs=True` is passed to `xr.where`; if `keep_attrs=False` the same scalar argument works fine.",
+    "Failing to check the shape of the second argument; a 0‑d array or a Python scalar both trigger the same error, but a 1‑d array does not."
+  ],
+  "trigger_keywords": [
+    "xr.where",
+    "keep_attrs=True",
+    "scalar",
+    "IndexError",
+    "attrs[1]"
+  ],
+  "usage_count": 1,
+  "success_count": 1,
+  "source_cases": [
+    {
+      "schema_version": 1,
+      "task_id": "pydata__xarray-6461",
+      "trajectory_id": "47d72a83-d086-42c1-98b6-8adf1a491dd9",
+      "source_trajectory_path": "/new_disk1/jiayue_pu_data/mica_skills_training_mini50_20260915/gptoss20b_train350/swe_verified/parallel10/shard2_of_10/rewind/47d72a83/round3/replay_pydata__xarray-6461_f20f8228.jsonl",
+      "source_trajectory_sha256": "71ea69e8a834cdcdfe335d1e0f8d64278871b037a924aad842eda05d2b9d6c30",
+      "training_event": "official_ca_recovery",
+      "recovery_round": 3,
+      "validation_protocol": "official_testspec_buildkit_v2",
+      "recorded_at": "2026-09-15T18:22:02.973370+00:00"
+    }
+  ],
+  "provenance_status": "native"
+}

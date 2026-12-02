@@ -1,0 +1,13 @@
+{
+  "paper_id": "clark_2019_bert_attention",
+  "title": "What Does BERT Look At? An Analysis of BERT's Attention",
+  "venue": "ACL Workshop",
+  "year": 2019,
+  "url": "https://arxiv.org/abs/1906.04341",
+  "topic_tags": [
+    "attention",
+    "probing",
+    "mechanistic_interpretability"
+  ],
+  "has_script": false
+}

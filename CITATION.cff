@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the MICA paper and this software snapshot."
+title: "MICA: Mechanism-Informed Critical Agent"
+type: software
+authors:
+  - name: "MICA Authors"
+version: 0.1.0
+date-released: 2026-08-20

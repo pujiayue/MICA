@@ -1,0 +1,43 @@
+{
+  "skill_id": "skill_feedback_summary",
+  "name": "feedback_summary",
+  "version": "1.2",
+  "applicable_error_types": [
+    "feedback_summary"
+  ],
+  "analysis_procedure": "Validate and filter inputs before applying transformations, ensuring only legitimate values are processed. Preserve essential conditional logic rather than leaving empty or truncated blocks, as these checks maintain control flow and prevent feature regressions. By enforcing both input validation and complete condition handling, you keep the system’s behavior predictable and avoid subtle errors that arise from hidden assumptions.",
+  "tool_calls": [],
+  "success_criteria": "The Act agent receives an evidence-grounded, actionable retry instruction.",
+  "description": "Validate and filter inputs before applying transformations, ensuring only legitimate values are processed. Preserve essential conditional logic rather than leaving empty or truncated blocks, as these checks maintain control flow and prevent feature regressions. By enforcing both input validation and complete condition handling, you keep the system’s behavior predictable and avoid subtle errors that arise from hidden assumptions.",
+  "example": "",
+  "paper_references": [],
+  "history": [
+    {
+      "date": "2026-09-15T09:34:19.601293+00:00",
+      "type": "ADD",
+      "change_summary": "Initial creation (fixed-id)"
+    },
+    {
+      "date": "2026-09-15T15:38:50.439322+00:00",
+      "type": "UPDATE",
+      "from_version": "1.0",
+      "to_version": "1.1",
+      "change_summary": "Aggregated 2 obs [strategy] django__"
+    },
+    {
+      "date": "2026-09-15T17:56:47.461027+00:00",
+      "type": "UPDATE",
+      "from_version": "1.1",
+      "to_version": "1.2",
+      "change_summary": "Aggregated 2 obs [recovery] pylint-d"
+    }
+  ],
+  "gotchas": [],
+  "trigger_keywords": [
+    "feedback_summary"
+  ],
+  "usage_count": 0,
+  "success_count": 0,
+  "source_cases": [],
+  "provenance_status": "system_fixed_id"
+}

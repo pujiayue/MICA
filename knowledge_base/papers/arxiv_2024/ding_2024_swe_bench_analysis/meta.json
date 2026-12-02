@@ -1,0 +1,14 @@
+{
+  "paper_id": "ding_2024_swe_bench_analysis",
+  "title": "SWE-bench Verified: Challenges and Lessons in Software Engineering Agent Evaluation",
+  "venue": "arXiv",
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2406.12952",
+  "topic_tags": [
+    "swe_bench",
+    "agent",
+    "software_engineering",
+    "failure_analysis"
+  ],
+  "has_script": false
+}

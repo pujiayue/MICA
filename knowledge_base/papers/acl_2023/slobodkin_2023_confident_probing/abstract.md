@@ -1,0 +1,3 @@
+# Curious Case of Hallucinations in Neural Machine Translation
+
+This paper analyzes the internal states of neural machine translation models during hallucination events. Using probing classifiers on hidden states and attention patterns, the paper shows that hallucinations are predictable from the model's internal states even when the output appears confident. Key findings: (1) attention entropy is significantly higher during hallucination steps; (2) hidden state norms are anomalous (either very high or very low); (3) a linear probe on layer-12 hidden states achieves 85% accuracy at predicting hallucinations before they occur.

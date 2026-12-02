@@ -1,0 +1,5 @@
+Setting,AgentTracer recoveries,LLM-as-Judge recoveries
+Top-k = 1,24/106 (22.64%),16/106 (15.09%)
+Top-k = 3 (reused run),31/106 (29.25%),26/106 (24.53%)
+Top-k = 5,17/106 (16.04%),23/106 (21.70%)
+Top-k = 7,25/106 (23.58%),21/106 (19.81%)

@@ -1,0 +1,3 @@
+# Locating and Editing Factual Associations in GPT
+
+This paper introduces causal mediation analysis for transformers (causal tracing) and uses it to locate factual associations in GPT models. By corrupting subject tokens and restoring individual hidden states, the paper shows that factual associations are predominantly stored in early-to-mid MLP layers, not attention heads. The paper also introduces ROME (Rank-One Model Editing) to directly overwrite factual knowledge by modifying specific MLP weight matrices. Key findings: (1) hidden states at the last subject token position in mid layers carry factual content; (2) restoring these states fully recovers the correct output; (3) ROME can precisely edit facts with minimal side effects.

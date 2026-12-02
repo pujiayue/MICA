@@ -1,0 +1,24 @@
+{
+  "revision": "contract_divergence_replay_v20",
+  "hypothesis": "Small-model regressions occur when narrowest-owner, smallest-delta, and generic proof advice can be satisfied independently before the executable contract is known; an ordered same-evidence replay should reduce local shields, partial paths, and custom-check false closure.",
+  "changes": [
+    "Use an explicit requested/preserved observation ledger without invented inverse cases.",
+    "Locate the first demonstrated contract divergence before selecting an edit boundary; proximity and fewest lines are not ownership evidence.",
+    "Inspect actual helper input, mutation, return, cursor, sentinel, and terminal contracts when applicable.",
+    "Replay the nearest existing test through the supplied runtime; custom or host checks cannot close work.",
+    "Compress the once-precase prefix from 3296 to 2501 characters while retaining seven experiences and all 31 sources."
+  ],
+  "evidence_boundary": {
+    "adaptive_test_diagnostics_used": true,
+    "test_content_in_prefix": false,
+    "pre_v0019_results_causal": false,
+    "fixed_historical_baseline_not_rerun": true,
+    "runtime_coverage_comparable": false
+  },
+  "local_verification": {
+    "source_count": 31,
+    "experience_count": 7,
+    "prefix_chars": 2501,
+    "algorithm_tests_passed": 6
+  }
+}

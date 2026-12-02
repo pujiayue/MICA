@@ -1,0 +1,3 @@
+# ReAct: Synergizing Reasoning and Acting in Language Models
+
+ReAct proposes interleaving reasoning traces (thoughts) with actions in language model agents. The paper shows that generating explicit reasoning before each action significantly improves performance on HotpotQA, FEVER, AlfWorld, and WebShop. Key findings: (1) reasoning without acting leads to hallucination chains; (2) acting without reasoning leads to random exploration; (3) ReAct agents self-correct more effectively. The paper also analyzes common failure modes: repetitive actions (agent loops), irrelevant focus, and premature stopping.
