@@ -1,8 +1,0 @@
-model,dataset,resolved,unresolved,eval_error,pending_eval,pending_generation,valid_generated,total,official_binary,complete,confirmed_success_rate,additional_validity_retry_budget,source_log,original_valid_preserved,formatting_reclassified,confirmed_rate_total,baseline,l3_own
-GPTOSS-20B,lite,51,99,0,0,0,150,150,150,True,0.34,True,138/mica_l2_autoevolve_20261015/gpu45_r20_lite_20261031/MERGED_LITE_RESULTS.json,,,,,
-Qwen3.5-4B,lite,58,92,0,0,0,150,150,150,True,0.38666666666666666,True,138/mica_l2_autoevolve_20261015/gpu45_r20_lite_20261031/MERGED_LITE_RESULTS.json,,,,,
-Qwen3.5-9B,lite,43,107,0,0,0,150,150,150,True,0.2866666666666667,True,138/mica_l2_autoevolve_20261015/gpu45_r20_lite_20261031/MERGED_LITE_RESULTS.json,,,,,
-Qwen3.5-4B,verified,19,30,1,0,0,50,50,49,False,,,138/mica_l2_autoevolve_20261015/r20_verified_validity_retry_20261101/MERGED_RESULTS.json,39,7,0.38,22,24
-Qwen3.5-9B,verified,17,33,0,0,0,50,50,50,True,,,138/mica_l2_autoevolve_20261015/r20_verified_validity_retry_20261101/MERGED_RESULTS.json,41,5,0.34,16,22
-Qwen3.6-35B-A3B,verified,0,0,0,0,50,0,50,0,False,,,138/mica_l2_autoevolve_20261015/qwen36_r20_transfer_20261103/MERGED_RESULTS.json,,,0.0,,
-Qwen3.6-35B-A3B,lite,0,0,0,0,150,0,150,0,False,,,138/mica_l2_autoevolve_20261015/qwen36_r20_transfer_20261103/MERGED_RESULTS.json,,,0.0,,

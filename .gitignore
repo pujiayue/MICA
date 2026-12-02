@@ -12,7 +12,13 @@ logs/
 outputs/
 *.log
 *.jsonl
-!reproducibility/datasets/*_instances.jsonl
+/runtime/
+/data/official_experiments/
+/reproducibility/datasets/
+/reproducibility/experience/
+/reproducibility/paper/
+/reproducibility/results/
+/reproducibility/skills/
 *.patch
 *.faiss
 *.pt

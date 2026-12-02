@@ -21,7 +21,8 @@ uv sync --frozen --extra dev --link-mode copy
   cd integrations/openhands-benchmarks
   uv sync --frozen --link-mode copy
 )
-uv run --no-sync python scripts/repro/download_datasets.py --dataset "$dataset"
+integrations/openhands-benchmarks/.venv/bin/python \
+  scripts/repro/download_datasets.py --dataset "$dataset"
 
 if [[ "$dataset" == swe_* ]]; then
   (

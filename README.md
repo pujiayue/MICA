@@ -1,208 +1,210 @@
-# MICA — Mechanistic Interpretability + Critical Agent
+# MICA
 
-MICA is a dual-agent framework for mechanism-guided diagnosis, online
-correction, and preventive experience injection. The release candidate includes
-the [formal tables generated from case records](data/official_experiments/TABLES.md),
-the [complete experiment case dataset and verification instructions](data/official_experiments/README.md),
-the [evidence audit](reproducibility/FINAL_NINE_AUDIT.md),
-the [supplied paper tables](reproducibility/paper/mica_experiment_tables_corrected.md),
-[error-type gains](reproducibility/ERROR_TYPE_GAINS.md),
-[runtime overhead](reproducibility/RUNTIME_OVERHEAD.md),
-[official case ledgers](reproducibility/results/benchmark_case_outcomes.csv),
-and [artifact provenance and reproduction instructions](reproducibility/README.md).
+This repository provides the implementation of **MICA, a mechanism-informed critical agent for software engineering agents**.
 
-## Canonical methods
+## Abstract
 
-The paper layers are three distinct intervention-time algorithms, not an
-incremental `no-MI / MI / MI+memory` stack.
+Coding agents can fail because they lose track of a requirement, choose a wrong action, or repeat an ineffective repair. MICA combines evidence from model internals with reusable diagnostic skills to guide repair. It supports three intervention points. L1 uses a frozen monitor localization to redo an action after a failed attempt. L2 adjusts its monitoring frequency and can revise the current action during a run. L3 injects validated experience before execution. SWE-bench's official harness scores the resulting patches.
 
-| Machine ID | Paper name | Contract |
-| --- | --- | --- |
-| `L1-AgentTracer`, `L1-LLMJudge`, `L1-AdaMAST` | MICA L1 | Freeze the monitor's selected location and use MI plus validated frozen skills to guide redo at that location. The method entry and available evaluated cohorts are listed independently in the artifact tables. |
-| `old_L1` | Historical L1 | Retrieve skills and measure MI per candidate, rank the candidate steps, and select a root step for rewind. |
-| `L2` | MICA L2 | Monitor real MI signals every five actions; threshold 1 switches permanently to every-action monitoring, and threshold 2 injects MI plus frozen skills to regenerate only the current action. No error locator or earlier-step replay. See [current L2 protocol](docs/L2_adaptive_current_step_20260921.md). |
-| `L3` | MICA L3 | Before each case, selectively inject a deidentified, verified bundle of frozen successful L1 experience into the system prompt. No online CA or test-time evolution is used. |
+## Overview
 
-The former post-failure ablations remain reproducible under non-paper names:
-
-| Machine ID | Display name |
+| Method | Operation |
 | --- | --- |
-| `analysis_direct_feedback_rewind` | Direct-Feedback Rewind |
-| `analysis_mi_feedback_rewind` | MI-Feedback Rewind |
-| `analysis_memory_feedback_rewind` | Memory-MI Rewind |
+| **L1** | Reuse the error step and reason selected by AgentTracer, LLM-as-Judge, or AdaMAST. Apply MI evidence and frozen skills during redo. |
+| **L2** | Increase monitoring frequency when uncertainty rises. At the intervention threshold, inject MI and skill guidance and regenerate the current action. |
+| **L3** | Select from a frozen experience library before the first action. The agent then runs with that context. |
 
-Historical storage labels `mica_l1`, `mica_l2`, and `mica_l3` are not accepted
-as algorithm identities. See
-[`mica/evaluation/method_contracts.py`](mica/evaluation/method_contracts.py).
+See the [method description](docs/PAPER_CHAPTER_3_METHODS.md), [current L2 protocol](docs/L2_adaptive_current_step_20260921.md), and [method IDs](mica/evaluation/method_contracts.py).
 
-The completed `L2-AgentTracer`/`L2-LLMJudge` locator-based v2 runs retain their
-original identity and results for audit; neither is the current `L2` result.
+## Figures
 
-## Skills training and leakage boundary
+> **Figure 1. MICA architecture**
+>
+> Placeholder for the Act Agent, monitor, MI probes, and Critical Agent diagram.
 
-The included protocol freezes:
+> **Figure 2. Intervention points**
+>
+> Placeholder for the L1 post-failure, L2 online, and L3 pre-execution workflows.
 
-- SWE-bench Verified: train350 / held-out mini-test50, zero ID overlap;
-- SWE-bench Lite: train150 / held-out test150, zero ID overlap.
+## Data
 
-The release tables also track the full Lite 300 and Verified 500 inventories.
-The frozen training and test cohorts have their own [split manifest](data/splits/skills_train_mini50_protocol_20260824/manifest.json).
+The checked-in [split manifest](data/splits/skills_train_mini50_protocol_20260824/manifest.json) defines SWE-bench Lite train150/test150 and Verified train350/test50. The benchmark inputs come from the upstream public datasets. Case outputs, evaluation logs, final tables, and trained artifacts are maintained in the project archive. [SWE-bench Lite](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite) · [SWE-bench Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified) · [Data contract](data/README.md)
 
-Ground truth may be used only by a supervised locator retry for a previously
-valid-but-unrecovered training case. It is never supplied to the Act Agent or
-to held-out evaluation. Skills, L1 experience, L2 thresholds, and MI documents
-are read-only during test.
+## Requirements
 
-Every officially recovered training case must finish one auditable skill
-transaction:
+Use Linux, CPython 3.12, Git, uv, Bash, and Docker with BuildKit. The release preflight checks available Docker storage and requires at least 120 GiB. Run the model and optional MI services on a CUDA host with enough GPU memory for the selected checkpoint and context length. The Act Agent uses an OpenAI-compatible endpoint. L1 and L2 also need attention and hidden-state endpoints from vLLM-Hook.
 
-- `NOPE`: a named existing skill fully applies; record the verified source
-  observation without changing the skill definition;
-- `UPDATE`: a named existing skill partially applies; version and refine it;
-- `ADD`: no existing skill applies; create a new analysis skill.
+```bash
+git clone https://github.com/pujiayue/MICA.git
+cd MICA
+uv sync --frozen --extra dev --link-mode copy
+cp .env.example .env
+python3.12 scripts/repro/preflight.py --profile code
+```
 
-`NOPE` never means “no skill applies.” A successful recovery without a valid
-decision, persisted skill ID, matching `source_cases.training_event`, and
-trajectory hash is an invalid frozen artifact. Recovery remains an official
-task success, but the artifact gate fails closed until the missing transaction
-is repaired. Existing completed trajectories may be backfilled without rerunning
-Act or official evaluation, provided the continuation manifest binds the exact
-before/after result and skill-tree hashes and reports zero Act/evaluator reruns.
+Edit `.env` with the served model, model URL, probe URLs, and the GPU IDs you intend to use. Set `MICA_CONTAINER_MODEL_FORWARDERS` to an endpoint reachable from the benchmark container if the model listens on host loopback. For L2 and L3, set `MICA_DOCKER_HOST` and `MICA_AUDITED_DOCKER_HOSTS` to the Docker socket you control.
 
-## Repository layout
+### Model service and MI probes
+
+Use a separate GPU environment for vLLM and the vendored Hook plugin. Install a vLLM build that supports your checkpoint and matches your CUDA driver before downloading or staging model weights.
+
+```bash
+uv venv --python 3.12 runtime/vllm-env
+uv pip install --python runtime/vllm-env/bin/python \
+  -r third_party/vLLM-Hook/requirement.txt
+uv pip install --python runtime/vllm-env/bin/python \
+  -e third_party/vLLM-Hook/vllm_hook_plugins
+```
+
+For example, start an Act service using local Qwen3.6 weights. The served name and key here match the defaults in `.env.example`. Adjust the tool-call parser for other model families.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 runtime/vllm-env/bin/vllm serve \
+  runtime/models/Qwen3.6-35B-A3B \
+  --served-model-name Qwen3.6-35B-A3B \
+  --host 127.0.0.1 --port 8010 --api-key token-mica \
+  --enable-auto-tool-choice --tool-call-parser qwen3_xml
+```
+
+Start each probe in a separate terminal if you run L1 or L2. Keep the checkpoint consistent with the run's model and MI settings.
+
+```bash
+CUDA_VISIBLE_DEVICES=1 runtime/vllm-env/bin/python scripts/hookllm_server.py \
+  --mode attention --port 8011 --model-path runtime/models/Qwen3.6-35B-A3B
+```
+
+```bash
+CUDA_VISIBLE_DEVICES=2 runtime/vllm-env/bin/python scripts/hookllm_server.py \
+  --mode hidden_states --port 8012 --model-path runtime/models/Qwen3.6-35B-A3B
+```
+
+```bash
+curl --fail http://127.0.0.1:8011/health
+curl --fail http://127.0.0.1:8012/health
+```
+
+## Getting Started
+
+### 1. Prepare benchmark inputs and images
+
+The bootstrap downloads upstream task metadata and prepares the frozen cohort's Docker images. Use `swe_verified` in place of `swe_lite` for the Verified test50 baseline.
+
+```bash
+bash scripts/repro/bootstrap_online.sh swe_lite
+uv sync --frozen --extra dev --extra agents --extra retrieval --extra bench --link-mode copy
+```
+
+### 2. Run the Act baseline
+
+```bash
+set -a
+source .env
+set +a
+export DOCKER_HOST="${MICA_DOCKER_HOST:-unix:///var/run/docker.sock}"
+export MICA_PYTHON="$PWD/.venv/bin/python"
+
+bash scripts/repro/run_offline.sh swe_lite lite-base 1
+"$MICA_PYTHON" scripts/export_generated_predictions_for_eval.py \
+  --generation-root runtime/outputs/lite-base/swe_lite/base/generation \
+  --only-ids data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt \
+  --task-ids runtime/outputs/lite-base/evaluation_ids.txt \
+  --predictions runtime/outputs/lite-base/predictions.jsonl \
+  --model-name "$MICA_LLM_MODEL"
+```
+
+### 3. Run MICA
+
+Render the run configuration after loading `.env`. The examples below use Lite. Put the train-only artifacts under `$MICA_TRAIN_ROOT/swe_lite` and keep the calibration, skills, and experience library frozen during evaluation. For L1, provide the held-out Act trajectories, a JSON array of baseline-failed case IDs, and the matching immutable pure-monitor localization ledger.
+
+```bash
+"$MICA_PYTHON" scripts/repro/render_mica_config.py \
+  --dataset swe_lite --output runtime/config/mica_lite.yaml
+```
+
+**L1 with AgentTracer**
+
+```bash
+"$MICA_PYTHON" scripts/run_ca_rewind_loop.py \
+  --method-contract L1-AgentTracer --locator tracerv2 \
+  --reuse-localizations-from runtime/localizations/agentracer.jsonl \
+  --task-file runtime/localizations/eligible_failures.json \
+  --task-metadata runtime/data/swe_lite/tasks.json \
+  --config runtime/config/mica_lite.yaml \
+  --traj-dir runtime/trajectories/lite-base \
+  --skills-dir "$MICA_TRAIN_ROOT/swe_lite/skills" \
+  --memory-dir "$MICA_TRAIN_ROOT/swe_lite/memory" \
+  --skill-retrieval-top-k 3 --require-faiss-skills --freeze-skills \
+  --max-rounds 3 --act-max-iterations 500 \
+  --output-dir runtime/outputs/l1-agentracer \
+  --rewind-output-dir runtime/outputs/l1-agentracer/rewind
+
+"$MICA_PYTHON" scripts/export_latest_rewind_predictions.py \
+  --results runtime/outputs/l1-agentracer/results.jsonl \
+  --task-ids runtime/localizations/eligible_failures.json \
+  --output runtime/outputs/l1-agentracer/predictions.jsonl \
+  --manifest runtime/outputs/l1-agentracer/prediction_sources.jsonl \
+  --model-name mica-l1-agentracer --require-nonempty-patches
+```
+
+For L1-LLMJudge use `--method-contract L1-LLMJudge --locator llm_judge` with the corresponding frozen LLM-as-Judge ledger. L1-AdaMAST uses `--method-contract L1-AdaMAST --locator adamast`, the corresponding frozen localization ledger, and the train-only taxonomy.
+
+**L2 with adaptive current-step monitoring**
+
+```bash
+export MICA_BUILDKIT_ONLY=1
+TRAIN_LITE="$MICA_TRAIN_ROOT/swe_lite"
+
+"$MICA_PYTHON" scripts/run_new_l2_swe_lite.py \
+  --method L2 --config runtime/config/mica_lite.yaml \
+  --select data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt \
+  --tasks runtime/data/swe_lite/tasks.json \
+  --output-dir runtime/outputs/l2-lite \
+  --calibration "$TRAIN_LITE/l2_calibration/adaptive_current_step.json" \
+  --skills-dir "$TRAIN_LITE/skills" --memory-dir "$TRAIN_LITE/memory" \
+  --knowledge-library "$TRAIN_LITE/l1_experience/library.json" \
+  --knowledge-manifest "$TRAIN_LITE/l1_experience/frozen_manifest.json" \
+  --model-name mica-l2-lite --model-id qwen36-35b-a3b
+```
+
+See the [L2 protocol](docs/L2_adaptive_current_step_20260921.md) for preparing the calibration file and matching its dataset and model identity.
+
+**L3 with frozen experience**
+
+```bash
+"$MICA_PYTHON" scripts/run_formal_mica_online_swe_20260826.py \
+  --method L3 --dataset swe_lite --config runtime/config/mica_lite.yaml \
+  --select data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt \
+  --tasks runtime/data/swe_lite/tasks.json \
+  --output-dir runtime/outputs/l3-lite
+```
+
+The L3 runner expects a completed training artifact with `.skills_training_complete`, `frozen_manifest.json`, and the frozen `l1_experience/` library and manifest. L2 and L3 write their evaluator inputs to `predictions.jsonl` in the specified output directory.
+
+### 4. Score patches with the official evaluator
+
+Run the harness once per prediction file, with a distinct run ID. The example below scores the Lite baseline. For a Verified prediction file set the dataset to `princeton-nlp/SWE-bench_Verified`. An L1 failure-subset score only covers that subset. Combine it with the matching frozen baseline ledger when reporting a test-set total.
+
+```bash
+integrations/openhands-benchmarks/.venv/bin/python \
+  -m swebench.harness.run_evaluation \
+  --dataset_name princeton-nlp/SWE-bench_Lite \
+  --predictions_path runtime/outputs/lite-base/predictions.jsonl \
+  --max_workers 4 --run_id mica-lite-base
+```
+
+## Repository Layout
 
 ```text
-mica/                         core agents, probes, skills, MI, and evaluation
-scripts/                      current algorithm and artifact utilities
-docs/                         canonical methods and executable MI method cards
-knowledge_base/               paper/method metadata consumed by the CA
-data/splits/                  frozen public split IDs and hashes
-reproducibility/             result ledgers, source bindings, skills, and experience
-configs/                      credential-free configuration example
-tests/                        targeted contract and leakage tests
+mica/                        agents, probes, retrieval, and evaluation
+scripts/                     benchmark entry points and artifact utilities
+configs/                     run configuration and protocol definitions
+docs/                        method and data-boundary documentation
+data/splits/                 frozen split IDs and manifests
+integrations/                benchmark integration and its lockfile
+third_party/                 vendored dependencies
+reproducibility/tools/       utilities for verifying archived experiments
 ```
 
-Runtime logs, model weights, benchmark images, generated trajectories, results,
-cluster addresses, and credentials are intentionally excluded.
+## Citation
 
-## Installation
-
-Python 3.12 is the reference version.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e '.[dev]'
-```
-
-OpenHands SDK, a SWE-bench-compatible evaluator, and vLLM-Hook must be installed
-separately for real benchmark execution. Unit tests that do not require those
-services can be run with:
-
-```bash
-pytest -q \
-  tests/test_method_contracts.py \
-  tests/test_multi_candidate_skill_commit.py \
-  tests/test_incremental_skills_continuation.py \
-  tests/test_full150_protocol.py \
-  tests/test_skills.py \
-  tests/test_three_layer_scheduler.py \
-  tests/test_workspace_checkpoint.py
-```
-
-## Configuration
-
-Copy `configs/formal_mica.example.yaml` and change only model/service settings.
-Provider credentials must be supplied through environment variables or an
-untracked local configuration file.
-
-The Docker online runner additionally requires:
-
-```bash
-export DOCKER_HOST='unix:///path/to/audited/docker.sock'
-export MICA_AUDITED_DOCKER_HOSTS="$DOCKER_HOST"
-export MICA_TRAIN_ROOT='artifacts/training'
-export MICA_CONTAINER_MODEL_FORWARDERS='8010=http://model-forwarder.example:18111/v1'
-```
-
-Container forwarders must not resolve to `localhost` or `127.0.0.1`; those
-addresses refer to the benchmark container itself.
-
-## Formal entry points
-
-L1 uses the shared rewind runner and a frozen monitor localization ledger:
-
-```bash
-python scripts/run_ca_rewind_loop.py \
-  --method-contract L1-AgentTracer \
-  --locator tracerv2 \
-  --reuse-localizations-from artifacts/localizations/agentracer.jsonl \
-  --skill-retrieval-top-k 3 \
-  --require-faiss-skills \
-  --freeze-skills \
-  --config configs/formal_mica.example.yaml \
-  --traj-dir artifacts/trajectories \
-  --skills-dir artifacts/training/swe_lite/skills \
-  --memory-dir artifacts/training/swe_lite/memory \
-  --output-dir artifacts/methods/L1-AgentTracer/swe_lite \
-  --rewind-output-dir artifacts/trajectories/rewind/L1-AgentTracer/swe_lite
-```
-
-The L2 entry is `scripts/run_new_l2_swe_lite.py`. L3 uses the isolated online runner:
-
-```bash
-python scripts/run_formal_mica_online_swe_20260826.py \
-  --method L3 \
-  --dataset swe_lite \
-  --config configs/formal_mica.example.yaml \
-  --select data/splits/skills_train_mini50_protocol_20260824/swe_lite_test150.txt \
-  --tasks /path/to/public/swebench_lite_tasks.json \
-  --output-dir artifacts/methods/L3/swe_lite
-```
-
-`--limit` is smoke-test only: it records `run_scope=debug_prefix` and can only
-create `.debug_generation_complete`; it cannot create the formal
-`.generation_complete` marker.
-
-Incremental skills migration and transaction repair use the retained evidence,
-never test examples:
-
-```bash
-python scripts/seed_incremental_skills_continuation.py \
-  --legacy-root artifacts/legacy_training \
-  --destination-root artifacts/training/swe_verified \
-  --dataset swe_verified \
-  --train-ids data/splits/skills_train_mini50_protocol_20260824/swe_verified_train350.txt \
-  --test-ids data/splits/skills_train_mini50_protocol_20260824/swe_verified_test50.txt
-
-python scripts/backfill_recovered_skill_transactions.py \
-  --root artifacts/training/swe_verified \
-  --config configs/formal_mica.example.yaml \
-  --library knowledge_base \
-  --backup-dir artifacts/backups/swe_verified_before_transaction_backfill \
-  --expected-cases N \
-  --source-model MODEL_ID \
-  --scope all-missing
-```
-
-The second command stages every mutation and atomically swaps the skills and
-result ledger only after the complete backfill succeeds. Run
-`scripts/validate_frozen_skills_artifact.py` afterwards; a publishable artifact
-must have `successful_skill_commits == recovered_ca`,
-`grandfathered_seed_recoveries == 0`, full branch coverage, and no audit errors.
-
-The task metadata file is materialized from the public benchmark distribution
-and is intentionally not bundled. See [`data/README.md`](data/README.md) for the
-required schema and the ground-truth boundary.
-
-Generation success is not an official benchmark result. Final outcomes must be
-produced by the fixed external evaluator, and infrastructure failures must stay
-separate from semantic failures.
-
-## Release status
-
-The package contains code and protocol definitions, not a claim that the held-out
-formal L1/L2/L3 experiment matrix is complete. See
-[`docs/RELEASE_INTEGRITY.md`](docs/RELEASE_INTEGRITY.md) for the synchronization
-and privacy audit. Add an explicit project license before publishing if reuse
-permissions are intended.
+Use the metadata in [CITATION.cff](CITATION.cff) to cite this software release.

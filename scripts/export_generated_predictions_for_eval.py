@@ -13,6 +13,7 @@ def main() -> int:
     ap.add_argument("--generation-root", required=True, type=Path)
     ap.add_argument("--predictions", required=True, type=Path)
     ap.add_argument("--task-ids", required=True, type=Path)
+    ap.add_argument("--model-name", default="Qwen3.5-9B")
     ap.add_argument("--exclude-eval-root", type=Path)
     ap.add_argument("--only-ids", type=Path)
     args = ap.parse_args()
@@ -50,7 +51,7 @@ def main() -> int:
         predictions.append({
             "instance_id": iid,
             "model_patch": patch,
-            "model_name_or_path": "Qwen3.5-9B",
+            "model_name_or_path": args.model_name,
         })
     args.predictions.parent.mkdir(parents=True, exist_ok=True)
     args.predictions.write_text(

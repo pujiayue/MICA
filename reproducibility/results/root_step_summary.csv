@@ -1,9 +1,0 @@
-model,protocol,backend,expected,paired,changed,change_pct,excluded
-GPTOSS-20B,old_L1,agentracer,106,98,82,83.6735,{'monitor_fallback': 8}
-GPTOSS-20B,old_L1,llmjudge,106,106,84,79.2453,{}
-GPTOSS-20B,frozen_L1,agentracer,106,98,0,0.0,{'monitor_fallback': 8}
-GPTOSS-20B,frozen_L1,llmjudge,106,106,0,0.0,{}
-Qwen3.5-4B,frozen_L1,agentracer,75,75,0,0.0,{}
-Qwen3.5-4B,frozen_L1,llmjudge,75,75,0,0.0,{}
-Qwen3.5-9B,frozen_L1,agentracer,90,88,0,0.0,{'monitor_fallback': 2}
-Qwen3.5-9B,frozen_L1,llmjudge,90,90,0,0.0,{}

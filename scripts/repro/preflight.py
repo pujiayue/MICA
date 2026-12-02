@@ -23,7 +23,7 @@ def command_ok(command: list[str], timeout: int = 30) -> tuple[bool, str]:
     return run.returncode == 0, (run.stdout + run.stderr).strip()[-1000:]
 
 
-def check_splits() -> list[str]:
+def check_splits(dataset: str | None = None) -> list[str]:
     errors: list[str] = []
     split_manifests = (
         REPO_ROOT / "data/splits/gaia_protocol_20260826/manifest.json",
@@ -31,6 +31,8 @@ def check_splits() -> list[str]:
     )
     frozen: dict[str, dict[str, object]] = {}
     for manifest_path in split_manifests:
+        if not manifest_path.is_file():
+            continue
         manifest = json.loads(manifest_path.read_text())
         configs = (
             list(manifest["datasets"].values())
@@ -43,8 +45,11 @@ def check_splits() -> list[str]:
                     frozen[str(item["path"])] = item
 
     protocol = load_protocol()
-    for dataset, config in protocol["datasets"].items():
-        if not config.get("enabled", False):
+    suites = {dataset} if dataset else {"swe_lite", "swe_verified"}
+    if dataset is None and split_manifests[0].is_file():
+        suites.add("gaia")
+    for name, config in protocol["datasets"].items():
+        if name not in suites or not config.get("enabled", False):
             continue
         seen: dict[str, set[str]] = {}
         for key, value in config.items():
@@ -53,31 +58,34 @@ def check_splits() -> list[str]:
             split = key.removeprefix("paper_").removesuffix("_ids")
             path = REPO_ROOT / str(value)
             if not path.is_file():
-                errors.append(f"missing split: {dataset}.{split}: {path}")
+                errors.append(f"missing split: {name}.{split}: {path}")
                 continue
             ids = {line.strip() for line in path.read_text().splitlines() if line.strip()}
             seen[split] = ids
             expected_count = config.get(f"paper_{split}_count")
             if expected_count is not None and len(ids) != int(expected_count):
-                errors.append(f"split count mismatch: {dataset}.{split}")
+                errors.append(f"split count mismatch: {name}.{split}")
             item = frozen.get(str(value))
             if item is None:
-                errors.append(f"split absent from frozen manifest: {dataset}.{split}")
+                errors.append(f"split absent from frozen manifest: {name}.{split}")
                 continue
             actual = hashlib.sha256(path.read_bytes()).hexdigest()
             if actual != item.get("sha256") or len(ids) != int(item.get("count", -1)):
-                errors.append(f"split hash mismatch: {dataset}.{split}")
+                errors.append(f"split hash mismatch: {name}.{split}")
         split_names = sorted(seen)
         for index, left in enumerate(split_names):
             for right in split_names[index + 1:]:
                 if seen[left] & seen[right]:
-                    errors.append(f"split overlap: {dataset}.{left}/{right}")
+                    errors.append(f"split overlap: {name}.{left}/{right}")
     return errors
 
 
 def check_model(url: str) -> str | None:
+    request = urllib.request.Request(f"{url.rstrip('/')}/models")
+    if api_key := os.getenv("MICA_LLM_API_KEY"):
+        request.add_header("Authorization", f"Bearer {api_key}")
     try:
-        with urllib.request.urlopen(f"{url.rstrip('/')}/models", timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=10) as response:
             if response.status != 200:
                 return f"model endpoint returned HTTP {response.status}"
             json.loads(response.read())
@@ -139,7 +147,7 @@ def main() -> int:
         errors.append(f"Python 3.12 required, found {sys.version.split()[0]}")
     if not (REPO_ROOT / "uv.lock").is_file() or not (REPO_ROOT / "pyproject.toml").is_file():
         errors.append("release lock files are missing")
-    errors.extend(check_splits())
+    errors.extend(check_splits(args.dataset))
     protocol_text = json.dumps(load_protocol())
     for forbidden in load_protocol().get("forbidden_sources", []):
         # Forbidden strings are allowed only in the deny-list and explanatory reason.

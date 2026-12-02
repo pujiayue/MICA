@@ -1,24 +1,14 @@
 # Data contract
 
-This directory contains only frozen split identities and hashes. Benchmark task
-records, reference patches, container images, trajectories, and generated
-results are not redistributed here.
+The repository provides frozen split IDs and hashes. Use the upstream SWE-bench
+datasets for benchmark task metadata. Run the bootstrap described in the [README](../README.md#getting-started)
+to materialize the task file and prepare the matching Docker images.
 
-`scripts/run_formal_mica_online_swe_20260826.py --tasks` expects a JSON array of
-public benchmark records. Each record must contain at least:
+The [split manifest](splits/skills_train_mini50_protocol_20260824/manifest.json)
+defines Lite train150/test150 and Verified train350/test50. Keep reference patches
+and grader metadata in the evaluator's workspace. The official held-out Act and
+Critical Agent prompts use public task information. Train-only locator supervision
+is described in the [method documentation](../docs/PAPER_CHAPTER_3_METHODS.md).
 
-- `instance_id`;
-- repository/base-commit fields required by the configured benchmark runtime;
-- the public problem statement required by the Act Agent.
-
-Reference patches and test outcomes may be retained in the evaluator's private
-record, but must never be rendered into a held-out Act/CA prompt. Ground truth
-may reach only the explicitly gated training retry described in
-[`docs/PAPER_CHAPTER_3_METHODS.md`](../docs/PAPER_CHAPTER_3_METHODS.md).
-
-The files under `splits/skills_train_mini50_protocol_20260824/` freeze the
-skills-training identities: Verified train350 and Lite train150. The historical
-Verified mini-50 remains there only for provenance. Current paper evaluation
-uses `splits/skills_eval_full150_protocol_20260902/`: Verified test150 is the
-exact complement of train350 within the official 500 cases, while Lite reuses
-the audited test150. Verify the manifest hashes before launching an experiment.
+Historical experiment data and generated tables are maintained in the project
+archive.
