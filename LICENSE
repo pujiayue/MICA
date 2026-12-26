@@ -1,0 +1,13 @@
+MICA Research Artifact License Notice
+
+Copyright (c) 2026 MICA authors. All rights reserved.
+
+This repository is provided for inspection and reproducibility review. No
+license is granted to copy, modify, distribute, sublicense, or use the MICA
+authors' original code except with prior written permission from the copyright
+holders.
+
+Third-party components under integrations/ and third_party/ are governed by
+their own upstream licenses and notices. Nothing in this notice changes those
+terms. Dataset and model licenses are not included and must be accepted from
+their respective providers.

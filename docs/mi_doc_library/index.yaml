@@ -1,0 +1,176 @@
+# MI Doc Library — 机器可读索引
+# Critical Agent 通过此文件查找给定 error_type 对应的 Skill Doc
+# 格式: error_type -> [doc_id, ...]  按优先级排序（计算代价从低到高）
+
+# error_type 映射关系（新11类 ↔ 旧legacy类型）
+error_type_aliases:
+  hallucination: overconfident_hallucination
+  missing_context: context_ignorance
+  repetition_loop: representation_collapse
+  incomplete_plan: goal_drift
+  wrong_file: context_ignorance
+  wrong_tool_call: shortcut_reasoning
+  early_termination: goal_drift
+  # 新类型别名
+  cot_mismatch: tool_planning_inconsistency
+  reasoning_gap: tool_planning_inconsistency
+  api_hallucination: knowledge_boundary_exceeded
+  out_of_knowledge: knowledge_boundary_exceeded
+  identifier_error: copy_suppression_failure
+  wrong_function_name: copy_suppression_failure
+  irrelevant_context: context_ignorance
+
+# 主索引：11类 error_type → Skill Doc 列表（按优先级/代价排序）
+index:
+
+  # ── 原有 8 类 ──────────────────────────────────────────
+
+  early_commitment:
+    - doc_id: EC-01
+      path: early_commitment/EC-01_logit_lens.md
+      method: Logit Lens（逐层解码）
+      paper: "nostalgebraist 2020; Belrose et al. ICML 2023 Tuned Lens"
+      compute_cost: 1
+      probes: [get_logits_entropy, get_hidden_state_norm]
+      priority: 1
+    - doc_id: EC-02
+      path: early_commitment/EC-02_knowing_before_saying.md
+      method: Knowing Before Saying
+      paper: "ACL 2025"
+      compute_cost: 1
+      probes: [get_hidden_state_norm]
+      priority: 2
+
+  context_ignorance:
+    - doc_id: CI-02
+      path: context_ignorance/CI-02_redeep.md
+      method: ReDeEP — Knowledge FFN vs Copying Head
+      paper: "ICLR 2025"
+      compute_cost: 1
+      probes: [get_hidden_state_norm, get_attention_to_goal]
+      priority: 1
+    - doc_id: CI-01
+      path: context_ignorance/CI-01_pms_probe.md
+      method: PMS (Probability Mass Shift)
+      paper: "MICA 内部"
+      compute_cost: 2
+      probes: [get_logits_entropy, get_attention_to_goal]
+      priority: 2
+    - doc_id: CI-03
+      path: context_ignorance/CI-03_irrelevant_context_distraction.md
+      method: 无关上下文干扰检测（Distraction Analysis）
+      paper: "Shi et al. ICML 2023; Levy et al. ACL 2024"
+      compute_cost: 1
+      probes: [get_attention_to_goal, get_logits_entropy]
+      priority: 3
+
+  goal_drift:
+    - doc_id: GD-01
+      path: goal_drift/GD-01_cka_cross_step.md
+      method: 步间 CKA 表示漂移分析
+      paper: "MICA 内部"
+      compute_cost: 2
+      probes: [get_hidden_state_norm, get_attention_to_goal]
+      priority: 1
+    - doc_id: GD-02
+      path: goal_drift/GD-02_residual_stream_direction.md
+      method: 残差流方向漂移检测
+      paper: "Elhage et al. 2021 Circuits; Merullo et al. ICLR 2024"
+      compute_cost: 2
+      probes: [get_hidden_state_norm, get_attention_to_goal]
+      priority: 2
+
+  attention_sink:
+    - doc_id: AS-01
+      path: attention_sink/AS-01_sink_detection.md
+      method: Attention Sink 定量化
+      paper: "Xiao et al. ICLR 2024; ICLR 2025 Spotlight"
+      compute_cost: 1
+      probes: [get_attention_to_goal]
+      priority: 1
+
+  representation_collapse:
+    - doc_id: RC-01
+      path: representation_collapse/RC-01_effective_rank.md
+      method: 有效秩监测 + 步间范数变化
+      paper: "MICA 内部"
+      compute_cost: 1
+      probes: [get_hidden_state_norm, get_logits_entropy]
+      priority: 1
+
+  overconfident_hallucination:
+    - doc_id: OH-01
+      path: overconfident_hallucination/OH-01_tvc_probe.md
+      method: TVC (Top-k Vocab Concentration)
+      paper: "Kadavath et al. arXiv 2022; ICLR 2025"
+      compute_cost: 1
+      probes: [get_logits_entropy]
+      priority: 1
+    - doc_id: OH-02
+      path: overconfident_hallucination/OH-02_ptrue.md
+      method: P(True) 自我校准
+      paper: "Kadavath et al. arXiv 2022"
+      compute_cost: 2
+      probes: [get_logits_entropy]
+      priority: 2
+    - doc_id: OH-03
+      path: overconfident_hallucination/OH-03_representation_geometry.md
+      method: 表示几何真实性探测（Truth Direction Probe）
+      paper: "Marks & Tegmark ICLR 2025; Zou et al. 2023 RepE"
+      compute_cost: 2
+      probes: [get_hidden_state_norm, get_logits_entropy]
+      priority: 3
+
+  cot_unfaithfulness:
+    - doc_id: CF-01
+      path: cot_unfaithfulness/CF-01_cot_truncation.md
+      method: CoT 截断对比
+      paper: "Lanham et al. 2023"
+      compute_cost: 2
+      probes: [get_hidden_state_norm, get_logits_entropy]
+      priority: 1
+
+  shortcut_reasoning:
+    - doc_id: SR-01
+      path: shortcut_reasoning/SR-01_mlp_memory.md
+      method: MLP 神经元记忆分析
+      paper: "Geva et al. NeurIPS 2021; McCoy et al. ACL 2019"
+      compute_cost: 1
+      probes: [get_hidden_state_norm, get_attention_to_goal]
+      priority: 1
+
+  # ── 新增 3 类 ──────────────────────────────────────────
+
+  tool_planning_inconsistency:
+    - doc_id: TPI-01
+      path: tool_planning_inconsistency/TPI-01_cot_action_divergence.md
+      method: CoT-Action 背离检测（Spurious Reasoning Detection）
+      paper: "Turpin et al. NeurIPS 2023; Lanham et al. 2023"
+      compute_cost: 2
+      probes: [get_hidden_state_norm, get_logits_entropy]
+      priority: 1
+
+  knowledge_boundary_exceeded:
+    - doc_id: KBE-01
+      path: knowledge_boundary_exceeded/KBE-01_rome_style_localization.md
+      method: 知识边界检测（MLP 层知识定位 + 置信度校准差）
+      paper: "Meng et al. NeurIPS 2022 ROME; Kadavath et al. 2022; Geva et al. EMNLP 2023"
+      compute_cost: 1
+      probes: [get_hidden_state_norm, get_logits_entropy]
+      priority: 1
+
+  copy_suppression_failure:
+    - doc_id: CSF-01
+      path: copy_suppression_failure/CSF-01_copy_suppression_heads.md
+      method: Copy Suppression 失效检测
+      paper: "McDougall et al. 2023; Elhage et al. 2021 Circuits"
+      compute_cost: 1
+      probes: [get_attention_to_goal, get_hidden_state_norm]
+      priority: 1
+
+# ── 剔除清单（计算代价过高，不入库）──────────────────────
+# × SAE 特征分析（Cunningham 2023 / Templeton 2024）：需预训练 SAE，推理代价高
+# × 完整电路发现 ACDC（Conmy et al. NeurIPS 2023）：需数千次激活修补
+# × 归因图 CLT（Lindsey et al. 2025）：CLT 训练代价极高
+# × Path Patching（Wang et al. 2022）：系统性因果干预，在线代价过高
+# 上述方法保留为离线诊断工具参考，不集成到实时 Critical Agent
