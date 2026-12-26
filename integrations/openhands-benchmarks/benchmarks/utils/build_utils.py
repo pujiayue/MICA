@@ -438,7 +438,7 @@ def build_image(
             "FORCE_BUILD set, rebuilding remote image for %s even if it exists.",
             base_image,
         )
-    elif os.environ.get("MICA_OFFLINE_BUILD", "").lower() not in {"1", "true", "yes"}:
+    elif os.environ.get("MIRCA_OFFLINE_BUILD", "").lower() not in {"1", "true", "yes"}:
         for t in opts.all_tags:
             # Check if image exists or not
             remote_check_started = time.monotonic()
@@ -456,7 +456,7 @@ def build_image(
                     build_seconds=0.0,
                 )
     else:
-        logger.info("MICA_OFFLINE_BUILD=1: skipping GHCR remote image checks")
+        logger.info("MIRCA_OFFLINE_BUILD=1: skipping GHCR remote image checks")
     build_started = time.monotonic()
     try:
         build_result = build_with_telemetry(opts)

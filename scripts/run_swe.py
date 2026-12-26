@@ -11,7 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 if __package__ in (None, ""):
     sys.path.insert(0, str(HERE.parent))
-from mica.critical_agent.skill_policy import MAIN_CUTOFF, SENSITIVITY_CUTOFFS, K_GRID, STEP_GRID
+from mirca.critical_agent.skill_policy import MAIN_CUTOFF, SENSITIVITY_CUTOFFS, K_GRID, STEP_GRID
 
 NAMES = {
     "AgentTracer": ("agenttracer", "agentracer"),
@@ -28,6 +28,24 @@ METHODS = [
 ]
 
 
+# Canonical paper names are accepted at the boundary. The internal keys keep
+# existing diagnosis ledgers and signed training artifacts readable.
+PAPER_METHODS = {
+    "Base": "Base",
+    "AgenTracer": "AgentTracer",
+    "LLM-as-Judge": "LLMJudge",
+    "AdaMAST": "AdaMAST",
+    "AgenTracer+MRR": "L1-AgentTracer",
+    "LLM-as-Judge+MRR": "L1-LLMJudge",
+    "AdaMAST+MRR": "L1-AdaMAST",
+    "VEP-Self": "L3-own",
+    "VEP-Shared": "L3-shared",
+    "VEP-from-AgenTracer": "L3-from-AgentTracer",
+    "VEP-from-LLM-as-Judge": "L3-from-LLMJudge",
+    "VEP-from-AdaMAST": "L3-from-AdaMAST",
+}
+
+
 def command(args):
     def need(name):
         value = getattr(args, name)
@@ -42,7 +60,7 @@ def command(args):
     tasks = need("tasks")
     if method == "Base" or method.startswith("L3-"):
         return executable + [
-            str(HERE / "run_l3.py"),
+            str(HERE / "run_vep.py"),
             "--config",
             str(args.config),
             "--tasks",
@@ -150,7 +168,8 @@ def command(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("method", choices=METHODS)
+    p.add_argument("method", type=lambda x: PAPER_METHODS.get(x, x), choices=METHODS,
+        metavar="{" + ",".join(PAPER_METHODS) + "}")
     p.add_argument("--dataset", required=True, choices=["lite", "verified"])
     for key in (
         "config",
@@ -193,11 +212,11 @@ def main():
         or args.skill_k != 3
         or args.evidence != "full"
     ):
-        p.error("the Appendix D arms share L1-AgentTracer, k=3, cutoff=0.30 and 500 steps")
+        p.error("the Appendix D arms share AgenTracer+MRR, k=3, cutoff=0.30 and 500 steps")
     if not args.method.startswith("L1-") and (
         args.cutoff != MAIN_CUTOFF or args.skill_k != 3 or args.evidence != "full"
     ):
-        p.error("skill retrieval and evidence variants require L1")
+        p.error("skill retrieval and evidence variants require MRR")
     if args.dry_run:
         print(json.dumps(cmd))
         return
@@ -212,7 +231,7 @@ def main():
             p.error("recovery cohort must be a non-empty JSON list of unique IDs")
     if args.method in {"AgentTracer", "L1-AgentTracer"}:
         import yaml
-        from mica.error_locator.agentracer import identity
+        from mirca.error_locator.agentracer import identity
 
         cfg = yaml.safe_load(args.config.read_text())["llm"]["agentracer"]
         receipt = args.output_dir / "attribution.json"
@@ -237,10 +256,10 @@ def main():
         [str(HERE.parent), str(HERE), *filter(None, [env.get("PYTHONPATH")])]
     )
     env.update(
-        MICA_FORMAL_SWE="1",
-        MICA_OFFICIAL_TESTSPEC_VALIDATION="1",
-        MICA_REQUIRE_OFFICIAL_INSTANCE_IMAGE="1",
-        MICA_BUILDKIT_VALIDATION="1",
+        MIRCA_FORMAL_SWE="1",
+        MIRCA_OFFICIAL_TESTSPEC_VALIDATION="1",
+        MIRCA_REQUIRE_OFFICIAL_INSTANCE_IMAGE="1",
+        MIRCA_BUILDKIT_VALIDATION="1",
     )
     subprocess.run(cmd, check=True, env=env)
 

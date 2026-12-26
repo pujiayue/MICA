@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import yaml
-from mica.critical_agent.skill_policy import CASE_CUTOFF
+from mirca.critical_agent.skill_policy import CASE_CUTOFF
 
 
 def sha(path):
@@ -111,8 +111,9 @@ def pin_suite(args, monitors):
             record[name] = sha(getattr(args, name))
     record["localizations"] = {key: sha(file) for key, file in monitors.items()}
     record["trajectories"] = trajectories_digest(args.trajectories)
+    storage = {"AgenTracer": "AgentTracer", "LLM-as-Judge": "LLMJudge"}
     record["libraries"] = {
-        key: sources(SimpleNamespace(**vars(args), method="L1-" + key)) for key in monitors
+        key: sources(SimpleNamespace(**vars(args), method="L1-" + storage.get(key, key))) for key in monitors
     }
     path = args.output_dir / "study_inputs.json"
     if args.stage != "run" and not path.exists():

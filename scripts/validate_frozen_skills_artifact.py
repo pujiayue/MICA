@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strictly audit and optionally repair one frozen MICA skills package.
+"""Strictly audit and optionally repair one frozen MIRCA skills package.
 
 The legacy freeze gate proved CA result coverage but only counted memory files.
 That allowed stale failed/rejected trajectories and duplicate task IDs to remain

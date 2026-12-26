@@ -11,9 +11,9 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.run_study import Arm, command, evaluate, options, report, ledger
 from scripts.study_protocol import bind, ids, sha, pin_suite
-from mica.act_agent.trajectory_recorder import TrajectoryRecorder
-from mica.error_locator.agentracer import verify, check_actor
-from mica.evaluation.source_ablation import (
+from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
+from mirca.error_locator.agentracer import verify, check_actor
+from mirca.evaluation.source_ablation import (
     ACTOR,
     ARMS,
     CARD,
@@ -93,15 +93,15 @@ def main():
     a = p.parse_args()
     arms = [Arm(name, cutoff=CASE_CUTOFF) for name in ARMS]
     if a.stage != "plan":
-        pin_suite(a, {"AgentTracer": a.at})
+        pin_suite(a, {"AgenTracer": a.at})
     if a.stage == "report":
-        result = report(a, ["AgentTracer"], arms, single_case=True)
+        result = report(a, ["AgenTracer"], arms, single_case=True)
         print(json.dumps(result, indent=2))
         return
     info, act, task = prepare(a)
     root = a.output_dir
     if a.stage == "run":
-        if os.environ.get("MICA_SERVING_PRECISION") not in {"bf16", "bfloat16"}:
+        if os.environ.get("MIRCA_SERVING_PRECISION") not in {"bf16", "bfloat16"}:
             raise ValueError("confirm bf16 service precision before the run")
         bind(root / "before_replay.json", info)
         measurement = root / "sequence.json"
@@ -129,8 +129,8 @@ def main():
     shared = None
     for arm in arms:
         packet = root / (arm.name + ".json")
-        directory = root / "AgentTracer" / arm.name
-        cmd = command(a, "AgentTracer", a.at, arm, directory, packet)
+        directory = root / "AgenTracer" / arm.name
+        cmd = command(a, "AgenTracer", a.at, arm, directory, packet)
         if a.stage == "plan":
             print(json.dumps(cmd))
         elif a.stage == "eval":

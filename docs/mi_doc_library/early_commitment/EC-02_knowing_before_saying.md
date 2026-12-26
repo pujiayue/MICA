@@ -12,7 +12,7 @@ legacy_error_types: [hallucination, incomplete_plan]
 
 在 Act Agent 开始生成动作之前，通过输入末尾的 hidden state 预测该步骤是否会成功。
 论文发现：CoT 推理的成功/失败在生成前就已编码于最后 1/4 层的 hidden state 中（准确率 60-76%）。
-这为 MICA Critical Agent 提供了"预判失败"而非"事后分析"的能力。
+这为 MIRCA Critical Agent 提供了"预判失败"而非"事后分析"的能力。
 
 ## 触发条件
 

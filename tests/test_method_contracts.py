@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from mica.evaluation.method_contracts import (
+from mirca.evaluation.method_contracts import (
     ANALYSIS_METHODS,
     FORMAL_METHODS,
     HISTORICAL_STORAGE_ALIASES,
@@ -82,7 +82,7 @@ def test_new_l1_variants_differ_only_by_locator(method_id, locator):
 
 
 def test_new_l1_requires_mi_skills_and_forbids_multicandidate():
-    with pytest.raises(ValueError, match="forbids MICA multi-candidate"):
+    with pytest.raises(ValueError, match="forbids MIRCA multi-candidate"):
         validate_new_l1_runtime(
             method_id="L1-AgentTracer", locator="agentracer", mi_enabled=True,
             skills_enabled=True, multi_candidate_enabled=True, memory_enabled=False,
@@ -115,7 +115,7 @@ def test_run_ca_exposes_new_and_old_contracts():
 
 def test_new_l1_critical_agent_path_cannot_relocalize():
     source = (
-        Path(__file__).parents[1] / "mica/critical_agent/critical_agent.py"
+        Path(__file__).parents[1] / "mirca/critical_agent/critical_agent.py"
     ).read_text()
     frozen_path = source.split("def analyze_frozen_location(", 1)[1].split(
         "def analyze_candidates(", 1
@@ -128,7 +128,7 @@ def test_new_l1_critical_agent_path_cannot_relocalize():
 
 def test_new_l1_frozen_analysis_does_not_relocalize():
     source = (
-        Path(__file__).parents[1] / "mica/critical_agent/critical_agent.py"
+        Path(__file__).parents[1] / "mirca/critical_agent/critical_agent.py"
     ).read_text()
     block = source.split("def analyze_frozen_location(", 1)[1].split(
         "def analyze_candidates(", 1

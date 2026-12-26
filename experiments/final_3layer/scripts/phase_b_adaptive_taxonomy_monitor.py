@@ -46,12 +46,12 @@ SDK_ROOT = PROJECT_ROOT / "third_party" / "software-agent-sdk"
 sys.path.insert(0, str(SDK_ROOT / "openhands-sdk"))
 sys.path.insert(0, str(SDK_ROOT / "openhands-tools"))
 
-from mica.evaluation.adaptive_failure_monitor import (  # noqa: E402
+from mirca.evaluation.adaptive_failure_monitor import (  # noqa: E402
     AdaptiveFailureRuntimeMonitor,
     AdaptiveFailureTaxonomy,
     canonical_id_sha256,
 )
-from mica.evaluation.dual_agent_runner import DualAgentConfig, DualAgentRunner  # noqa: E402
+from mirca.evaluation.dual_agent_runner import DualAgentConfig, DualAgentRunner  # noqa: E402
 from run_ca_rewind_loop import (  # noqa: E402
     cleanup_workspace as _formal_cleanup_workspace,
     prepare_workspace as _formal_prepare_workspace,
@@ -242,7 +242,7 @@ def _fetch_commit(repo: Path, commit: str, env: dict[str, str]) -> None:
 
 
 def _prepare_workspace(task: dict[str, Any]) -> tuple[Path, Path]:
-    if os.environ.get("MICA_FORMAL_IMAGE_WORKSPACE", "0") == "1":
+    if os.environ.get("MIRCA_FORMAL_IMAGE_WORKSPACE", "0") == "1":
         worktree = Path(
             _formal_prepare_workspace(
                 repo=str(task["repo"]),
@@ -366,7 +366,7 @@ def _prepare_workspace(task: dict[str, Any]) -> tuple[Path, Path]:
 
 
 def _cleanup_workspace(base_repo: Path, worktree: Path) -> None:
-    if os.environ.get("MICA_FORMAL_IMAGE_WORKSPACE", "0") == "1":
+    if os.environ.get("MIRCA_FORMAL_IMAGE_WORKSPACE", "0") == "1":
         _formal_cleanup_workspace(str(worktree))
         return
     if base_repo == worktree:
@@ -648,7 +648,7 @@ def main() -> int:
         worktree: Path | None = None
         try:
             base_repo, worktree = _prepare_workspace(task)
-            # Isolate this comparison arm from MICA skills/MI.  ActAgent's
+            # Isolate this comparison arm from MIRCA skills/MI.  ActAgent's
             # legacy default is skills_evolution.enabled=True when the key is
             # absent, so this must be explicit rather than relying on config.
             act_config = dict(config["llm"]["act_agent"])

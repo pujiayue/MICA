@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from mica.evaluation.adaptive_failure_monitor import (
+from mirca.evaluation.adaptive_failure_monitor import (
     AdaptiveFailureRuntimeMonitor,
     AdaptiveFailureTaxonomy,
     canonical_id_sha256,

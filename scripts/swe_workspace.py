@@ -4,13 +4,13 @@ from pathlib import Path
 import subprocess
 
 def route_existing_official_image(image):
-    os.environ.setdefault("DOCKER_HOST", os.getenv("MICA_DOCKER_HOST", "unix:///var/run/docker.sock"))
+    os.environ.setdefault("DOCKER_HOST", os.getenv("MIRCA_DOCKER_HOST", "unix:///var/run/docker.sock"))
     return "configured_docker", {}
 
-RUNTIME_PREFIX = os.environ.get("MICA_RUNTIME_TAG_PREFIX", "43376f1-7645fe5")
+RUNTIME_PREFIX = os.environ.get("MIRCA_RUNTIME_TAG_PREFIX", "43376f1-7645fe5")
 AGENT_OCI_RECORD_ROOT = Path(
-    os.environ.get("MICA_AGENT_OCI_RECORD_ROOT", "")
-) if os.environ.get("MICA_AGENT_OCI_RECORD_ROOT") else None
+    os.environ.get("MIRCA_AGENT_OCI_RECORD_ROOT", "")
+) if os.environ.get("MIRCA_AGENT_OCI_RECORD_ROOT") else None
 AGENT_IMAGE = os.environ.get(
     "OPENHANDS_EVAL_AGENT_SERVER_IMAGE", "ghcr.io/openhands/eval-agent-server"
 )

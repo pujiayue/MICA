@@ -52,7 +52,7 @@ index:
     - doc_id: CI-01
       path: context_ignorance/CI-01_pms_probe.md
       method: PMS (Probability Mass Shift)
-      paper: "MICA 内部"
+      paper: "MIRCA 内部"
       compute_cost: 2
       probes: [get_logits_entropy, get_attention_to_goal]
       priority: 2
@@ -68,7 +68,7 @@ index:
     - doc_id: GD-01
       path: goal_drift/GD-01_cka_cross_step.md
       method: 步间 CKA 表示漂移分析
-      paper: "MICA 内部"
+      paper: "MIRCA 内部"
       compute_cost: 2
       probes: [get_hidden_state_norm, get_attention_to_goal]
       priority: 1
@@ -93,7 +93,7 @@ index:
     - doc_id: RC-01
       path: representation_collapse/RC-01_effective_rank.md
       method: 有效秩监测 + 步间范数变化
-      paper: "MICA 内部"
+      paper: "MIRCA 内部"
       compute_cost: 1
       probes: [get_hidden_state_norm, get_logits_entropy]
       priority: 1

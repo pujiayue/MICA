@@ -2,15 +2,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from mica.act_agent.trajectory_recorder import TrajectoryMeta, TrajectoryStep
-from mica.evaluation.feedback_baselines import (
+from mirca.act_agent.trajectory_recorder import TrajectoryMeta, TrajectoryStep
+from mirca.evaluation.feedback_baselines import (
     HistoricalDirectProvider,
     LLMJudgeFeedbackProvider,
     build_feedback_provider,
     same_model_feedback_config,
 )
-from mica.error_locator.tracerv2_locator import TracerV2Locator
-from mica.critical_agent.critical_agent import AnalysisResult
+from mirca.error_locator.tracerv2_locator import TracerV2Locator
+from mirca.critical_agent.critical_agent import AnalysisResult
 from scripts.run_ca_rewind_loop import (
     build_replay_engine,
     load_task_metadata,

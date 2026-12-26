@@ -51,8 +51,8 @@ from urllib.request import ProxyHandler, Request, build_opener
 import yaml
 
 HOST_REPO_CACHE = os.environ.get(
-    "MICA_REPO_CACHE",
-    str(Path.home() / ".cache" / "mica" / "swebench_repos"),
+    "MIRCA_REPO_CACHE",
+    str(Path.home() / ".cache" / "mirca" / "swebench_repos"),
 )
 _clone_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
 WORKSPACE_VALIDATION_PROTOCOL = "official_instance_image_v1"
@@ -66,8 +66,8 @@ _SDK_ROOT = PROJECT_ROOT / "third_party" / "software-agent-sdk"
 sys.path.insert(0, str(_SDK_ROOT / "openhands-sdk"))
 sys.path.insert(0, str(_SDK_ROOT / "openhands-tools"))
 
-from mica.critical_agent.skill_policy import MAIN_CUTOFF
-from mica.evaluation.method_contracts import FORMAL_METHODS, NEW_L1_LOCATORS
+from mirca.critical_agent.skill_policy import MAIN_CUTOFF
+from mirca.evaluation.method_contracts import FORMAL_METHODS, NEW_L1_LOCATORS
 
 for _pvar in ("all_proxy", "ALL_PROXY", "http_proxy", "HTTP_PROXY",
               "https_proxy", "HTTPS_PROXY"):
@@ -119,7 +119,7 @@ def _health_supports_direct_probe(
         and probe_kind in {"attention", "hidden_state"}
     )
     return bool(
-        health.get("service") == "mica-real-mi-hook"
+        health.get("service") == "mirca-real-mi-hook"
         and health.get("evidence") == "direct_model_internal"
         and (observed_probe == probe_kind or same_combined_endpoint)
     )
@@ -161,7 +161,7 @@ def _dind_runtime_lock():
     their existing concurrency. LLM diagnosis and generation remain parallel;
     only calls that actively occupy the shared DinD/BuildKit daemon are gated.
     """
-    lock_path = os.environ.get("MICA_DIND_RUNTIME_LOCK", "").strip()
+    lock_path = os.environ.get("MIRCA_DIND_RUNTIME_LOCK", "").strip()
     if not lock_path:
         yield
         return
@@ -178,7 +178,7 @@ def _dind_runtime_lock():
 # cannot match and kill the outer loop process.
 try:
     from setproctitle import setproctitle as _setproctitle
-    _setproctitle("mica_orchestrator")
+    _setproctitle("mirca_orchestrator")
 except Exception:
     pass
 
@@ -394,7 +394,7 @@ def _aggregate_deltas(ca, existing: str, deltas: list[str],
 
 
 def _layer3_accumulate(ca, error_type, principle, tip_category, task_id,source_case):
-    from mica.critical_agent.verified_support import support
+    from mirca.critical_agent.verified_support import support
     skill=ca.skills.get_skill(FEEDBACK_SKILL_ID)
     if not skill or source_case.get("task_id")!=task_id:
         raise ValueError("missing feedback skill or source")
@@ -502,7 +502,7 @@ def _instance_image_candidates(instance_id: str) -> tuple[str, ...]:
     # from the two historical prefixes above.  Admit that exact local tag only
     # when an explicit record root is configured; _local_instance_image still
     # performs inspect-only checks and never pulls from a registry.
-    record_root = os.environ.get("MICA_AGENT_OCI_RECORD_ROOT", "")
+    record_root = os.environ.get("MIRCA_AGENT_OCI_RECORD_ROOT", "")
     if record_root:
         record = Path(record_root) / f"{instance_id}.digest"
         if record.is_file():
@@ -522,10 +522,10 @@ def _local_instance_image(instance_id: str) -> str | None:
             timeout=30,
         ).returncode == 0:
             return image
-    if os.environ.get("MICA_AUTO_RESTORE_AGENT_IMAGE", "0") == "1":
+    if os.environ.get("MIRCA_AUTO_RESTORE_AGENT_IMAGE", "0") == "1":
         record_root = Path(
             os.environ.get(
-                "MICA_AGENT_OCI_RECORD_ROOT",
+                "MIRCA_AGENT_OCI_RECORD_ROOT",
                 "runtime/oci/records",
             )
         )
@@ -538,7 +538,7 @@ def _local_instance_image(instance_id: str) -> str | None:
             marker = "-sweb.eval.x86_64."
             prefix = tag.split(marker, 1)[0] if marker in tag else ""
             select_root = Path(
-                os.environ.get("MICA_RESTORE_SELECT_ROOT", "/dev/shm/mica-rewind-select")
+                os.environ.get("MIRCA_RESTORE_SELECT_ROOT", "/dev/shm/mirca-rewind-select")
             )
             select_root.mkdir(parents=True, exist_ok=True)
             select = select_root / f"{instance_id}.{os.getpid()}.{uuid.uuid4().hex}.txt"
@@ -556,11 +556,11 @@ def _local_instance_image(instance_id: str) -> str | None:
                         # configured it already protects the entire restore;
                         # retain standalone restore locking otherwise.
                         "RESTORE_MANAGE_LOCKS": (
-                            "0" if os.environ.get("MICA_DIND_RUNTIME_LOCK", "").strip()
+                            "0" if os.environ.get("MIRCA_DIND_RUNTIME_LOCK", "").strip()
                             else "1"
                         ),
                         "RESTORE_RUNTIME_LOCK": os.environ.get(
-                            "MICA_DIND_RUNTIME_LOCK",
+                            "MIRCA_DIND_RUNTIME_LOCK",
                             "runtime/locks/docker.lock",
                         ),
                         # The restore script serializes Docker imports with
@@ -569,7 +569,7 @@ def _local_instance_image(instance_id: str) -> str | None:
                         # for the entire eval timeout; allow the deployment
                         # to opt back into strict runtime blocking if needed.
                         "RESTORE_BLOCK_ACTIVE_RUNTIME": os.environ.get(
-                            "MICA_RESTORE_BLOCK_ACTIVE_RUNTIME", "0"
+                            "MIRCA_RESTORE_BLOCK_ACTIVE_RUNTIME", "0"
                         ),
                     }
                 )
@@ -616,11 +616,11 @@ def _workspace_from_persistent_oci(
     source of truth, so applying its layers directly to ``/testbed`` produces
     the same checkout without mutating or waiting for DinD.
     """
-    if os.environ.get("MICA_DIRECT_OCI_TESTBED", "0") != "1":
+    if os.environ.get("MIRCA_DIRECT_OCI_TESTBED", "0") != "1":
         return None
     record_root = Path(
         os.environ.get(
-            "MICA_AGENT_OCI_RECORD_ROOT",
+            "MIRCA_AGENT_OCI_RECORD_ROOT",
             "runtime/oci/records",
         )
     )
@@ -738,7 +738,7 @@ def _workspace_from_persistent_oci(
 def _wait_for_docker_ready(timeout_s: int | None = None) -> bool:
     """Wait for a replaced DinD sidecar to accept requests."""
     if timeout_s is None:
-        timeout_s = int(os.environ.get("MICA_DIND_READY_TIMEOUT", "300"))
+        timeout_s = int(os.environ.get("MIRCA_DIND_READY_TIMEOUT", "300"))
     deadline = time.monotonic() + max(1, timeout_s)
     while time.monotonic() < deadline:
         try:
@@ -800,12 +800,12 @@ def _workspace_from_local_image(
     with _dind_runtime_lock():
         image = _local_instance_image(instance_id)
     workspace_attempts = max(
-        1, int(os.environ.get("MICA_DOCKER_WORKSPACE_ATTEMPTS", "6"))
+        1, int(os.environ.get("MIRCA_DOCKER_WORKSPACE_ATTEMPTS", "6"))
     )
-    if image is None and os.environ.get("MICA_AUTO_RESTORE_AGENT_IMAGE", "0") == "1":
+    if image is None and os.environ.get("MIRCA_AUTO_RESTORE_AGENT_IMAGE", "0") == "1":
         record_root = Path(
             os.environ.get(
-                "MICA_AGENT_OCI_RECORD_ROOT",
+                "MIRCA_AGENT_OCI_RECORD_ROOT",
                 "runtime/oci/records",
             )
         )
@@ -830,10 +830,10 @@ def _workspace_from_local_image(
     container = ""
     try:
         worktree.mkdir(parents=True, exist_ok=False)
-        if os.environ.get("MICA_BUILDKIT_ONLY", "0") == "1":
+        if os.environ.get("MIRCA_BUILDKIT_ONLY", "0") == "1":
             created = subprocess.CompletedProcess(
                 args=["docker", "create"], returncode=125,
-                stdout="", stderr="containers/create disabled by MICA_BUILDKIT_ONLY",
+                stdout="", stderr="containers/create disabled by MIRCA_BUILDKIT_ONLY",
             )
         else:
             created = subprocess.run(
@@ -942,7 +942,7 @@ def _validate_patch_with_buildkit(
     for old development jobs.
     """
     use_official_testspec = os.environ.get(
-        "MICA_OFFICIAL_TESTSPEC_VALIDATION", "1"
+        "MIRCA_OFFICIAL_TESTSPEC_VALIDATION", "1"
     ) == "1"
     test_spec = None
     if use_official_testspec:
@@ -969,8 +969,8 @@ def _validate_patch_with_buildkit(
     token = uuid.uuid4().hex
     root = Path(
         os.environ.get(
-            "MICA_VALIDATION_TMP",
-            str(Path.home() / ".cache" / "mica" / "validation_tmp"),
+            "MIRCA_VALIDATION_TMP",
+            str(Path.home() / ".cache" / "mirca" / "validation_tmp"),
         )
     ) / f"buildkit-{token}"
     context = root / "context"
@@ -1000,7 +1000,7 @@ def _validate_patch_with_buildkit(
 
     runner = f"""#!/bin/bash
 set -uo pipefail
-artifact=/tmp/mica-validation
+artifact=/tmp/mirca-validation
 mkdir -p "$artifact"
 cd /testbed
 git config core.fileMode false
@@ -1044,7 +1044,7 @@ exit 0
         "COPY run.sh /tmp/run.sh\n"
         "RUN /bin/bash /tmp/run.sh\n"
         "FROM scratch AS export\n"
-        "COPY --from=validation /tmp/mica-validation/ /\n",
+        "COPY --from=validation /tmp/mirca-validation/ /\n",
         encoding="utf-8",
     )
     fallback_transport = ""
@@ -1064,7 +1064,7 @@ exit 0
             completed = subprocess.CompletedProcess(
                 args=["docker", "build"], returncode=125, stdout="",
                 stderr=(
-                    "MICA_KEYRING_PREFLIGHT: per-UID session-key quota is full; "
+                    "MIRCA_KEYRING_PREFLIGHT: per-UID session-key quota is full; "
                     "skip BuildKit and use the audited no-new-keyring fallback"
                 ),
             )
@@ -1110,7 +1110,7 @@ exit 0
                 "RUN /bin/bash /tmp/run.sh\n",
                 encoding="utf-8",
             )
-            tag = f"mica-validation-no-keyring:{token}"
+            tag = f"mirca-validation-no-keyring:{token}"
             container = ""
             fallback_env = dict(os.environ)
             fallback_env["DOCKER_BUILDKIT"] = "0"
@@ -1136,7 +1136,7 @@ exit 0
                             copied = subprocess.run(
                                 [
                                     "docker", "cp",
-                                    f"{container}:/tmp/mica-validation/.",
+                                    f"{container}:/tmp/mirca-validation/.",
                                     str(artifacts),
                                 ],
                                 capture_output=True, text=True, timeout=600,
@@ -1152,7 +1152,7 @@ exit 0
                         else copied.returncode
                     ),
                     stdout=(
-                        "[MICA validation transport fallback: "
+                        "[MIRCA validation transport fallback: "
                         "legacy_docker_no_new_keyring]\n"
                         + built.stdout + copied.stdout
                     ),
@@ -1202,7 +1202,7 @@ exit 0
 
                 prediction = {
                     "instance_id": str(task_meta.get("instance_id") or ""),
-                    "model_name_or_path": "mica-rewind-intermediate-validation",
+                    "model_name_or_path": "mirca-rewind-intermediate-validation",
                     "model_patch": patch,
                 }
                 report = get_eval_report(
@@ -1255,8 +1255,8 @@ def validate_patch_in_instance_image(
         return False, "NO_PATCH: fresh rewind workspace is unchanged", False
 
     if (
-        os.environ.get("MICA_BUILDKIT_VALIDATION", "0") == "1"
-        or os.environ.get("MICA_BUILDKIT_ONLY", "0") == "1"
+        os.environ.get("MIRCA_BUILDKIT_VALIDATION", "0") == "1"
+        or os.environ.get("MIRCA_BUILDKIT_ONLY", "0") == "1"
     ):
         return _validate_patch_with_buildkit(
             image, patch, test_patch, fail_to_pass, pass_to_pass, task_meta
@@ -1265,8 +1265,8 @@ def validate_patch_in_instance_image(
     container = ""
     temporary_root = Path(
         os.environ.get(
-            "MICA_VALIDATION_TMP",
-            str(Path.home() / ".cache" / "mica" / "validation_tmp"),
+            "MIRCA_VALIDATION_TMP",
+            str(Path.home() / ".cache" / "mirca" / "validation_tmp"),
         )
     )
     temporary_root.mkdir(parents=True, exist_ok=True)
@@ -1286,16 +1286,16 @@ def validate_patch_in_instance_image(
             ["docker", "start", container], check=True, capture_output=True, timeout=120,
         )
         subprocess.run(
-            ["docker", "cp", str(patch_path), f"{container}:/tmp/mica.patch"],
+            ["docker", "cp", str(patch_path), f"{container}:/tmp/mirca.patch"],
             check=True, capture_output=True, timeout=120,
         )
-        apply_parts = ["cd /testbed", "git apply --whitespace=nowarn /tmp/mica.patch"]
+        apply_parts = ["cd /testbed", "git apply --whitespace=nowarn /tmp/mirca.patch"]
         if test_patch:
             subprocess.run(
-                ["docker", "cp", str(test_patch_path), f"{container}:/tmp/mica.test.patch"],
+                ["docker", "cp", str(test_patch_path), f"{container}:/tmp/mirca.test.patch"],
                 check=True, capture_output=True, timeout=120,
             )
-            apply_parts.append("git apply --whitespace=nowarn /tmp/mica.test.patch")
+            apply_parts.append("git apply --whitespace=nowarn /tmp/mirca.test.patch")
         quoted_ftp = " ".join(shlex.quote(str(value)) for value in (fail_to_pass or []))
         quoted_ptp = " ".join(shlex.quote(str(value)) for value in (pass_to_pass or [])[:50])
         activate = (
@@ -1314,7 +1314,7 @@ def validate_patch_in_instance_image(
         output = (evaluated.stdout + evaluated.stderr)[-4000:]
         return evaluated.returncode == 0, output, False
     except (subprocess.SubprocessError, OSError) as exc:
-        if os.environ.get("MICA_BUILDKIT_VALIDATION", "0") == "1":
+        if os.environ.get("MIRCA_BUILDKIT_VALIDATION", "0") == "1":
             return _validate_patch_with_buildkit(
                 image, patch, test_patch, fail_to_pass, pass_to_pass
             )
@@ -1346,11 +1346,11 @@ def prepare_workspace(
     )
     if image_workspace is not None:
         return image_workspace
-    if os.environ.get("MICA_REQUIRE_OFFICIAL_INSTANCE_IMAGE", "0") == "1":
+    if os.environ.get("MIRCA_REQUIRE_OFFICIAL_INSTANCE_IMAGE", "0") == "1":
         expected = _instance_image_candidates(instance_id)[0] if instance_id else "(missing instance_id)"
         raise RuntimeError(
             "MISSING_OFFICIAL_INSTANCE_IMAGE: " + expected
-            + "; formal MICA runs forbid host-repository fallback"
+            + "; formal MIRCA runs forbid host-repository fallback"
         )
 
     repo_name = repo.split("/")[-1]
@@ -1477,7 +1477,7 @@ def load_task_metadata(
     additional_files: list[str] | None = None,
 ) -> dict[str, dict]:
     # Production starts this script from the repository root, so a relative
-    # "data" path loads zero metadata. Always default to mica_project/data.
+    # "data" path loads zero metadata. Always default to mirca_project/data.
     data_root = Path(data_dir) if data_dir is not None else PROJECT_ROOT / "data"
     tasks: dict[str, dict] = {}
     for name in ("swebench_lite_tasks.json", "swebench_verified_tasks.json"):
@@ -1540,7 +1540,7 @@ class RewindLoopResult:
     mi_doc_ids: list[str] = field(default_factory=list)
     candidate_analyses: list[dict] = field(default_factory=list)
     analysis_proposal: dict = field(default_factory=dict)
-    feedback_method: str = "mica_ca"
+    feedback_method: str = "mirca_ca"
     feedback_model: str = ""
     agentracer_identity: dict = field(default_factory=dict)
     attribution_input_sha256: str = ""
@@ -1592,11 +1592,11 @@ def current_serving_provenance(cfg: dict) -> dict:
         "endpoint": base_url,
         "served_model_id": "",
         "model_root": "",
-        "precision": str(os.environ.get("MICA_SERVING_PRECISION", "")).lower(),
-        "tensor_parallel_size": os.environ.get("MICA_SERVING_TP_SIZE", ""),
+        "precision": str(os.environ.get("MIRCA_SERVING_PRECISION", "")).lower(),
+        "tensor_parallel_size": os.environ.get("MIRCA_SERVING_TP_SIZE", ""),
         "physical_gpus": [
             int(value)
-            for value in os.environ.get("MICA_ACT_PHYSICAL_GPUS", "").split(",")
+            for value in os.environ.get("MIRCA_ACT_PHYSICAL_GPUS", "").split(",")
             if value.strip().isdigit()
         ],
         "error": "",
@@ -1829,12 +1829,12 @@ def build_locator(cfg: dict, locator_type: str = "direct_llm_v2", use_strong_loc
     strong_cfg = {
         "model": _strong_raw.get("model") or _el_raw.get("model", "Qwen3.6-35B-A3B"),
         "base_url": (
-            os.environ.get("MICA_STRONG_BASE_URL")
+            os.environ.get("MIRCA_STRONG_BASE_URL")
             or _strong_raw.get("base_url")
             or _el_raw.get("base_url", "http://localhost:8000/v1")
         ),
         "api_key": (
-            os.environ.get("MICA_STRONG_API_KEY")
+            os.environ.get("MIRCA_STRONG_API_KEY")
             or _strong_raw.get("api_key")
             or _el_raw.get("api_key", "local-placeholder")
         ),
@@ -1843,21 +1843,21 @@ def build_locator(cfg: dict, locator_type: str = "direct_llm_v2", use_strong_loc
     }
 
     if locator_type == "llm_judge":
-        from mica.evaluation.feedback_baselines import build_feedback_provider
+        from mirca.evaluation.feedback_baselines import build_feedback_provider
 
         provider = build_feedback_provider(
             "llm_judge", cfg.get("llm", {}).get("act_agent", {})
         )
         return _FeedbackProviderLocatorAdapter(provider)
     if locator_type == "tracerv2":
-        from mica.error_locator.tracerv2_locator import TracerV2Locator
+        from mirca.error_locator.tracerv2_locator import TracerV2Locator
         locator_cfg["max_tokens"] = 1024
         inner = TracerV2Locator(locator_cfg)
-        print("[INFO] Locator: TracerV2 (MICA direct attribution)")
+        print("[INFO] Locator: TracerV2 (MIRCA direct attribution)")
         return _LocatorAdapter(inner, locator_type)
     elif locator_type == "multi_candidate":
-        from mica.error_locator.multi_candidate_locator import MultiCandidateLocator
-        from mica.error_locator.error_type_classifier import ErrorTypeClassifier
+        from mirca.error_locator.multi_candidate_locator import MultiCandidateLocator
+        from mirca.error_locator.error_type_classifier import ErrorTypeClassifier
         phase1_cfg = {**locator_cfg, "max_tokens": 1024}
         phase2_cfg = {**locator_cfg, "max_tokens": 512}
         phase1 = MultiCandidateLocator(phase1_cfg)
@@ -1867,8 +1867,8 @@ def build_locator(cfg: dict, locator_type: str = "direct_llm_v2", use_strong_loc
     elif locator_type == "multi_candidate_mi":
         # Phase-1 使用强模型（GPT-5.5）召回 4-6 候选步骤
         # Phase-2 走本地 error_locator 做 MI 分析（ErrorTypeClassifier）
-        from mica.error_locator.multi_candidate_locator import MultiCandidateLocator
-        from mica.error_locator.error_type_classifier import ErrorTypeClassifier
+        from mirca.error_locator.multi_candidate_locator import MultiCandidateLocator
+        from mirca.error_locator.error_type_classifier import ErrorTypeClassifier
         phase1_cfg = {**strong_cfg, "max_tokens": strong_cfg.get("max_tokens", 2048)}
         phase2_cfg = {**locator_cfg, "max_tokens": 512}
         phase1 = MultiCandidateLocator(phase1_cfg)
@@ -1889,15 +1889,15 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
                          require_real_mi_hooks: bool = False,
                          skill_retrieval_top_k: int = 0,
                          require_faiss_skills: bool = False):
-    from mica.critical_agent.critical_agent import CriticalAgent
-    from mica.critical_agent.skill_manager import SkillManager
-    from mica.critical_agent.knowledge_base import MIKnowledgeBase
-    from mica.critical_agent.contrastive_memory import ContrastiveMemory
-    from mica.probes.base_probe import ProbeToolRegistry
-    from mica.skills.gep_bridge import GEPRuntime
+    from mirca.critical_agent.critical_agent import CriticalAgent
+    from mirca.critical_agent.skill_manager import SkillManager
+    from mirca.critical_agent.knowledge_base import MIKnowledgeBase
+    from mirca.critical_agent.contrastive_memory import ContrastiveMemory
+    from mirca.probes.base_probe import ProbeToolRegistry
+    from mirca.skills.gep_bridge import GEPRuntime
 
     probes = ProbeToolRegistry()
-    _hook_dir = os.environ.get("MICA_VLLM_HOOK_PATH", "vLLM-Hook")
+    _hook_dir = os.environ.get("MIRCA_VLLM_HOOK_PATH", "vLLM-Hook")
     _llm_cfg = cfg.get("llm", {}).get("act_agent", {})
     _model_name = _strip_openai_provider(
         _llm_cfg.get("model", "Qwen3.6-35B-A3B")
@@ -1912,7 +1912,7 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
         "hs_hook_server_url":   _probes_cfg.get("hs_hook_server_url", ""),
         "require_direct_internal_hooks": bool(require_real_mi_hooks),
     }
-    frozen_mi_cache = os.environ.get("MICA_FROZEN_MI_CACHE", "").strip()
+    frozen_mi_cache = os.environ.get("MIRCA_FROZEN_MI_CACHE", "").strip()
     if require_real_mi_hooks:
         import json as _json
         import urllib.request as _urlrequest
@@ -1922,7 +1922,7 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
             else _model_name
         )
         if frozen_mi_cache:
-            from mica.probes.frozen_probe_cache import validate_frozen_probe_cache
+            from mirca.probes.frozen_probe_cache import validate_frozen_probe_cache
 
             validate_frozen_probe_cache(
                 frozen_mi_cache,
@@ -1981,9 +1981,9 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
                         f"expected={expected_model_path!r} observed={observed_model_path!r}"
                     )
     try:
-        from mica.probes.attention_probe import AttentionProbe
-        from mica.probes.logits_probe import LogitsEntropyProbe
-        from mica.probes.hidden_state_probe import HiddenStateProbe
+        from mirca.probes.attention_probe import AttentionProbe
+        from mirca.probes.logits_probe import LogitsEntropyProbe
+        from mirca.probes.hidden_state_probe import HiddenStateProbe
         probes.register(AttentionProbe(hook_dir=_hook_dir, model_name=_model_name,
                                        config=_probe_config))
         probes.register(LogitsEntropyProbe(hook_dir=_hook_dir, model_name=_model_name,
@@ -2009,10 +2009,10 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
         if skill_retrieval_top_k not in (1, 3, 5, 7):
             raise ValueError("invalid k")
         try:
-            from mica.critical_agent.frozen_skill_retriever import (
+            from mirca.critical_agent.frozen_skill_retriever import (
                 FrozenDiagnosticSkillRetriever,
             )
-            from mica.skills.embedding_service import make_embedding_service
+            from mirca.skills.embedding_service import make_embedding_service
 
             frozen_skill_retriever = FrozenDiagnosticSkillRetriever(
                 sm.list_skills(), make_embedding_service(mock=False)
@@ -2052,7 +2052,7 @@ def build_critical_agent(cfg: dict, skills_dir: str, library_path: str | None,
         contrastive_memory=cm,
         judge_config=judge_cfg,
         log_dir=os.environ.get(
-            "MICA_PHASE_LOG_DIR",
+            "MIRCA_PHASE_LOG_DIR",
             "artifacts/logs/ca_rewind",
         ),
         gep_runtime=gep,
@@ -2067,7 +2067,7 @@ def build_replay_engine(
     rewind_temperature: float | None = None,
     act_max_iterations: int | None = None,
 ):
-    from mica.act_agent.replay_engine import StepLevelReplayEngine
+    from mirca.act_agent.replay_engine import StepLevelReplayEngine
     llm_cfg = cfg.get("llm", {}).get("act_agent", {})
     engine_cfg = {
         "model": llm_cfg.get("model", "Qwen3.6-35B-A3B"),
@@ -2131,7 +2131,7 @@ def collect_failures(traj_dir: str, limit: int | None, start: int = 0,
                       this set (used with --task-file to restrict to a specific
                       task set).
     """
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
     all_failures = []
     for fp in sorted(Path(traj_dir).glob("*.jsonl")):
         try:
@@ -2385,7 +2385,7 @@ def process_one(
         error_step_id="",
         error_step_index=-1,
         locate_reason="",
-        feedback_method=getattr(feedback_provider, "name", "mica_ca"),
+        feedback_method=getattr(feedback_provider, "name", "mirca_ca"),
         feedback_model=getattr(feedback_provider, "model", ""),
         diagnostic_reused=cached_diagnosis is not None,
         diagnostic_source=str(
@@ -2441,7 +2441,7 @@ def process_one(
         elif feedback_provider is not None:
             baseline_attr = feedback_provider.analyze(meta, steps)
             if result.feedback_method == "agentracer_pair_v1":
-                from mica.error_locator.agentracer import digest
+                from mirca.error_locator.agentracer import digest
                 result.agentracer_identity = feedback_provider.identity
                 result.attribution_input_sha256 = digest(meta,steps)
                 result.locator_raw_output = baseline_attr.raw_output
@@ -2454,7 +2454,7 @@ def process_one(
             localization = None
             new_l1_contract = method_contract in NEW_L1_LOCATORS
             if new_l1_contract:
-                from mica.evaluation.localized_redo import (
+                from mirca.evaluation.localized_redo import (
                     FrozenLocalizationResult,
                     assert_reused_pure_localization,
                     freeze_localization,
@@ -2644,7 +2644,7 @@ def process_one(
         try:
             if method_contract in NEW_L1_LOCATORS:
                 if all_candidates:
-                    raise AssertionError("new L1 cannot receive MICA candidate lists")
+                    raise AssertionError("new L1 cannot receive MIRCA candidate lists")
                 localization_step_id = result.error_step_id
                 localization_step_index = result.error_step_index
                 analysis = _call_llm_with_retry(
@@ -2752,7 +2752,7 @@ def process_one(
                 ),
             )
             if method_contract in NEW_L1_LOCATORS:
-                from mica.evaluation.localized_redo import (
+                from mirca.evaluation.localized_redo import (
                     FrozenLocalizationResult,
                     RedoEvidence,
                     SkillMatch,
@@ -2807,7 +2807,7 @@ def process_one(
                     "diagnosis_seconds":time.time()-t0}
                 frozen_redo_evidence = evidence
                 if getattr(ca,"source_ablation",None):
-                    from mica.evaluation.source_ablation import case_feedback
+                    from mirca.evaluation.source_ablation import case_feedback
                     feedback=case_feedback(localization,evidence,analysis.source_evidence)
                 else:
                     feedback = compose_redo_feedback(
@@ -2846,7 +2846,7 @@ def process_one(
     pass_to_pass = list(_ptp) if _ptp else None
     test_patch = (task_meta or {}).get("test_patch") or None
 
-    if not fail_to_pass or not _repo or not _commit or (os.environ.get("MICA_FORMAL_SWE") and (
+    if not fail_to_pass or not _repo or not _commit or (os.environ.get("MIRCA_FORMAL_SWE") and (
             not test_patch or not task_meta.get("version") or
             not any(task_meta.get(key) is not None for key in ("PASS_TO_PASS","pass_to_pass")))):
         result.error = "Infrastructure: incomplete SWE-bench task or official TestSpec metadata"
@@ -2903,7 +2903,7 @@ def process_one(
         # continuation_msg = prefix summary + CA mechanistic explanation
         # workspace_override = fresh worktree at base_commit
         try:
-            from mica.act_agent.instance_tools import instance_tools
+            from mirca.act_agent.instance_tools import instance_tools
             sandbox_state.prefix_steps = earlier_prefix + list(sandbox_state.prefix_steps)
             with instance_tools(task_id,_commit,workspace,output_traj_dir/"instance.jsonl",sandbox_state.prefix_steps) as box:
                 task_result = replay_engine.inject_and_continue(
@@ -3142,7 +3142,7 @@ def process_one(
                 result.final_failure_reason = "feedback_retry"
                 continue
             try:
-                from mica.act_agent.trajectory_recorder import TrajectoryRecorder
+                from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
                 retry_meta, retry_steps = TrajectoryRecorder.load(new_traj_path)
                 retry_attr = feedback_provider.analyze(
                     retry_meta,
@@ -3211,7 +3211,7 @@ def process_one(
                         feedback_skill_content=None,
                     ),
                 )
-            from mica.evaluation.localized_redo import (
+            from mirca.evaluation.localized_redo import (
                 FrozenLocalizationResult,
                 compose_redo_feedback,
             )
@@ -3575,7 +3575,7 @@ def main():
         args.feedback_baseline or args.no_mi or args.no_skill_evol or args.freeze_skills
     ):
         ap.error(
-            "--training-mode requires MICA analysis with writable skills; remove "
+            "--training-mode requires MIRCA analysis with writable skills; remove "
             "feedback/no-mi/no-skill/freeze options"
         )
     if args.ground_truth_assisted_training_retry:
@@ -3634,7 +3634,7 @@ def main():
     if args.require_faiss_skills and args.skill_retrieval_top_k not in (1, 3, 5, 7):
         ap.error("--require-faiss-skills requires an allowed retrieval depth")
     if args.method_contract in {"formal_l1", "old_L1"}:
-        from mica.evaluation.method_contracts import validate_old_l1_runtime
+        from mirca.evaluation.method_contracts import validate_old_l1_runtime
 
         try:
             validate_old_l1_runtime(
@@ -3648,7 +3648,7 @@ def main():
         if not args.freeze_skills or not args.require_faiss_skills:
             ap.error("old_L1 requires --freeze-skills and --require-faiss-skills")
     if args.method_contract in NEW_L1_LOCATORS:
-        from mica.evaluation.method_contracts import validate_new_l1_runtime
+        from mirca.evaluation.method_contracts import validate_new_l1_runtime
 
         try:
             validate_new_l1_runtime(
@@ -3668,7 +3668,7 @@ def main():
         and args.method_contract not in {"formal_l1", "old_L1"}
         and not args.training_mode
     ):
-        ap.error("MICA candidate generation/scoring is available only to old_L1")
+        ap.error("MIRCA candidate generation/scoring is available only to old_L1")
     if args.method_contract == "analysis_direct_feedback_rewind" and not args.no_mi:
         ap.error("analysis_direct_feedback_rewind requires --no-mi")
     if args.method_contract in {
@@ -3680,7 +3680,7 @@ def main():
     cfg = load_config(args.config)
     mi_calibration: dict[str, Any] = {}
     if args.mi_calibration:
-        from mica.evaluation.localized_redo import load_frozen_mi_calibration
+        from mirca.evaluation.localized_redo import load_frozen_mi_calibration
 
         try:
             mi_calibration = load_frozen_mi_calibration(args.mi_calibration)
@@ -3731,7 +3731,7 @@ def main():
                         retryable_ca_failure = bool(
                             resume_row.get("ca_analysis_failed")
                         )
-                        from mica.evaluation.training_retry_policy import (
+                        from mirca.evaluation.training_retry_policy import (
                             has_structured_infrastructure_failure,
                         )
                         retryable_infrastructure_failure = (
@@ -3749,7 +3749,7 @@ def main():
                         # prior semantic round completed before the endpoint
                         # dropped. upsert_result_row replaces the stale row after
                         # recovery, so they must remain outside seen_ids.
-                        from mica.evaluation.training_retry_policy import (
+                        from mirca.evaluation.training_retry_policy import (
                             should_retry_locator_with_ground_truth,
                         )
                         valid_prior_semantic_failure = should_retry_locator_with_ground_truth(
@@ -3799,8 +3799,8 @@ def main():
         if not (args.training_ids and args.forbidden_test_ids and allowed_task_ids):
             raise SystemExit("Training requires frozen split IDs and an explicit case list")
         from study_protocol import ids as read_split
-        os.environ.update(MICA_FORMAL_SWE="1", MICA_OFFICIAL_TESTSPEC_VALIDATION="1",
-                          MICA_REQUIRE_OFFICIAL_INSTANCE_IMAGE="1", MICA_BUILDKIT_VALIDATION="1")
+        os.environ.update(MIRCA_FORMAL_SWE="1", MIRCA_OFFICIAL_TESTSPEC_VALIDATION="1",
+                          MIRCA_REQUIRE_OFFICIAL_INSTANCE_IMAGE="1", MIRCA_BUILDKIT_VALIDATION="1")
         train, test=read_split(args.training_ids),read_split(args.forbidden_test_ids)
         from study_protocol import check_reference
         check_reference(args.config,train)
@@ -3853,7 +3853,7 @@ def main():
         if str(value.get("repo") or "").strip()
     }
     if args.feedback_baseline == "agenttracer" or args.method_contract == "L1-AgentTracer":
-        from mica.error_locator.agentracer import check_actor
+        from mirca.error_locator.agentracer import check_actor
         for _, pair_meta, _ in pairs:
             check_actor(pair_meta, cfg["llm"]["act_agent"])
     repository_errors: list[str] = []
@@ -3898,7 +3898,7 @@ def main():
                         f"missing reusable diagnosis for {pair_meta.task_id}"
                     )
                 if args.feedback_baseline == "agenttracer":
-                    from mica.error_locator.agentracer import verify
+                    from mirca.error_locator.agentracer import verify
                     verify(cached,pair_meta,pair_steps,cfg["llm"]["agentracer"])
                 validate_reusable_diagnosis(
                     cached,
@@ -3943,7 +3943,7 @@ def main():
                         f"missing pure-method localization for {pair_meta.task_id}"
                     )
                 if expected_method == "agenttracer":
-                    from mica.error_locator.agentracer import verify
+                    from mirca.error_locator.agentracer import verify
                     verify(frozen,pair_meta,pair_steps,cfg["llm"]["agentracer"])
                 validate_reusable_diagnosis(
                     frozen,
@@ -3972,7 +3972,7 @@ def main():
 
     feedback_provider = None
     if args.feedback_baseline:
-        from mica.evaluation.feedback_baselines import build_feedback_provider
+        from mirca.evaluation.feedback_baselines import build_feedback_provider
         act_cfg = cfg.get("llm", {}).get("act_agent", {})
         feedback_provider = build_feedback_provider(
             args.feedback_baseline,
@@ -4013,7 +4013,7 @@ def main():
         if not args.principle_library:
             print("[ERROR] --stepwise-principles requires --principle-library")
             sys.exit(1)
-        from mica.skills.principle_skill import PrincipleStepInjector
+        from mirca.skills.principle_skill import PrincipleStepInjector
         stepwise_principle_injector = PrincipleStepInjector(
             library_path=args.principle_library,
             top_k=args.principle_top_k,
@@ -4217,7 +4217,7 @@ E35 CA Rewind Loop Summary
             replay_engine.config["max_iteration_per_run"]
         ),
         "traj_dir": args.traj_dir,
-        "feedback_method": getattr(feedback_provider, "name", "mica_ca"),
+        "feedback_method": getattr(feedback_provider, "name", "mirca_ca"),
         "feedback_model": getattr(feedback_provider, "model", ""),
         "diagnoses_reused": bool(args.reuse_diagnoses_from),
         "diagnosis_sources": [

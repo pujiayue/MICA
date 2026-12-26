@@ -2,7 +2,7 @@
 doc_id: OH-01
 method_name: TVC（Top-k Vocab Concentration，词汇集中度）
 error_type: [overconfident_hallucination]
-paper: "MICA 内部实现基于 ICLR 2025 arXiv:2401.08044; Kadavath et al. arXiv 2022"
+paper: "MIRCA 内部实现基于 ICLR 2025 arXiv:2401.08044; Kadavath et al. arXiv 2022"
 compute_cost: 1
 probes_required: [get_logits_entropy]
 legacy_error_types: [hallucination, wrong_tool_call]

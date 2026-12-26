@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 
 from scripts import run_swe
-from scripts.run_l3 import valid
-from scripts.run_l3_v3_case import validate_source
-from l3_system_prompt_delivery_20260929 import assert_delivery
+from scripts.run_vep import valid
+from scripts.run_vep_case import validate_source
+from vep_prompt_delivery import assert_delivery
 
 
 def route(method, dataset, monkeypatch, capsys):
@@ -37,10 +37,10 @@ def route(method, dataset, monkeypatch, capsys):
 def test_routing(method, dataset, monkeypatch, capsys):
     cmd = route(method, dataset, monkeypatch, capsys)
     if method == "Base":
-        assert Path(cmd[1]).name == "run_l3.py"
+        assert Path(cmd[1]).name == "run_vep.py"
         assert "--library-dir" not in cmd and cmd[cmd.index("--source") + 1] == "Base"
     elif method.startswith("L3-"):
-        assert Path(cmd[1]).name == "run_l3.py"
+        assert Path(cmd[1]).name == "run_vep.py"
         assert "--locator" not in cmd and "--reuse-localizations-from" not in cmd
         assert cmd[cmd.index("--source") + 1] == method.removeprefix("L3-").removeprefix("from-")
     elif method.startswith("L1-"):
@@ -89,7 +89,7 @@ def test_generation_validity():
 
 
 def test_adamast_training_source_needs_real_case_diagnosis():
-    from scripts.build_l3v3_library import source_diagnosis
+    from scripts.build_vep_library import source_diagnosis
 
     row = dict(method_id="L1-AdaMAST", localization_reused=True)
     with pytest.raises(ValueError):
@@ -105,7 +105,7 @@ def test_adamast_training_source_needs_real_case_diagnosis():
 
 
 def test_paper_id_cleanup():
-    from mica.critical_agent.critical_agent import _strip_thinking
+    from mirca.critical_agent.critical_agent import _strip_thinking
 
     assert _strip_thinking("<think>a\nb</think> doc_id") == "doc_id"
 
@@ -113,7 +113,7 @@ def test_paper_id_cleanup():
 @pytest.mark.parametrize("source", ["Base", "own", "shared"])
 @pytest.mark.parametrize("reason", ["invalid_python", "empty_patch"])
 def test_single_trajectory_terminal(tmp_path, monkeypatch, source, reason):
-    from scripts import run_l3
+    from scripts import run_vep
     import sys
 
     (tmp_path / "manifest.json").write_text('{"source_task_ids":[]}')
@@ -155,9 +155,9 @@ def test_single_trajectory_terminal(tmp_path, monkeypatch, source, reason):
         )
 
     monkeypatch.setattr(sys, "argv", argv)
-    monkeypatch.setattr(run_l3.subprocess, "run", submit)
-    run_l3.main()
-    run_l3.main()
+    monkeypatch.setattr(run_vep.subprocess, "run", submit)
+    run_vep.main()
+    run_vep.main()
     assert len(calls) == 1
     assert (tmp_path / "out/predictions.jsonl").read_text() == ""
     data = json.loads((tmp_path / "out/generation_status.jsonl").read_text())

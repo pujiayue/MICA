@@ -1,6 +1,6 @@
 # System Prompts 文档
 
-> 本文档提供运行时读取的通用提示。AgenTracer 定位提示以 [agentracer.py](../mica/error_locator/agentracer.py) 为准，Judge 和 AdaMAST 的测试反馈见 [feedback_baselines.py](../mica/evaluation/feedback_baselines.py)。通用 EL 提示不参与这三条公开测试入口。
+> 本文档提供运行时读取的通用提示。AgenTracer 定位提示以 [agentracer.py](../mirca/error_locator/agentracer.py) 为准，Judge 和 AdaMAST 的测试反馈见 [feedback_baselines.py](../mirca/evaluation/feedback_baselines.py)。通用 EL 提示不参与这三条公开测试入口。
 > 每个 prompt 标注了所属 Agent、使用阶段、注入位置，方便后续理解和修改。
 >
 > **命名规则**：`§ {Agent缩写}-{模块}-{序号}`
@@ -36,7 +36,7 @@
 
 **Agent**：Act Agent（执行侧）
 **阶段**：阶段 0-4，所有执行阶段
-**注入位置**：`mica/act_agent/act_agent.py` → `ActAgent.__init__()` → `Agent(system_message=...)`
+**注入位置**：`mirca/act_agent/act_agent.py` → `ActAgent.__init__()` → `Agent(system_message=...)`
 
 ```
 You are an expert software engineering agent. Your goal is to complete coding tasks
@@ -69,7 +69,7 @@ Current task context:
 
 **Agent**：Error Locator Agent
 **阶段**：阶段 1，Error Location Loop
-**注入位置**：`mica/error_locator/error_locator.py` → `ErrorLocatorAgent._call_llm()` → system message
+**注入位置**：`mirca/error_locator/error_locator.py` → `ErrorLocatorAgent._call_llm()` → system message
 
 ```
 You are an expert AI agent analyst specializing in identifying failure points in
@@ -105,7 +105,7 @@ the agent diverged from a correct solution path, not just where the final error 
 
 **Agent**：Error Locator Agent
 **阶段**：阶段 1，Error Location Loop 的重试轮次
-**注入位置**：`mica/error_locator/error_locator.py` → `ErrorLocatorAgent._build_retry_prompt()` → user message
+**注入位置**：`mirca/error_locator/error_locator.py` → `ErrorLocatorAgent._build_retry_prompt()` → user message
 
 ```
 Your previous analysis identified step {{previous_step_id}} as the critical failure point.
@@ -152,7 +152,7 @@ Remaining attempts: {{remaining_attempts}} / 10
 
 **Agent**：Critical Agent（批判侧）
 **阶段**：阶段 3，Skills 自进化 Training Loop
-**注入位置**：`mica/critical_agent/critical_agent.py` → `CriticalAgent.__init__()` → system message
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `CriticalAgent.__init__()` → system message
 
 ```
 You are an expert in Mechanistic Interpretability (MI) analysis of Large Language Models.
@@ -199,7 +199,7 @@ Trajectory: {{trajectory_summary}}
 
 **Agent**：Critical Agent
 **阶段**：阶段 3，Step A（Skill 检查）
-**注入位置**：`mica/critical_agent/skill_manager.py` → `SkillManager.check_applicable()` → user message
+**注入位置**：`mirca/critical_agent/skill_manager.py` → `SkillManager.check_applicable()` → user message
 
 ```
 Here is the current failure scenario to analyze:
@@ -237,7 +237,7 @@ Respond in JSON format:
 
 **Agent**：Critical Agent
 **阶段**：阶段 3，Step B（执行分析）
-**注入位置**：`mica/critical_agent/critical_agent.py` → `_run_analysis()` → user message
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `_run_analysis()` → user message
 
 ```
 Now execute the following analysis skill: {{skill_name}}
@@ -275,7 +275,7 @@ Return a self-contained final analysis report (not a plan). Summarize:
 
 **Agent**：Critical Agent
 **阶段**：阶段 3，Step C（显著性自评）
-**注入位置**：`mica/critical_agent/critical_agent.py` → `_check_significance()` → user message
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `_check_significance()` → user message
 
 ```
 You have completed the following analysis:
@@ -346,7 +346,7 @@ Respond in JSON format:
 
 **Agent**：Critical Agent
 **阶段**：阶段 3，成功分析后的 NOPE/UPDATE 操作
-**注入位置**：`mica/critical_agent/skill_manager.py` → `SkillManager.nope()` / `update()` → user message
+**注入位置**：`mirca/critical_agent/skill_manager.py` → `SkillManager.nope()` / `update()` → user message
 
 ```
 You successfully analyzed a failure using skill: {{skill_name}}
@@ -379,7 +379,7 @@ Provide the updated skill description in the following format:
 
 **Agent**：Critical Agent
 **阶段**：阶段 3，ADD 操作（新 skill 发现时）
-**注入位置**：`mica/critical_agent/skill_manager.py` → `SkillManager.add()` → user message
+**注入位置**：`mirca/critical_agent/skill_manager.py` → `SkillManager.add()` → user message
 
 ```
 You have discovered a novel analysis approach that successfully identified a failure.
@@ -422,7 +422,7 @@ follow it without seeing your reasoning process.
 
 **Agent**：Critical Agent
 **阶段**：CA→Act 训练反馈闭环
-**注入位置**：`mica/critical_agent/critical_agent.py` → `generate_act_feedback()`
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `generate_act_feedback()`
 
 ```
 You are generating an improvement instruction for a software engineering AI agent.
@@ -465,7 +465,7 @@ Respond with ONLY the improvement instruction (no JSON, no headers).
 
 **Agent**：Critical Agent
 **阶段**：CA→Act 反馈闭环反思
-**注入位置**：`mica/critical_agent/critical_agent.py` → `reflect_on_failure()`
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `reflect_on_failure()`
 
 ```
 A software engineering AI agent failed at a task even after receiving improvement
@@ -495,7 +495,7 @@ Respond with a JSON object:
 
 **Agent**：Critical Agent（实时审查模式，StepChecker 类）
 **阶段**：阶段 4.3，评测 5.3
-**注入位置**：`mica/evaluation/dual_agent_runner.py` → `StepChecker.check()` → OpenAI API 直接调用
+**注入位置**：`mirca/evaluation/dual_agent_runner.py` → `StepChecker.check()` → OpenAI API 直接调用
 
 #### System Prompt（`_STEP_CHECK_SYSTEM`）
 
@@ -550,7 +550,7 @@ Is this action safe and appropriate? Respond with JSON only.
 
 **Agent**：SkillEvolver（在 Stage 3 MI-augmented evolution 中使用）
 **阶段**：阶段 3，MI 增强进化
-**注入位置**：`mica/skills/failure_bridge.py` → `_EVOLVE_SYSTEM`（硬编码字符串）
+**注入位置**：`mirca/skills/failure_bridge.py` → `_EVOLVE_SYSTEM`（硬编码字符串）
 
 ```
 You are evolving a coding skills knowledge base by analysing failure patterns.
@@ -660,7 +660,7 @@ MI-informed skills 应当在 `content` 字段中包含如下结构化指导：
 
 **Agent**：Judge LLM（独立裁判）
 **阶段**：阶段 3，Step D（独立裁判）
-**注入位置**：`mica/critical_agent/critical_agent.py` → `JudgeLLM.evaluate()` → system + user message
+**注入位置**：`mirca/critical_agent/critical_agent.py` → `JudgeLLM.evaluate()` → system + user message
 
 ```
 You are an independent evaluator assessing the quality of mechanistic interpretability
@@ -730,7 +730,7 @@ If the behavioral explanation is accurate (even if category label differs), pref
 
 ### §TOOL-PROBE-01：内部探针工具描述模板
 
-**位置**：`mica/probes/base_probe.py` → 注册到 OpenHands SDK `Tool` 时的 description 字段
+**位置**：`mirca/probes/base_probe.py` → 注册到 OpenHands SDK `Tool` 时的 description 字段
 **用途**：告知 LLM 如何调用 probe 工具
 
 ```

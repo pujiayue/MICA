@@ -37,8 +37,8 @@ def tests(value):
 
 
 def main():
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
-    from mica.error_locator.agentracer import AgenTracerProvider, check_actor, feedback_rounds
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.error_locator.agentracer import AgenTracerProvider, check_actor, feedback_rounds
 
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("trajectory", "tasks", "config", "output-dir"):
@@ -64,8 +64,8 @@ def main():
     if not f2p or not task.get("test_patch") or not task.get("version"):
         parser.error("missing external evaluation metadata")
     if (
-        not any(os.getenv(k) == "1" for k in ("MICA_BUILDKIT_ONLY", "MICA_BUILDKIT_VALIDATION"))
-        or os.getenv("MICA_OFFICIAL_TESTSPEC_VALIDATION", "1") != "1"
+        not any(os.getenv(k) == "1" for k in ("MIRCA_BUILDKIT_ONLY", "MIRCA_BUILDKIT_VALIDATION"))
+        or os.getenv("MIRCA_OFFICIAL_TESTSPEC_VALIDATION", "1") != "1"
     ):
         parser.error("enable official BuildKit TestSpec grading as in README")
     from scripts.run_ca_rewind_loop import validate_patch_in_instance_image
@@ -97,7 +97,7 @@ def main():
         subprocess.run(
             [
                 sys.executable,
-                str(HERE / "run_l3_v3_case.py"),
+                str(HERE / "run_vep_case.py"),
                 "--source",
                 "Base",
                 "--tasks",

@@ -1,8 +1,8 @@
 import pytest
 
-from mica.critical_agent.frozen_skill_retriever import FrozenDiagnosticSkillRetriever
-from mica.critical_agent.skill_manager import Skill
-from mica.skills.embedding_service import (
+from mirca.critical_agent.frozen_skill_retriever import FrozenDiagnosticSkillRetriever
+from mirca.critical_agent.skill_manager import Skill
+from mirca.skills.embedding_service import (
     DeterministicHashingEmbeddingService,
     FAISSIndex,
     MockEmbeddingService,
@@ -72,7 +72,7 @@ def test_frozen_retriever_normalizes_legacy_list_text_fields():
 
 
 def test_external_faiss_sidecar_is_actual_indexflatip(monkeypatch):
-    monkeypatch.setenv("MICA_FORCE_EXTERNAL_FAISS", "1")
+    monkeypatch.setenv("MIRCA_FORCE_EXTERNAL_FAISS", "1")
     index = FAISSIndex(MockEmbeddingService(dim=16))
     index.build(["alpha", "beta", "gamma"])
     rows = index.search("alpha", top_k=3)

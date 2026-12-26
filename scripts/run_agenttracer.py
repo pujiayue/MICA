@@ -8,8 +8,8 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import yaml
-from mica.act_agent.trajectory_recorder import TrajectoryRecorder
-from mica.error_locator.agentracer import AgenTracerProvider, check_actor, digest, messages, verify
+from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
+from mirca.error_locator.agentracer import AgenTracerProvider, check_actor, digest, messages, verify
 
 
 def run(args):

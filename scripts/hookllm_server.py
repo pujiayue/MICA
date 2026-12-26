@@ -1,5 +1,5 @@
 """
-hookllm_server.py — HookLLM probe server for MICA real MI probes.
+hookllm_server.py — HookLLM probe server for MIRCA real MI probes.
 
 Loads HookLLM on a dedicated GPU and serves attention / hidden-state probe
 requests via a minimal HTTP API on the given port.
@@ -45,10 +45,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 HOOK_BASE_DIR = os.environ.get(
-    "MICA_VLLM_HOOK_PATH", str(_PROJECT_ROOT / "third_party" / "vLLM-Hook")
+    "MIRCA_VLLM_HOOK_PATH", str(_PROJECT_ROOT / "third_party" / "vLLM-Hook")
 )
 FP8_MODEL_PATH = os.environ.get(
-    "MICA_HOOK_MODEL_PATH", str(_PROJECT_ROOT / "runtime" / "models" / "Qwen3.6-35B-A3B-FP8")
+    "MIRCA_HOOK_MODEL_PATH", str(_PROJECT_ROOT / "runtime" / "models" / "Qwen3.6-35B-A3B-FP8")
 )
 ATTN_CONFIG_PATH = (
     f"{HOOK_BASE_DIR}/model_configs/attention_tracker/Qwen3.6-35B-A3B.json"
@@ -128,7 +128,7 @@ def _auto_attention_config(model_path: str) -> tuple[str, list[int], int]:
         raise ValueError("model exposes no full-attention layers")
     payload = {
         "model_info": {
-            "provider": "mica-direct-qk",
+            "provider": "mirca-direct-qk",
             "model_id": str(Path(model_path).resolve()),
             "model_type": outer.get("model_type"),
             "selection": "all_heads_of_declared_full_attention_layers",
@@ -253,7 +253,7 @@ class ProbeHandler(BaseHTTPRequestHandler):
                 "status": "ok",
                 "mode": _mode,
                 "model_loaded": _model_loaded,
-                "service": "mica-real-mi-hook",
+                "service": "mirca-real-mi-hook",
                 "evidence": "direct_model_internal",
                 "probe": probe_kind,
                 "model": _model_path,
@@ -331,7 +331,7 @@ def main() -> None:
     global _llm, _mode, _model_loaded, _model_path, _model_type
     global _probe_config_sha256, _probe_layers, _probe_heads, _tensor_parallel_size
 
-    ap = argparse.ArgumentParser(description="HookLLM probe HTTP server for MICA")
+    ap = argparse.ArgumentParser(description="HookLLM probe HTTP server for MIRCA")
     ap.add_argument("--mode", choices=["attention", "hidden_states"], required=True,
                     help="Which probe worker to load")
     ap.add_argument("--port", type=int, default=8011)
@@ -362,7 +362,7 @@ def main() -> None:
         "--hook-dir",
         default="",
         help=("Lane-local directory for transient hook artifacts. Empty keeps "
-              "the legacy /tmp/mica_hooks_<mode> location."),
+              "the legacy /tmp/mirca_hooks_<mode> location."),
     )
     args = ap.parse_args()
     if args.tensor_parallel_size < 1:
@@ -388,7 +388,7 @@ def main() -> None:
     from vllm_hook_plugins import HookLLM, register_plugins
     register_plugins()  # populates PluginRegistry (bypasses entry_points)
 
-    hook_dir = str(Path(args.hook_dir).resolve()) if args.hook_dir else f"/tmp/mica_hooks_{args.mode}"
+    hook_dir = str(Path(args.hook_dir).resolve()) if args.hook_dir else f"/tmp/mirca_hooks_{args.mode}"
     os.makedirs(hook_dir, exist_ok=True)
     os.environ["VLLM_HOOK_DIR"]  = hook_dir
     os.environ["VLLM_HOOK_FLAG"] = os.path.join(hook_dir, "EXTRACT.flag")

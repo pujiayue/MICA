@@ -4,8 +4,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from mica.act_agent.trajectory_recorder import TrajectoryRecorder
-from mica.error_locator import agentracer as locator
+from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
+from mirca.error_locator import agentracer as locator
 from scripts import run_agenttracer as at
 from scripts.run_ca_rewind_loop import load_reusable_diagnoses, validate_reusable_diagnosis
 

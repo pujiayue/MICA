@@ -25,8 +25,8 @@ from openai import OpenAI
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from mica.act_agent.trajectory_recorder import TrajectoryRecorder  # noqa: E402
-from mica.evaluation.adaptive_failure_monitor import (  # noqa: E402
+from mirca.act_agent.trajectory_recorder import TrajectoryRecorder  # noqa: E402
+from mirca.evaluation.adaptive_failure_monitor import (  # noqa: E402
     FailureCode,
     canonical_id_sha256,
 )

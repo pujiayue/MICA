@@ -14,7 +14,7 @@ from dataclasses import dataclass, asdict
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import yaml
-from mica.critical_agent.skill_policy import (
+from mirca.critical_agent.skill_policy import (
     DEFAULT_K,
     MAIN_CUTOFF,
     SENSITIVITY_CUTOFFS,
@@ -101,7 +101,7 @@ def command(a, locator, localizations, arm, directory, packet=None):
     return [
         sys.executable,
         str(HERE / "run_swe.py"),
-        "L1-" + locator,
+        {"AgentTracer": "AgenTracer", "LLMJudge": "LLM-as-Judge"}.get(locator, locator) + "+MRR",
         "--dataset",
         "lite",
         *(arg for k, v in params.items() for arg in ("--" + k.replace("_", "-"), str(v))),
@@ -428,7 +428,7 @@ def main():
         p.error("requires GPT-OSS-20B Lite train150/test150 and the complete baseline failure subset")
     if ids(a.train_ids) & ids(a.all_test_ids) or not ids(a.select) <= ids(a.all_test_ids):
         p.error("split mismatch")
-    monitors = {"AgentTracer": a.at, "LLMJudge": a.judge}
+    monitors = {"AgenTracer": a.at, "LLM-as-Judge": a.judge}
     arms = matrix(a.family)
     if a.stage != "plan":
         pin_suite(a, monitors)

@@ -2,7 +2,7 @@
 doc_id: CI-01
 method_name: PMS（Probability Mass Shift，概率质量偏移）
 error_type: [context_ignorance]
-paper: "ACL 2024 arXiv:2404.01329; MICA 内部实现于 hidden_state_probe.py"
+paper: "ACL 2024 arXiv:2404.01329; MIRCA 内部实现于 hidden_state_probe.py"
 compute_cost: 2
 probes_required: [get_logits_entropy, get_attention_to_goal]
 legacy_error_types: [missing_context, wrong_file]

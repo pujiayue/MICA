@@ -21,10 +21,10 @@ The paper entry point supplies the first 50 characters of each selected procedur
 
 ## Retrieval and feedback
 
-1. Search the same frozen index with the full locator query, its condensed task/entity/error/reason fields, and a fixed description of the redo and validation procedure. Score each skill by its highest cosine across the three views. Retain compatible skills with a score of at least 0.30 and take the top three, breaking ties by ID. This procedure is specific to Appendix D. Ordinary L1 uses the full query alone.
+1. Search the same frozen index with the full locator query, its condensed task/entity/error/reason fields, and a fixed description of the redo and validation procedure. Score each skill by its highest cosine across the three views. Retain compatible skills with a score of at least 0.30 and take the top three, breaking ties by ID. This procedure is specific to Appendix D. Ordinary MRR uses the full query alone.
 2. Intersect the shortlist with the predeclared applicable IDs in list order. An ID cannot override retrieval, eligibility or the threshold. Record all three view scores, ranked matches and the actual feedback subset separately. Deliver no skill on an empty intersection.
 3. Mask and restore the observation. Score each complete hypothesis by mean continuation log probability per token with both orders of the labels. Subtract the masked H0-minus-H1 gap from the restored gap. Reject invalid likelihoods, missing token boundaries and inconsistent directions.
 4. Give every arm the diagnosis, excerpt, hypotheses and identical applicable skills. Withhold shifts from the first arm. Give only the shifts as additional information to the second. The third also receives the first diagnostic check for two positive shifts or the second check for two negative shifts.
 5. Compare actual actions, changes and independent test reports across the arms. A score shift alone cannot establish a successful repair.
 
-[Measurement and feedback](../mica/evaluation/source_ablation.py) · [Runner](../scripts/run_case_study.py) · [Commands](REPRODUCTION.md)
+[Measurement and feedback](../mirca/evaluation/source_ablation.py) · [Runner](../scripts/run_case_study.py) · [Commands](REPRODUCTION.md)

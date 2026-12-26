@@ -12,7 +12,7 @@ ALLOWED = {
     ".gitignore",
     "uv.lock",
     "pyproject.toml",
-    "configs/formal_mica.example.yaml",
+    "configs/formal_mirca.example.yaml",
     "configs/llm.example.json",
     "docs/mi_doc_library/index.yaml",
     "scripts/Dockerfile.export-testbed",

@@ -10,16 +10,16 @@ import pytest
 from test_localized_redo import evidence, localization
 from test_frozen_skill_retriever import _skill
 from test_public_protocol import route
-from mica.act_agent.instance_tools import EDITOR, decode
-from mica.critical_agent.frozen_skill_retriever import FrozenDiagnosticSkillRetriever as Retriever
-from mica.critical_agent.skill_policy import MAIN_CUTOFF, CASE_CUTOFF, SENSITIVITY_CUTOFFS
-from mica.evaluation.localized_redo import compose_redo_feedback
-from mica.evaluation.source_ablation import case_feedback, readings, validate_readings
-from mica.evaluation.training_retry_policy import should_retry_locator_with_ground_truth
-from mica.probes.validate import measure
+from mirca.act_agent.instance_tools import EDITOR, decode
+from mirca.critical_agent.frozen_skill_retriever import FrozenDiagnosticSkillRetriever as Retriever
+from mirca.critical_agent.skill_policy import MAIN_CUTOFF, CASE_CUTOFF, SENSITIVITY_CUTOFFS
+from mirca.evaluation.localized_redo import compose_redo_feedback
+from mirca.evaluation.source_ablation import case_feedback, readings, validate_readings
+from mirca.evaluation.training_retry_policy import should_retry_locator_with_ground_truth
+from mirca.probes.validate import measure
 from scripts.run_study import matrix, category, category_delta, paired, report
 from scripts.study_protocol import bind, sources, sha, check_reference, validate_inputs
-from scripts.build_l3v3_library import exclusion_reason, recovery_fields
+from scripts.build_vep_library import exclusion_reason, recovery_fields
 
 
 @pytest.mark.parametrize("method", ["L1-AgentTracer", "L1-LLMJudge", "L1-AdaMAST"])
@@ -240,8 +240,8 @@ def test_assistance_only_after_ordinary():
 
 
 def test_two_sources_then_update(tmp_path):
-    from mica.critical_agent.critical_agent import CriticalAgent
-    from mica.critical_agent.skill_manager import SkillManager
+    from mirca.critical_agent.critical_agent import CriticalAgent
+    from mirca.critical_agent.skill_manager import SkillManager
 
     ca = CriticalAgent.__new__(CriticalAgent)
     ca.skills = SkillManager(str(tmp_path))
@@ -305,7 +305,7 @@ def test_l3_delivered_advice():
 
 
 def test_editor_and_prefix(tmp_path):
-    text = EDITOR.replace("/tmp/.mica-edit", str(tmp_path / "state"))
+    text = EDITOR.replace("/tmp/.mirca-edit", str(tmp_path / "state"))
     path = tmp_path / "a.txt"
 
     def call(cmd, **data):
@@ -449,15 +449,15 @@ def test_low_level_case_rejects_sensitivity_override(monkeypatch):
 
 
 def test_unobserved_git_patch_must_not_refire_the_agent():
-    source = (Path(__file__).parents[1] / "mica" / "act_agent" / "replay_engine.py").read_text()
+    source = (Path(__file__).parents[1] / "mirca" / "act_agent" / "replay_engine.py").read_text()
     assert "EmptyPatchCritic" not in source and "empty_patch_refinement_max" not in source
 
 
 def test_appendix_plan_shares_one_frozen_input_and_main_cutoff(tmp_path, monkeypatch, capsys):
     from scripts import run_case_study as cli
-    from mica.error_locator import agentracer
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
-    from mica.evaluation.source_ablation import ACTOR
+    from mirca.error_locator import agentracer
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.evaluation.source_ablation import ACTOR
 
     TASK, SOURCE, STEP = (toy_spec()[key] for key in ("task_id", "source_index", "step"))
 
@@ -548,7 +548,7 @@ def test_appendix_plan_shares_one_frozen_input_and_main_cutoff(tmp_path, monkeyp
 
 
 def test_instance_diff_compared_to_restored_state(tmp_path):
-    from mica.act_agent.instance_tools import Instance
+    from mirca.act_agent.instance_tools import Instance
     from hashlib import sha256
 
     box = Instance("task", "a" * 40, tmp_path, tmp_path / "audit.jsonl")
@@ -559,8 +559,8 @@ def test_instance_diff_compared_to_restored_state(tmp_path):
 
 
 def test_case_multiview_is_scoped_and_filters_before_application(monkeypatch):
-    from mica.evaluation.source_ablation import query_views, eligible_skills
-    from mica.skills.embedding_service import MockEmbeddingService
+    from mirca.evaluation.source_ablation import query_views, eligible_skills
+    from mirca.skills.embedding_service import MockEmbeddingService
 
     bank = [_skill(key) for key in ("a", "b", "c", "d", "e")]
     r = Retriever(bank, MockEmbeddingService(dim=16))
@@ -602,20 +602,20 @@ def test_case_multiview_is_scoped_and_filters_before_application(monkeypatch):
     ],
 )
 def test_reject_invalid_case_manifest(change):
-    from mica.evaluation.source_ablation import validate_spec
+    from mirca.evaluation.source_ablation import validate_spec
 
     with pytest.raises(ValueError):
         validate_spec({**toy_spec(), **change})
 
 
 def test_external_card_registry_is_pinned(tmp_path, monkeypatch):
-    from scripts.l3_card_instructions import read_cards
+    from scripts.vep_card_instructions import read_cards
 
-    monkeypatch.delenv("MICA_L3_CARD_INSTRUCTIONS", raising=False)
+    monkeypatch.delenv("MIRCA_VEP_CARD_INSTRUCTIONS", raising=False)
     with pytest.raises(ValueError):
         read_cards(["a"])
     registry = tmp_path / "private.json"
-    monkeypatch.setenv("MICA_L3_CARD_INSTRUCTIONS", str(registry))
+    monkeypatch.setenv("MIRCA_VEP_CARD_INSTRUCTIONS", str(registry))
     registry.write_text(json.dumps({"a": "WHEN input; DO operation; CHECK invariant"}))
     values, expected = read_cards(["a"])
     assert values == json.loads(registry.read_text())
@@ -638,7 +638,7 @@ def test_code_only_export_rejects_embedded_data(tmp_path):
 
 
 def test_case_private_excerpt_limit():
-    from mica.evaluation.source_ablation import skill_excerpts, validate_spec
+    from mirca.evaluation.source_ablation import skill_excerpts, validate_spec
 
     with pytest.raises(ValueError):
         validate_spec(dict(toy_spec(), skill_excerpt_chars=0))

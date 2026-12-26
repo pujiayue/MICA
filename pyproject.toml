@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mica"
+name = "mirca"
 version = "0.1.0"
-description = "Mechanistic Interpretability + Critical Agent Framework"
+description = "Mechanism-Informed Recovery for Coding Agents"
 requires-python = ">=3.12"
 dependencies = [
   "openai>=1.0.0",
@@ -39,7 +39,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["mica"]
+packages = ["mirca"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

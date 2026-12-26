@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from mica.evaluation.localized_redo import (
+from mirca.evaluation.localized_redo import (
     FrozenLocalizationResult,
     RedoEvidence,
     SkillMatch,
@@ -121,7 +121,7 @@ def test_v5_retry_is_grounded_in_validator_without_changing_locator():
     )
     assert first.startswith(loc.locator_feedback)
     assert retry.startswith(loc.locator_feedback)
-    assert "[MICA addendum" in retry
+    assert "[MIRCA addendum" in retry
     assert "ValueError: Found wrong number (0) of constraints" in retry
     assert "Prior patch did not pass validation" in retry
     assert "error step: 7" in retry

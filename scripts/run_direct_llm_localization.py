@@ -19,8 +19,8 @@ run_direct_llm_localization.py — TODO 4.3.1b+c：四条件定位对比
   python scripts/run_direct_llm_localization.py --n 20
   python scripts/run_direct_llm_localization.py --n 5 --dry-run
   python scripts/run_direct_llm_localization.py --n 20 --strong-only \\
-      --strong-api-key "$MICA_STRONG_API_KEY" \\
-      --strong-base-url "$MICA_STRONG_BASE_URL"
+      --strong-api-key "$MIRCA_STRONG_API_KEY" \\
+      --strong-base-url "$MIRCA_STRONG_BASE_URL"
 """
 from __future__ import annotations
 
@@ -370,11 +370,11 @@ def load_labeled_tasks(label_path: Path, n: int, start: int = 0) -> list[dict]:
 
 def _build_critical_agent(cfg: dict):
     """构造 CriticalAgent 及其 4 个依赖（参考 run_tracerv2_ablation.py）。"""
-    from mica.critical_agent.critical_agent import CriticalAgent
-    from mica.probes.base_probe import ProbeToolRegistry
-    from mica.critical_agent.skill_manager import SkillManager
-    from mica.critical_agent.knowledge_base import MIKnowledgeBase
-    from mica.critical_agent.contrastive_memory import ContrastiveMemory
+    from mirca.critical_agent.critical_agent import CriticalAgent
+    from mirca.probes.base_probe import ProbeToolRegistry
+    from mirca.critical_agent.skill_manager import SkillManager
+    from mirca.critical_agent.knowledge_base import MIKnowledgeBase
+    from mirca.critical_agent.contrastive_memory import ContrastiveMemory
 
     probe_registry = ProbeToolRegistry()
     skill_manager = SkillManager(
@@ -404,7 +404,7 @@ def run_ca_condition(
     traj_dir: Path,
 ) -> dict | None:
     """运行 CriticalAgent 分析（条件 A 或条件 C）。"""
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
 
     traj_path = _resolve_traj_path(task, traj_dir)
     if traj_path is None:
@@ -471,7 +471,7 @@ def run_direct_llm_condition(
     prompt_version: int = 1,
 ) -> dict | None:
     """运行 Direct LLM 定位（条件 B），不经过 CriticalAgent。"""
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
 
     traj_path = _resolve_traj_path(task, traj_dir)
     if traj_path is None:
@@ -533,7 +533,7 @@ def run_strong_model_condition(
     traj_dir: Path,
 ) -> dict | None:
     """运行强模型（GPT-5.5）直接定位（条件 D）。"""
-    from mica.act_agent.trajectory_recorder import TrajectoryRecorder
+    from mirca.act_agent.trajectory_recorder import TrajectoryRecorder
 
     traj_path = _resolve_traj_path(task, traj_dir)
     if traj_path is None:
@@ -750,11 +750,11 @@ def main() -> None:
     # 强模型配置
     p.add_argument("--strong-model",   default="gpt-5.5",
                    help="条件 D 使用的模型名（默认: gpt-5.5）")
-    p.add_argument("--strong-base-url", default=os.environ.get("MICA_STRONG_BASE_URL", ""),
+    p.add_argument("--strong-base-url", default=os.environ.get("MIRCA_STRONG_BASE_URL", ""),
                    help="条件 D 的 API base URL")
     p.add_argument("--strong-api-key",
-                   default=os.environ.get("MICA_STRONG_API_KEY", ""),
-                   help="条件 D 的 API key；默认读取 MICA_STRONG_API_KEY")
+                   default=os.environ.get("MIRCA_STRONG_API_KEY", ""),
+                   help="条件 D 的 API key；默认读取 MIRCA_STRONG_API_KEY")
     args = p.parse_args()
 
     os.chdir(PROJECT_ROOT)
@@ -795,8 +795,8 @@ def main() -> None:
 
     if run_strong and (not args.strong_base_url or not args.strong_api_key):
         p.error(
-            "strong-model condition requires MICA_STRONG_BASE_URL and "
-            "MICA_STRONG_API_KEY (or the corresponding CLI flags)"
+            "strong-model condition requires MIRCA_STRONG_BASE_URL and "
+            "MIRCA_STRONG_API_KEY (or the corresponding CLI flags)"
         )
 
     # 强模型配置

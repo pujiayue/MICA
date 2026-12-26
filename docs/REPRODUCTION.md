@@ -4,7 +4,7 @@ Use the [project environment](../README.md) from the repository root. The runner
 
 ## Skill selection
 
-[One policy](../mica/critical_agent/skill_policy.py) defines the main and Appendix D settings. Search the frozen diagnostic skills by exact inner product of unit vectors. Exclude entries with incompatible entity types or cosine similarity below 0.30. Keep at most the three highest remaining scores. With no match, record `no_skill_match`. The summarizer is excluded from the diagnostic index. A similar training example is retrieved independently. The cutoff has no role in choosing the error step, deciding a test verdict or assembling the VEP prefix.
+[One policy](../mirca/critical_agent/skill_policy.py) defines the main and Appendix D settings. Search the frozen diagnostic skills by exact inner product of unit vectors. Exclude entries with incompatible entity types or cosine similarity below 0.30. Keep at most the three highest remaining scores. With no match, record `no_skill_match`. The summarizer is excluded from the diagnostic index. A similar training example is retrieved independently. The cutoff has no role in choosing the error step, deciding a test verdict or assembling the VEP prefix.
 
 We use 0.30 as a reference between 0.20 and 0.40. This convention does not establish an optimum. Freeze the protocol before evaluation and report the actual setting of each run. For each recovered task, consult `protocol.json` and `results.jsonl` for the input hashes, frozen step and rationale, selected card, raw readings, skill scores, feedback and replay paths. Raw values may be logged even when masked from the acting model.
 
@@ -45,7 +45,7 @@ The evaluation stage uses the SWE-bench Lite harness. The report stage reads ind
 The [case study](sequence-source-ablation.md) uses Qwen3.5-4B and a **single** failed task. It reports only that task. Supply the private case manifest and copy the verbatim earlier observation excerpt to a plain-text file. The three arms use the same frozen, three-view skill search and applicability list. Serve the acting model in bfloat16 and verify its deployment first. The precision variable records that confirmation. The actor service must support echoing prompts with token log probabilities.
 
 ~~~bash
-export MICA_SERVING_PRECISION=bf16
+export MIRCA_SERVING_PRECISION=bf16
 case_args=(--config config.qwen4b.yaml --tasks runtime/tasks.json
            --trajectories runtime/case/traces --select runtime/case/one.json
            --train-ids runtime/train.txt --all-test-ids runtime/test.txt
