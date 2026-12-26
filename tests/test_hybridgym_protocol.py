@@ -199,3 +199,130 @@ def test_mrr_reuses_original_diagnosis(work, monkeypatch, backend, provider):
     path.write_text(path.read_text().replace("synthetic task", "changed task"))
     with pytest.raises(ValueError, match="changed source"):
         run(paired)
+
+
+def test_single_case_schedule_preserves_pairing():
+    import check_hybridgym_case as single
+
+    arms = [arm for wave in single.WAVES for arm in wave]
+    assert len(arms) == len(set(arms)) == 9
+    assert set(arms) == set(protocol.ARMS)
+    wave_of = {arm: i for i, layer in enumerate(single.WAVES) for arm in layer}
+    for arm in protocol.L1:
+        assert wave_of[arm[3:]] < wave_of[arm]
+    assert wave_of["baseline"] < min(wave_of[b] for b in ("agenttracer", "llm_judge"))
+
+
+def test_separate_single_case_root(work):
+    import check_hybridgym_case as single
+
+    root = work / "runs" / "gptoss20b"
+    root.mkdir(parents=True)
+    with pytest.raises(ValueError, match="held-out"):
+        single.bind_inputs("gptoss20b", "train", ["train"], ["test"], root)
+    runtime.save(root / "protocol.json", {})
+    with pytest.raises(ValueError, match="separate"):
+        single.bind_inputs("gptoss20b", "test", ["train"], ["test"], root)
+    runtime.save(root / "single_case.json", {})
+    with pytest.raises(ValueError, match="separate"):
+        protocol.bind_run("gptoss20b")
+
+
+def test_single_case_redo_audit(work):
+    from check_hybridgym_case import verify_redo
+    from hashlib import sha256
+
+    case = "demo"
+    job = work / "jobs" / case
+    trace = job / "round1" / "technical-1" / "trajectory.jsonl"
+    trace.parent.mkdir(parents=True)
+    feedback = "Review the fixture."
+    prompt = feedback + "\nPlease redo the localization task and leave your comments."
+    recorder = TrajectoryRecorder(trace)
+    recorder.start("unit", case, prompt, "fixture", "model")
+    recorder.record_step(TrajectoryStep.create(1, "terminal", "pwd", "directory"))
+    recorder.finish(False)
+    runtime.save(
+        trace.parent / "act_input_audit.json",
+        dict(
+            prompt_sha256=sha256(prompt.encode()).hexdigest(),
+            redo_feedback_sha256=sha256(feedback.encode()).hexdigest(),
+        ),
+    )
+    runtime.save(
+        job / "round1" / "completed.json",
+        dict(trajectory=str(trace), metadata=dict(actual_response_events=1)),
+    )
+    record = dict(
+        localization_digest="bound",
+        probe_ran=True,
+        redo_feedback=feedback,
+        evidence=dict(
+            mi_probe_ran=True,
+            mi_doc_ids=["card"],
+            mi_raw_values={"test_probe": {"value": 1}},
+            skill_retrieval_ran=True,
+            skill_min_similarity=protocol.HYBRID_CUTOFF,
+            no_skill_match=True,
+            skill_ids=[],
+        ),
+    )
+    row = dict(
+        localization_immutable_digest="bound", bounded_rounds=[dict(round=1, trajectory=str(trace))]
+    )
+    runtime.save(job / "mi_skills_round1.json", record)
+    assert verify_redo(work, case, row) == ["test_probe"]
+    runtime.save(job / "mi_skills_round1.json", {**record, "redo_feedback": "substituted"})
+    with pytest.raises(ValueError, match="differs"):
+        verify_redo(work, case, row)
+    audit = trace.parent / "act_input_audit.json"
+    runtime.save(
+        audit,
+        {
+            **json.loads(audit.read_text()),
+            "redo_feedback_sha256": sha256(b"substituted").hexdigest(),
+        },
+    )
+    with pytest.raises(ValueError, match="delivered prompt"):
+        verify_redo(work, case, row)
+    record["evidence"]["mi_raw_values"] = {}
+    runtime.save(job / "mi_skills_round1.json", record)
+    with pytest.raises(ValueError, match="incomplete"):
+        verify_redo(work, case, row)
+
+
+def test_single_case_dispatch_checks_real_events(work):
+    import check_hybridgym_case as single
+    from hashlib import sha256
+
+    path = work / "jobs" / "demo" / "run"
+    path.mkdir(parents=True)
+    row = dict(
+        trajectory=str(path / "trajectory.jsonl"),
+        metadata=dict(iterations=1, actual_response_events=1, model="fixture"),
+    )
+    runtime.save(
+        path / "act_input_audit.json",
+        dict(model="fixture", profile=runtime.PROFILE, prompt_sha256=sha256(b"task").hexdigest()),
+    )
+    events = [
+        dict(kind="SystemPromptEvent", system_prompt={"text": "guide\n\nsystem"}),
+        dict(kind="MessageEvent", source="user", llm_message={"content": [{"text": "task"}]}),
+        dict(kind="ActionEvent", source="agent", llm_response_id="response"),
+    ]
+
+    def write():
+        (path / "events.jsonl").write_text("".join(json.dumps(x) + "\n" for x in events))
+
+    write()
+    assert single.verify_dispatch(work, "demo", row, "guide") == 1
+    with pytest.raises(ValueError, match="VEP prefix"):
+        single.verify_dispatch(work, "demo", row, "unrelated")
+    events.pop()
+    write()
+    with pytest.raises(ValueError, match="Act responses"):
+        single.verify_dispatch(work, "demo", row)
+    events[1]["llm_message"]["content"][0]["text"] = "modified"
+    write()
+    with pytest.raises(ValueError, match="prompt mismatch"):
+        single.verify_dispatch(work, "demo", row)

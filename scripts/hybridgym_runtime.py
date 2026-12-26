@@ -389,6 +389,9 @@ def run_act(
         {
             "profile": {**PROFILE, "temperature": temperature},
             "prompt_sha256": hashlib.sha256(description.encode()).hexdigest(),
+            "redo_feedback_sha256": hashlib.sha256(feedback.encode()).hexdigest()
+            if feedback
+            else None,
             "repo": task["repo"],
             "base_commit": task["base_commit"],
             "gold_patch_in_prompt": False,

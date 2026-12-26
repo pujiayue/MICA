@@ -38,6 +38,17 @@ python scripts/run_hybridgym.py --model qwen35_4b --method AdaMAST AdaMAST+MRR
 python scripts/run_hybridgym.py --model qwen35_4b --method VEP-Shared VEP-Self
 ```
 
+## Single-case check
+
+Use a separate private root with the prepared split, both VEP prefixes and the model's frozen `skills_frozen/` and `taxonomy_frozen.json` under `runs/<model>/`. Run the nine methods on a held-out ID, then verify the saved round evidence and repeat CPU grading without model calls.
+
+```bash
+python scripts/check_hybridgym_case.py --model gptoss20b --test-id "$TEST_ID" --workers 4
+python scripts/check_hybridgym_case.py --model gptoss20b --test-id "$TEST_ID" --eval-only
+```
+
+The check preserves the initial-success rule. A row marked `carried` did not exercise redo. Use `single_case_report.json` to distinguish those rows from measured MRR rounds. The single-case and full-run commands reject each other's ledgers.
+
 ## Protocol
 
 | Method | Execution |

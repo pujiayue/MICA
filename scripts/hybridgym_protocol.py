@@ -119,6 +119,8 @@ def stages(key, arms):
 
 def bind_run(key):
     path = ROOT / "runs" / key / "protocol.json"
+    if (path.parent / "single_case.json").exists():
+        raise ValueError("use a separate private root for a full run")
     signature = dict(
         protocol=PROTOCOL,
         model=MODELS[key],
